@@ -15,7 +15,7 @@ use SJB\WpCookies\Traits\Singleton;
 defined('ABSPATH') || exit;
 
 /**
- * Carga los textos, la API REST y, en el administrador, la pantalla de ajustes.
+ * Carga los textos, la API REST y, según el contexto, la pantalla de ajustes o la parte pública.
  */
 class Plugin {
     use Singleton;
@@ -42,7 +42,7 @@ class Plugin {
     }
 
     /**
-     * Carga los textos, registra la API y crea la pantalla de ajustes en el administrador.
+     * Carga los textos, registra la API y crea la pantalla de ajustes o la cabecera pública.
      */
     protected function inicializar(): void {
         add_action('init', static function (): void {
@@ -58,6 +58,8 @@ class Plugin {
 
         if (is_admin()) {
             Admin::instancia();
+        } else {
+            Frontend::instancia();
         }
     }
 

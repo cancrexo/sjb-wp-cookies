@@ -30,6 +30,7 @@ class ComposerStaticInitda6a312475f4cf7bf9981ef2c4a6e7f6
         'SJB\\WpCookies\\Enums\\Pestana' => __DIR__ . '/../..' . '/src/Enums/Pestana.php',
         'SJB\\WpCookies\\Enums\\Posicion' => __DIR__ . '/../..' . '/src/Enums/Posicion.php',
         'SJB\\WpCookies\\Enums\\Retardo' => __DIR__ . '/../..' . '/src/Enums/Retardo.php',
+        'SJB\\WpCookies\\Frontend' => __DIR__ . '/../..' . '/src/Frontend.php',
         'SJB\\WpCookies\\Pais' => __DIR__ . '/../..' . '/src/Pais.php',
         'SJB\\WpCookies\\Plugin' => __DIR__ . '/../..' . '/src/Plugin.php',
         'SJB\\WpCookies\\Traits\\Singleton' => __DIR__ . '/../..' . '/src/Traits/Singleton.php',

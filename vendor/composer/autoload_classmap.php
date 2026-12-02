@@ -15,6 +15,7 @@ return array(
     'SJB\\WpCookies\\Enums\\Pestana' => $baseDir . '/src/Enums/Pestana.php',
     'SJB\\WpCookies\\Enums\\Posicion' => $baseDir . '/src/Enums/Posicion.php',
     'SJB\\WpCookies\\Enums\\Retardo' => $baseDir . '/src/Enums/Retardo.php',
+    'SJB\\WpCookies\\Frontend' => $baseDir . '/src/Frontend.php',
     'SJB\\WpCookies\\Pais' => $baseDir . '/src/Pais.php',
     'SJB\\WpCookies\\Plugin' => $baseDir . '/src/Plugin.php',
     'SJB\\WpCookies\\Traits\\Singleton' => $baseDir . '/src/Traits/Singleton.php',
