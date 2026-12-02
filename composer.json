@@ -1,0 +1,24 @@
+{
+    "name": "sjb/wp-cookies",
+    "description": "Banner de cookies propio, Consent Mode v2 y carga condicional de Google Tag Manager.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Daniel \"Cancrexo\" Prol",
+            "email": "cancrexo@gmail.com",
+            "homepage": "https://www.sjbdixital.es"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "config": {
+        "optimize-autoloader": true
+    },
+    "autoload": {
+        "psr-4": {
+            "SJB\\WpCookies\\": "src/"
+        }
+    }
+}

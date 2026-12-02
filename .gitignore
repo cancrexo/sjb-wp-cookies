@@ -1,0 +1,14 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencias y ficheros temporales
+node_modules/
+/tmp/
+*.log
+
+# Composer: vendor/ SÍ se commitea (solo el autoload; las webs se suben por sftp sin ejecutar Composer).
+# Si algún día hay dependencias de desarrollo, añadir aquí sus rutas concretas.
