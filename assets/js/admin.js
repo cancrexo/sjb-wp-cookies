@@ -1,0 +1,350 @@
+/**
+ * Pantalla de ajustes: toasts, peticiones REST y guardado por AJAX.
+ *
+ * @package sjb-wp-cookies
+ * @author  Daniel "Cancrexo" Prol <cancrexo@gmail.com>
+ */
+
+(() => {
+    'use strict';
+
+    /**
+     * Avisos flotantes de la pantalla de ajustes.
+     */
+    class AvisosSjb {
+        /**
+         * Crea el contenedor único de toasts.
+         *
+         * @param {Object} textos Textos traducidos. Usa cerrar.
+         */
+        constructor(textos) {
+            this.textos = textos;
+            this.contenedor = document.createElement('div');
+            this.contenedor.className = 'sjb-avisos';
+            this.contenedor.setAttribute('role', 'status');
+            this.contenedor.setAttribute('aria-live', 'polite');
+            document.body.appendChild(this.contenedor);
+        }
+
+        /**
+         * Pinta un aviso. Éxito y aviso se cierran solos; el error, no.
+         *
+         * @param {'exito'|'aviso'|'error'} tipo
+         * @param {string} mensaje
+         * @param {string[]} detalles
+         * @returns {HTMLElement}
+         */
+        mostrar(tipo, mensaje, detalles = []) {
+            const aviso = document.createElement('div');
+            aviso.className = 'sjb-aviso sjb-aviso-' + tipo;
+
+            const texto = document.createElement('p');
+            texto.className = 'sjb-aviso-mensaje';
+            texto.textContent = mensaje;
+            aviso.appendChild(texto);
+
+            if (Array.isArray(detalles) && detalles.length > 0) {
+                const lista = document.createElement('ul');
+                lista.className = 'sjb-aviso-detalles';
+                detalles.forEach((detalle) => {
+                    const item = document.createElement('li');
+                    item.textContent = String(detalle);
+                    lista.appendChild(item);
+                });
+                aviso.appendChild(lista);
+            }
+
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'sjb-aviso-cerrar';
+            boton.setAttribute('aria-label', this.textos.cerrar);
+            boton.textContent = '\u00d7';
+            boton.addEventListener('click', () => {
+                this.cerrar(aviso);
+            });
+            aviso.appendChild(boton);
+
+            this.contenedor.appendChild(aviso);
+            aviso.getBoundingClientRect();
+            aviso.classList.add('sjb-aviso-visible');
+
+            const esperas = {
+                exito: 4000,
+                aviso: 8000,
+            };
+            if (Object.prototype.hasOwnProperty.call(esperas, tipo)) {
+                window.setTimeout(() => {
+                    this.cerrar(aviso);
+                }, esperas[tipo]);
+            }
+
+            return aviso;
+        }
+
+        /**
+         * Quita un aviso con una transición corta de salida.
+         *
+         * @param {HTMLElement} nodo
+         */
+        cerrar(nodo) {
+            if (!(nodo instanceof HTMLElement) || nodo.dataset.cerrando === '1') {
+                return;
+            }
+
+            nodo.dataset.cerrando = '1';
+            nodo.classList.remove('sjb-aviso-visible');
+            nodo.classList.add('sjb-aviso-sale');
+
+            const quitar = () => {
+                nodo.remove();
+            };
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                quitar();
+                return;
+            }
+
+            nodo.addEventListener('transitionend', quitar, { once: true });
+            window.setTimeout(quitar, 300);
+        }
+    }
+
+    /**
+     * Peticiones REST de la pantalla de ajustes, con estado de carga.
+     */
+    class PeticionesSjb {
+        /**
+         * @param {Object} config raiz, nonce, tiempo y textos.
+         * @param {AvisosSjb} avisos
+         */
+        constructor(config, avisos) {
+            this.raiz = config.raiz;
+            this.nonce = config.nonce;
+            this.tiempo = config.tiempo;
+            this.textos = config.textos;
+            this.avisos = avisos;
+            this.spinners = new WeakMap();
+        }
+
+        /**
+         * POST JSON. Devuelve el JSON de la respuesta, o null si no llega.
+         *
+         * @param {string} ruta
+         * @param {Object} datos
+         * @param {HTMLElement|null} boton
+         * @returns {Promise<Object|null>}
+         */
+        async enviar(ruta, datos, boton = null) {
+            this.estadoCarga(boton, true);
+            const controlador = new AbortController();
+            const temporizador = window.setTimeout(() => {
+                controlador.abort();
+            }, this.tiempo);
+
+            try {
+                const respuesta = await fetch(this.raiz + ruta, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-WP-Nonce': this.nonce,
+                    },
+                    body: JSON.stringify(datos),
+                    signal: controlador.signal,
+                });
+
+                let json = null;
+                try {
+                    json = await respuesta.json();
+                } catch (errorLectura) {
+                    json = null;
+                }
+
+                if (respuesta.status === 401 || respuesta.status === 403) {
+                    this.avisos.mostrar('error', this.textos.errorPermiso);
+                    return json;
+                }
+
+                if (respuesta.ok && json && json.ok === true) {
+                    const mensaje = typeof json.mensaje === 'string' ? json.mensaje : '';
+                    this.avisos.mostrar('exito', mensaje);
+                    return json;
+                }
+
+                if (respuesta.ok && json && json.ok === false) {
+                    const mensaje = typeof json.mensaje === 'string' ? json.mensaje : '';
+                    const detalles = Array.isArray(json.errores)
+                        ? json.errores.map((item) => String(item))
+                        : [];
+                    this.avisos.mostrar('aviso', mensaje, detalles);
+                    return json;
+                }
+
+                let mensajeError = this.textos.errorDesconocido;
+                if (json && typeof json.mensaje === 'string' && json.mensaje !== '') {
+                    mensajeError = json.mensaje;
+                } else if (json && typeof json.message === 'string' && json.message !== '') {
+                    mensajeError = json.message;
+                }
+                this.avisos.mostrar('error', mensajeError);
+                return json;
+            } catch (error) {
+                const esTiempo = !!error && error.name === 'AbortError';
+                this.avisos.mostrar('error', esTiempo ? this.textos.errorTiempo : this.textos.errorRed);
+                return null;
+            } finally {
+                window.clearTimeout(temporizador);
+                this.estadoCarga(boton, false);
+            }
+        }
+
+        /**
+         * Desactiva el botón, cambia su texto y muestra el spinner de WordPress.
+         *
+         * @param {HTMLElement|null} boton
+         * @param {boolean} activo
+         */
+        estadoCarga(boton, activo) {
+            if (boton === null) {
+                return;
+            }
+
+            const esEntrada = boton instanceof HTMLInputElement;
+            const escribir = (texto) => {
+                if (esEntrada) {
+                    boton.value = texto;
+                    return;
+                }
+                boton.textContent = texto;
+            };
+
+            if (activo) {
+                if (!('textoOriginal' in boton.dataset)) {
+                    boton.dataset.textoOriginal = esEntrada ? boton.value : boton.textContent;
+                }
+                boton.disabled = true;
+                escribir(this.textos.guardando);
+
+                if (!this.spinners.has(boton)) {
+                    const spinner = document.createElement('span');
+                    spinner.className = 'spinner is-active';
+                    // El .spinner del núcleo flota a la derecha. Aquí va junto al botón.
+                    spinner.style.float = 'none';
+                    spinner.style.marginTop = '0';
+                    spinner.setAttribute('aria-hidden', 'true');
+                    boton.insertAdjacentElement('afterend', spinner);
+                    this.spinners.set(boton, spinner);
+                }
+                return;
+            }
+
+            boton.disabled = false;
+            if ('textoOriginal' in boton.dataset) {
+                escribir(boton.dataset.textoOriginal);
+                delete boton.dataset.textoOriginal;
+            }
+
+            const spinner = this.spinners.get(boton);
+            if (spinner) {
+                spinner.remove();
+                this.spinners.delete(boton);
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof window.jQuery === 'function') {
+            // wp-color-picker sigue siendo un plugin de jQuery.
+            document.querySelectorAll('.sjb-wp-cookies-color').forEach((campo) => {
+                window.jQuery(campo).wpColorPicker();
+            });
+        }
+
+        const config = window.sjbWpCookiesAdmin;
+        if (!config) {
+            return;
+        }
+
+        const avisos = new AvisosSjb(config.textos);
+        const peticiones = new PeticionesSjb(config, avisos);
+        const prefijo = 'sjb_wp_cookies[';
+
+        /**
+         * Escribe en el campo el valor ya guardado.
+         *
+         * @param {HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement} campo
+         * @param {*} valor
+         */
+        const aplicarValor = (campo, valor) => {
+            if (campo.type === 'checkbox') {
+                campo.checked = valor === true || valor === 1 || valor === '1';
+                return;
+            }
+
+            const texto = valor === null || valor === undefined ? '' : String(valor);
+
+            if (campo.classList.contains('sjb-wp-cookies-color')) {
+                if (texto === '') {
+                    const caja = campo.closest('.wp-picker-container');
+                    const limpiar = caja ? caja.querySelector('.wp-picker-clear') : null;
+                    if (limpiar) {
+                        limpiar.click();
+                    } else {
+                        campo.value = '';
+                    }
+                    return;
+                }
+
+                if (typeof window.jQuery === 'function') {
+                    window.jQuery(campo).wpColorPicker('color', texto);
+                    return;
+                }
+
+                campo.value = texto;
+                return;
+            }
+
+            campo.value = texto;
+        };
+
+        document.querySelectorAll('form.sjb-wp-cookies-form').forEach((formulario) => {
+            formulario.addEventListener('submit', async (evento) => {
+                evento.preventDefault();
+
+                const datos = new FormData(formulario);
+                let pestana = '';
+                const valores = {};
+
+                datos.forEach((valor, nombre) => {
+                    if (typeof valor !== 'string' || !nombre.startsWith(prefijo) || !nombre.endsWith(']')) {
+                        return;
+                    }
+
+                    const clave = nombre.slice(prefijo.length, -1);
+                    if (clave === '_pestana') {
+                        pestana = valor;
+                        return;
+                    }
+
+                    valores[clave] = valor;
+                });
+
+                const boton = formulario.querySelector('[type="submit"]');
+                const respuesta = await peticiones.enviar('ajustes', { pestana, valores }, boton);
+                if (!respuesta || !respuesta.datos || typeof respuesta.datos.valores !== 'object' || respuesta.datos.valores === null) {
+                    return;
+                }
+
+                Object.entries(respuesta.datos.valores).forEach(([clave, valor]) => {
+                    const campo = formulario.elements.namedItem(prefijo + clave + ']');
+                    const nodo = campo instanceof RadioNodeList ? campo[0] : campo;
+                    if (!(nodo instanceof HTMLInputElement || nodo instanceof HTMLTextAreaElement || nodo instanceof HTMLSelectElement)) {
+                        return;
+                    }
+
+                    aplicarValor(nodo, valor);
+                });
+            });
+        });
+    });
+})();

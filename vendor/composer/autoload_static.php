@@ -24,6 +24,7 @@ class ComposerStaticInitda6a312475f4cf7bf9981ef2c4a6e7f6
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'SJB\\WpCookies\\Admin' => __DIR__ . '/../..' . '/src/Admin.php',
         'SJB\\WpCookies\\Ajustes' => __DIR__ . '/../..' . '/src/Ajustes.php',
+        'SJB\\WpCookies\\Api' => __DIR__ . '/../..' . '/src/Api.php',
         'SJB\\WpCookies\\Enums\\Categoria' => __DIR__ . '/../..' . '/src/Enums/Categoria.php',
         'SJB\\WpCookies\\Enums\\FuentePais' => __DIR__ . '/../..' . '/src/Enums/FuentePais.php',
         'SJB\\WpCookies\\Enums\\Pestana' => __DIR__ . '/../..' . '/src/Enums/Pestana.php',

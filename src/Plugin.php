@@ -15,7 +15,7 @@ use SJB\WpCookies\Traits\Singleton;
 defined('ABSPATH') || exit;
 
 /**
- * Carga los textos y, en el administrador, la pantalla de ajustes.
+ * Carga los textos, la API REST y, en el administrador, la pantalla de ajustes.
  */
 class Plugin {
     use Singleton;
@@ -42,7 +42,7 @@ class Plugin {
     }
 
     /**
-     * Carga los textos y crea la pantalla de ajustes en el administrador.
+     * Carga los textos, registra la API y crea la pantalla de ajustes en el administrador.
      */
     protected function inicializar(): void {
         add_action('init', static function (): void {
@@ -52,6 +52,9 @@ class Plugin {
                 dirname(plugin_basename(self::ruta())) . '/languages'
             );
         });
+
+        // Las peticiones REST no pasan por is_admin().
+        Api::instancia();
 
         if (is_admin()) {
             Admin::instancia();

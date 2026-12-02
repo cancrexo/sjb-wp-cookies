@@ -398,7 +398,7 @@ class Admin {
             return;
         }
 
-        echo '<form action="' . esc_url(admin_url('options.php')) . '" method="post">';
+        echo '<form class="sjb-wp-cookies-form" action="' . esc_url(admin_url('options.php')) . '" method="post">';
         settings_fields(Plugin::SLUG);
         echo '<input type="hidden" name="' . esc_attr(Plugin::OPCION . '[_pestana]') . '" value="'
             . esc_attr($pestana->value) . '">';
@@ -591,7 +591,8 @@ class Admin {
     }
 
     /**
-     * Selector de color de WordPress, solo en esta pantalla.
+     * Estilos, script y configuración de esta pantalla.
+     * El selector de color se arranca en admin.js.
      */
     public function encolar(string $hook): void {
         if ($hook !== self::GANCHO) {
@@ -601,20 +602,43 @@ class Admin {
         wp_enqueue_style('wp-color-picker');
         wp_enqueue_script('wp-color-picker');
 
-        $script = <<<'JS'
-document.addEventListener('DOMContentLoaded', () => {
-    if (typeof window.jQuery !== 'function') {
-        return;
-    }
+        $manejador = Plugin::SLUG . '-admin';
 
-    // wp-color-picker sigue siendo un plugin de jQuery.
-    document.querySelectorAll('.sjb-wp-cookies-color').forEach((campo) => {
-        window.jQuery(campo).wpColorPicker();
-    });
-});
-JS;
+        wp_enqueue_style(
+            $manejador,
+            plugins_url('assets/css/admin.css', Plugin::ruta()),
+            [],
+            Plugin::VERSION
+        );
 
-        wp_add_inline_script('wp-color-picker', $script);
+        wp_enqueue_script(
+            $manejador,
+            plugins_url('assets/js/admin.js', Plugin::ruta()),
+            ['wp-color-picker'],
+            Plugin::VERSION,
+            true
+        );
+
+        $config = [
+            'raiz' => rest_url(Api::ESPACIO . '/'),
+            'nonce' => wp_create_nonce('wp_rest'),
+            'tiempo' => 15000,
+            'textos' => [
+                'guardando' => __('Guardando…', 'sjb-wp-cookies'),
+                'errorRed' => __('No se ha podido conectar con el servidor.', 'sjb-wp-cookies'),
+                'errorTiempo' => __('El servidor ha tardado demasiado en responder.', 'sjb-wp-cookies'),
+                'errorPermiso' => __('No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página.', 'sjb-wp-cookies'),
+                'errorDesconocido' => __('Se ha producido un error inesperado.', 'sjb-wp-cookies'),
+                'cerrar' => __('Cerrar', 'sjb-wp-cookies'),
+            ],
+        ];
+
+        $json = wp_json_encode($config);
+        if (!is_string($json)) {
+            return;
+        }
+
+        wp_add_inline_script($manejador, 'window.sjbWpCookiesAdmin = ' . $json . ';', 'before');
     }
 
     /**

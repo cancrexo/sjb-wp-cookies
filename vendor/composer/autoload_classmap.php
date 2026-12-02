@@ -9,6 +9,7 @@ return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'SJB\\WpCookies\\Admin' => $baseDir . '/src/Admin.php',
     'SJB\\WpCookies\\Ajustes' => $baseDir . '/src/Ajustes.php',
+    'SJB\\WpCookies\\Api' => $baseDir . '/src/Api.php',
     'SJB\\WpCookies\\Enums\\Categoria' => $baseDir . '/src/Enums/Categoria.php',
     'SJB\\WpCookies\\Enums\\FuentePais' => $baseDir . '/src/Enums/FuentePais.php',
     'SJB\\WpCookies\\Enums\\Pestana' => $baseDir . '/src/Enums/Pestana.php',

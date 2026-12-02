@@ -1,6 +1,32 @@
 # Plan: SJB WP Cookies (`sjb-wp-cookies`)
 
-Creado: 2026-12-01 · Estado: **borrador, pendiente de confirmar las clases y los métodos** (ver «Pendiente de confirmar»)
+Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyecto»)
+
+## Estado del proyecto (actualizado 2026-12-02)
+
+| Tarea | Estado |
+|---|---|
+| F1-1: Composer, `Singleton`, enums, `Plugin`, `Ajustes`, `Pais`, `pais.php`, `Admin` | Hecha, probada y commiteada (`5a7611c`) |
+| F1-1b: guardado por AJAX con la API REST (`Api`, `admin.js` con `PeticionesSjb` y `AvisosSjb`, `admin.css`) | Hecha y probada en el navegador. Cambios en el índice (`git add`), **pendiente de commit** |
+| F1-2: `cabecera.js` + `Frontend::cabecera()` (consentimiento, país y carga de Tag Manager) | **Siguiente.** Falta preparar el prompt |
+| F1-3, F1-4, F1-5 y fase 2 | Pendientes |
+
+**Cómo se trabaja:** Claude analiza y prepara los prompts, el agente (Cursor) los ejecuta y Claude revisa el resultado con `git diff`. El commit lo hace siempre el usuario. Reglas completas en `~/.claude/CLAUDE.md`.
+
+**Entorno:**
+- Código en `/home/tecnico/webproyects/wp.lan/httpdocs/wp-content/plugins/sjb-wp-cookies/`, con repositorio git propio (rama `main`).
+- El WordPress servido (7.1.5) está en `/var/www/vhost/wp.lan`. Para probar en el navegador, el usuario sincroniza la carpeta del plugin con el comando de VS Code «🔄 SJBSYNC-WPLAN» (rsync; excluye `.git`, copia `vendor/`).
+- En wp.lan están activos también GDPR Cookie Compliance 5.3.1 y sjb-rgpd-gtm 1.1.1. Salen como conflictos en la pestaña Estado, y es lo esperado.
+
+**Lecciones de las pruebas:**
+- `PeticionesSjb` copia el nonce al arrancar. Para probar el error de sesión no sirve cambiar `window.sjbWpCookiesAdmin.nonce` en la consola: hay que cerrar la sesión en otra pestaña y guardar sin recargar.
+- En una petición REST no se carga el administrador. `Api` llama directamente a `Admin::sanear()` y carga `wp-admin/includes/template.php` para `add_settings_error()`.
+- La primera vez que se guarda la opción, WordPress la sanea dos veces (`add_option`). `Admin::$saneado` lo resuelve.
+
+**Preferencias del usuario ya aplicadas:**
+- Toasts siempre abajo a la derecha.
+- Recargar la página al aceptar, rechazar o guardar en el banner.
+- Singleton con trait, sin funciones globales.
 
 ## Objetivo
 
@@ -41,10 +67,6 @@ Solo para nuestras webs. No se publica.
 - **Banner en todo el mundo.** Fuera de Europa, Tag Manager se carga con permiso concedido aunque no se haya contestado, pero el visitante puede rechazar.
 - **Duración de la elección:** 12 meses por defecto, ajustable. La AEPD recomienda no pasar de 24.
 - **Código JS:** inline en `wp_head` el que fija el consentimiento y carga Tag Manager, porque tiene que ir antes que nada. En un fichero aparte, con `defer`, el del banner.
-
-## Pendiente de confirmar
-
-- Las clases y los métodos de la fase 1 (apartado «Clases y métodos previstos»).
 
 ## Fase 1: banner, consentimiento y Tag Manager
 
@@ -141,8 +163,8 @@ Ajustes › SJB WP Cookies
 
 | Campo | Tipo | Por defecto |
 |---|---|---|
-| Necesarias | fija, solo informativa | siempre activa |
-| Analítica | fija, solo informativa | siempre activa |
+| Necesarias | fija, solo informativa | siempre aceptada: el visitante no puede desactivarla |
+| Analítica | fija, solo informativa | siempre aparece en el banner; **la acepta o la rechaza el visitante** |
 | Marketing | interruptor | desactivada |
 | Preferencias | interruptor | desactivada |
 | Descripción de cada categoría | área de texto | texto por defecto traducible |
@@ -241,7 +263,7 @@ sjb-wp-cookies/
 
 `cabecera.js` se guarda como fichero para poder editarlo y comprobarlo con `node --check`. PHP lo lee e imprime su contenido inline en `wp_head`.
 
-### Clases y métodos previstos (hay que confirmarlos antes del primer prompt)
+### Clases y métodos previstos (confirmados el 2026-12-01; en F1-1 se añadieron `Plugin::ruta()`, `Admin::sanearValor()` y `Admin::pintarEstado()`, y en F1-1b la clase `Api`)
 
 **`Traits\Singleton`**
 - `instancia(): static`, `__construct()` privado, `__clone()` privado, `__wakeup()` que lanza una excepción.
@@ -353,6 +375,12 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 - **Datos:** siempre se escriben en el `dataLayer`. Si Tag Manager no está cargado, se quedan en la página, sin enviarse.
 - **Fichero `gtm/tienda.json`:** el contenedor exportado con la variable «ID Analytics», la variable integrada Event, el activador «Eventos tienda» y la etiqueta «GA4 - Eventos tienda».
 - **Al terminar:** se desactiva GTM4WP en las tiendas.
+
+## Cambios pendientes
+
+1. **Texto de las categorías fijas en Ajustes → Categorías.** Hoy `Admin::pintarCampo()` pone «Siempre activa» en necesarias y en analítica, y en la analítica puede entenderse que siempre está aceptada. Cambiarlo por «Siempre se muestra» o «Siempre visible», con un texto propio para cada campo fijo (clave `texto` en `campos()`):
+   - Necesarias: siempre aceptadas; el visitante no puede desactivarlas.
+   - Analítica: siempre aparece en el banner; el visitante decide si la acepta.
 
 ## Mejoras futuras
 
