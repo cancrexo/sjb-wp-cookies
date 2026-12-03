@@ -2,16 +2,14 @@
 
 Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyecto»)
 
-## Estado del proyecto (actualizado 2026-12-02)
+## Estado del proyecto (actualizado 2026-12-03)
 
-| Tarea | Estado |
-|---|---|
-| F1-1: Composer, `Singleton`, enums, `Plugin`, `Ajustes`, `Pais`, `pais.php`, `Admin` | Hecha, probada y commiteada (`5a7611c`) |
-| F1-1b: guardado por AJAX con la API REST (`Api`, `admin.js` con `PeticionesSjb` y `AvisosSjb`, `admin.css`) | Hecha, probada y commiteada (`128f60d`) |
-| F1-2: `cabecera.js` + `Frontend::cabecera()` (consentimiento, país y carga de Tag Manager) | Hecha, probada y commiteada (`3c851b3`). Casos 1, 4 y 7 del plan, y cookie aceptada o rechazada escrita desde la consola |
-| F1-3: banner (HTML, `banner.js`, `banner.css`, recarga y shortcode) y `Textos::todos()` sin Polylang | Hecha por Cursor y revisada el 2026-12-03 (diff e informe correctos; extras aceptados: `Frontend::boton()` y `BannerSjb.pulsar()`). Probada en wordpress.lan el 2026-12-03: las 13 pruebas, bien (banner, Aceptar, Rechazar, Configurar, Esc, Guardar, `#sjb-cookies-ajustes` al cargar, arriba y centro, shortcode, teclado, móvil y textos propios). **Pendiente de commit** |
-| F1-3b: shortcode `[sjb_cookies_politica]`. El enlace a la política solo sale donde se ponga el shortcode en el mensaje (ya no se añade solo al final), con un aviso de que es obligatorio bajo el campo. Al guardar la pestaña Banner con un mensaje propio sin el shortcode, `admin.js` pide confirmación con `confirm()` (Aceptar guarda, Cancelar no) | Hecha por Cursor, revisada y probada en wordpress.lan el 2026-12-03 (las 7 pruebas, bien). **Pendiente de commit** |
-| F1-4, F1-5 y fase 2 | Pendientes |
+**Leyenda de las casillas:** `[x]` hecho (probado y commiteado) · `[~]` parcial · `[ ]` pendiente. En las tablas: ✅ hecho · 🟡 parcial · ⬜ pendiente.
+
+- [~] **Fase 1:** 5 de 7 pasos hechos (F1-1 a F1-3b). El siguiente es F1-4. Cada paso, con su marca, al principio de la sección «Fase 1».
+- [ ] **Fase 2:** sin empezar.
+- [~] **Cambios pendientes:** 0 de 5 hechos; el 5 (snippet del interruptor) está a medias. Los demás van en F1-4.
+- [x] **Stub de GTM4WP para Intelephense** (`/home/tecnico/webproyects/wp.lan/project-stubs/gtm4wp-stubs.php`, fuera del repositorio): quita los avisos de las constantes de GTM4WP en `Admin.php` (2026-12-03, sin commit: la carpeta no es un repositorio).
 
 **Cómo se trabaja:** Claude analiza y prepara los prompts, el agente (Cursor) los ejecuta y Claude revisa el resultado con `git diff`. El commit lo hace siempre el usuario. Reglas completas en `~/.claude/CLAUDE.md`.
 
@@ -71,10 +69,44 @@ Solo para nuestras webs. No se publica.
 
 - **Carga de Tag Manager:** basta con que esté aceptada analítica **o** marketing. Tag Manager no pone cookies por sí mismo, y cada etiqueta respeta su señal. Mientras marketing esté desactivado, equivale a «solo analítica».
 - **Banner en todo el mundo.** Fuera de Europa, Tag Manager se carga con permiso concedido aunque no se haya contestado, pero el visitante puede rechazar.
+- **Sin migración desde Moove** (decidido el 2026-12-03): al cambiar de plugin, todos los visitantes vuelven a ver el banner y a elegir. La cookie `moove_gdpr_popup` no se lee.
 - **Duración de la elección:** 12 meses por defecto, ajustable. La AEPD recomienda no pasar de 24.
 - **Código JS:** inline en `wp_head` el que fija el consentimiento y carga Tag Manager, porque tiene que ir antes que nada. En un fichero aparte, con `defer`, el del banner.
 
-## Fase 1: banner, consentimiento y Tag Manager
+## [~] Fase 1: banner, consentimiento y Tag Manager
+
+Cada paso es un prompt para el agente, con su revisión y su commit.
+
+### [x] F1-1: base del plugin y pantalla de ajustes
+`composer.json` y autoload, el trait `Singleton`, los enums, `Plugin`, `Ajustes`, `Pais`, `pais.php` y `Admin` (pantalla de ajustes con saneado, Estado, avisos de conflicto y desinstalación). Hecho el 2026-12-02, commit `5a7611c`.
+
+### [x] F1-1b: guardado de los ajustes por AJAX
+Clase `Api` (`registrarRutas()`, `permiso()`, `guardarAjustes()`, `responder()`), ruta `POST sjb-wp-cookies/v1/ajustes` que reutiliza `Admin::sanear()`, y `admin.js` con `PeticionesSjb` (peticiones y estado de carga) y `AvisosSjb` (toasts). Las pestañas siguen siendo enlaces con recarga. Si el JavaScript falla, el formulario guarda a la antigua. Hecho el 2026-12-02, commit `128f60d`.
+
+### [x] F1-2: consentimiento, país y carga de Tag Manager
+`cabecera.js` y `Frontend::cabecera()`. Probado con los casos 1, 4 y 7 y con la cookie aceptada o rechazada escrita desde la consola. Hecho el 2026-12-02, commit `3c851b3`.
+
+### [x] F1-3: banner
+HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. Incluye la clase `Textos` con `todos()`. Extras aceptados: `Frontend::boton()` y `BannerSjb.pulsar()`. Probado en wordpress.lan, 13 de 13 pruebas. Hecho el 2026-12-03, commit `3a20731`.
+
+### [x] F1-3b: shortcode de la política de cookies
+`[sjb_cookies_politica]`: el enlace solo sale donde se pone el shortcode en el mensaje; aviso de que es obligatorio bajo el campo; y confirmación con `confirm()` al guardar un mensaje propio sin él. Probado en wordpress.lan, 7 de 7 pruebas. Hecho el 2026-12-03, commit `19254d0`.
+
+### [ ] F1-4: textos e idiomas
+- [ ] Polylang en `Textos`: `registrarCadenas()` y traducción en `todos()`, también del enlace a la política (página traducida).
+- [ ] Cambios pendientes 1 a 4: texto de las categorías fijas, mensaje por defecto nuevo, texto por defecto en gris y aviso si falta la página de la política.
+- [ ] `.pot` y traducción al gallego (`.po` y `.mo`).
+
+### [ ] F1-5: cierre de la fase 1
+- [ ] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin).
+- [ ] `README.md` para quien instala y configura el plugin en una web:
+    - [ ] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y plugins que hay que desactivar antes (GDPR Cookie Compliance, sjb-rgpd-gtm; GTM4WP con el contenedor en Off).
+    - [ ] Configuración del plugin: cada pestaña de Ajustes → SJB WP Cookies, los shortcodes `[sjb_cookies_politica]` y `[sjb_cookies_ajustes]`, el enlace `#sjb-cookies-ajustes` en un menú y los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`.
+    - [ ] Configuración de Google Tag Manager: crear o revisar el contenedor, la etiqueta de Google (`G-…`) en todas las páginas, quitar las etiquetas de Consent Mode y de banner, y publicar.
+    - [ ] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
+    - [ ] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento), `dataLayer` en la consola y `gtm.js` en Network.
+- [ ] `CHANGELOG.md`, empezando por la 1.0.0, la primera versión funcional. Después, una entrada por versión.
+- [ ] Pruebas de la fase 1 que falten.
 
 ### Cookie de consentimiento
 
@@ -103,18 +135,17 @@ Sin cookie:
 ### Comportamiento en cada página
 
 1. Se lee la cookie `sjb_wp_cookies`.
-2. Si no existe, pero sí `moove_gdpr_popup`, se migra: `thirdparty` pasa a analítica, `advanced` a marketing y `preference` a preferencias. Se escribe la cookie nueva, sin recargar.
-3. **Si hay decisión:**
+2. **Si hay decisión:**
    - Se fija el `consent default` según la cookie.
    - Si están aceptadas analítica o marketing, Tag Manager se carga con retraso.
    - No se muestra el banner.
-4. **Si no hay decisión:**
+3. **Si no hay decisión:**
    - Se averigua el país.
    - Se fija el `consent default`.
    - Fuera de la zona restringida, se carga Tag Manager con retraso.
    - Se muestra el banner.
-5. **Al aceptar, rechazar o guardar:** se escribe la cookie y se recarga la página.
-6. **Retraso:** `idle` por defecto (tras `load`, con `requestIdleCallback` y 2 s como máximo), o `interaccion`, según los ajustes.
+4. **Al aceptar, rechazar o guardar:** se escribe la cookie y se recarga la página.
+5. **Retraso:** `idle` por defecto (tras `load`, con `requestIdleCallback` y 2 s como máximo), o `interaccion`, según los ajustes.
 
 ### Banner y configuración
 
@@ -327,44 +358,37 @@ sjb-wp-cookies/
 - `shortcodePolitica()` (F1-3b): `[sjb_cookies_politica]`, enlace a la página de la política. En el mensaje del banner solo se ejecuta este shortcode.
 
 **JavaScript (ES6, una clase por fichero, sin variables globales salvo la configuración `window.sjbWpCookies`)**
-- `cabecera.js`: clase `ConsentimientoSjb`, con `leerCookie`, `migrarMoove` (F1-5), `resolverPais` (con los auxiliares de sjb-rgpd-gtm), `emitirConsentimiento`, `cargarGtm`, `programarCarga` e `iniciar`. Además, `escribirCookie( categorias )`, que escribe la cookie sin recargar: la usan `banner.js` y `migrarMoove`. La instancia queda en `window.sjbWpCookies.consentimiento`, con la decisión leída en `decision` (`null` si no hay).
+- `cabecera.js`: clase `ConsentimientoSjb`, con `leerCookie`, `resolverPais` (con los auxiliares de sjb-rgpd-gtm), `emitirConsentimiento`, `cargarGtm`, `programarCarga` e `iniciar`. Además, `escribirCookie( categorias )`, que escribe la cookie sin recargar: la usa `banner.js`. La instancia queda en `window.sjbWpCookies.consentimiento`, con la decisión leída en `decision` (`null` si no hay).
 - `banner.js`: clase `BannerSjb`, con `mostrar`, `abrirConfiguracion`, `cerrarConfiguracion` y `guardar( eleccion )`, que escribe la cookie y recarga.
 
-### Prompts previstos (cada uno con su revisión y su commit)
-
-1. **F1-1:** `composer.json` y autoload, el trait `Singleton`, los enums, `Plugin`, `Ajustes`, `Pais`, `pais.php` y `Admin` (pantalla de ajustes con saneado, Estado y avisos de conflicto).
-2. **F1-1b:** guardado de los ajustes por AJAX con la API REST. Clase `Api` (`registrarRutas()`, `permiso()`, `guardarAjustes()`, `responder()`), ruta `POST sjb-wp-cookies/v1/ajustes` que reutiliza `Admin::sanear()`, y `admin.js` con las clases `PeticionesSjb` (rutina centralizada de peticiones y estado de carga) y `AvisosSjb` (toasts). Las pestañas siguen siendo enlaces con recarga. Si el JavaScript falla, el formulario guarda a la antigua.
-3. **F1-2:** `cabecera.js` y `Frontend::cabecera()`: consentimiento, país y carga de Tag Manager.
-4. **F1-3:** banner: HTML, `banner.js`, `banner.css`, recarga y shortcode. Incluye la clase `Textos` con `todos()` (texto guardado o por defecto con `__()`), porque el banner la necesita.
-5. **F1-4:** Polylang en `Textos` (`registrarCadenas()` y traducción en `todos()`, también del enlace a la política), `.pot` y traducción al gallego.
-6. **F1-5:** migración de la cookie de Moove, README y CHANGELOG (1.0.0). Los avisos de conflicto y la desinstalación van en F1-1, con `Admin` y `Plugin`.
-
-### Pruebas de la fase 1 (manuales, en el navegador)
+### [~] Pruebas de la fase 1 (manuales, en el navegador)
 
 Antes de cada caso, borrar las cookies `sjb_wp_cookies` y `moove_gdpr_popup` y las claves de `sessionStorage` `sjb_rgpd_pais` y `sjb_wp_cookies_pais`.
 
-| # | Caso | Esperado |
-|---|---|---|
-| 1 | `Europe/Madrid`, sin cookie | Banner. No se pide `gtm.js`. |
-| 2 | Caso 1, pulsando **Aceptar** | Recarga. Se pide `gtm.js` tras `load`. `analytics_storage: granted`. |
-| 3 | Caso 1, pulsando **Rechazar** | Recarga. Sin banner. No se pide `gtm.js`. |
-| 4 | `America/New_York`, sin cookie | Banner. Se pide `gtm.js` tras `load`. |
-| 5 | Caso 4, pulsando **Rechazar** | Recarga. No se pide `gtm.js`. |
-| 6 | Con cookie `moove_gdpr_popup` aceptada | Se crea `sjb_wp_cookies`. Sin banner. Se pide `gtm.js`. |
-| 7 | Subir la versión de la política | Vuelve a salir el banner. |
-| 8 | Enlace `#sjb-cookies-ajustes` | Abre la configuración. |
-| 9 | Visita desde un enlace con `?utm_source=prueba` y aceptar | Tras la recarga, Analytics atribuye la sesión a `prueba` (Tiempo real). |
-| 10 | Web con Polylang en gallego | Banner en gallego. |
-| 11 | Con caché de página activa | Mismo HTML para todos. La decisión, correcta en cada navegador. |
+| # | Caso | Esperado | Estado |
+|---|---|---|---|
+| 1 | `Europe/Madrid`, sin cookie | Banner. No se pide `gtm.js`. | ✅ F1-2 y F1-3 |
+| 2 | Caso 1, pulsando **Aceptar** | Recarga. Se pide `gtm.js` tras `load`. `analytics_storage: granted`. | ✅ F1-3 |
+| 3 | Caso 1, pulsando **Rechazar** | Recarga. Sin banner. No se pide `gtm.js`. | ✅ F1-3 |
+| 4 | `America/New_York`, sin cookie | Banner. Se pide `gtm.js` tras `load`. | 🟡 F1-2 (con «San Francisco», antes de existir el banner) |
+| 5 | Caso 4, pulsando **Rechazar** | Recarga. No se pide `gtm.js`. | ⬜ |
+| 6 | Con cookie `moove_gdpr_popup` aceptada (visitante del banner anterior) | Sale el banner: no se migra la cookie de Moove. | ⬜ |
+| 7 | Subir la versión de la política | Vuelve a salir el banner. | 🟡 F1-2 (la cookie deja de valer; falta verlo con el banner) |
+| 8 | Enlace `#sjb-cookies-ajustes` | Abre la configuración. | ✅ F1-3 (al cargar con el hash y con el shortcode) |
+| 9 | Visita desde un enlace con `?utm_source=prueba` y aceptar | Tras la recarga, Analytics atribuye la sesión a `prueba` (Tiempo real). | ⬜ necesita un contenedor real |
+| 10 | Web con Polylang en gallego | Banner en gallego. | ⬜ F1-4 |
+| 11 | Con caché de página activa | Mismo HTML para todos. La decisión, correcta en cada navegador. | ⬜ |
 
-### Migración de cada web
+### [ ] Migración de cada web
 
-1. Desactivar GDPR Cookie Compliance y sjb-rgpd-gtm. En las tiendas, desactivar todavía no GTM4WP: mantener sus eventos hasta la fase 2, con su opción de contenedor en **Off**.
-2. Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política.
-3. En Tag Manager: pausar o borrar las etiquetas de Consent Mode o de banner y publicar.
-4. Pasar las pruebas 1 a 6.
+Pasos para cada web (se copian como lista propia cuando se migre cada una):
 
-## Fase 2: eventos de WooCommerce para Analytics 4
+- [ ] Desactivar GDPR Cookie Compliance y sjb-rgpd-gtm. En las tiendas, desactivar todavía no GTM4WP: mantener sus eventos hasta la fase 2, con su opción de contenedor en **Off**.
+- [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política.
+- [ ] En Tag Manager: pausar o borrar las etiquetas de Consent Mode o de banner y publicar.
+- [ ] Pasar las pruebas 1 a 6.
+
+## [ ] Fase 2: eventos de WooCommerce para Analytics 4
 
 Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al terminar la fase 1.
 
@@ -383,22 +407,27 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 - **Fichero `gtm/tienda.json`:** el contenedor exportado con la variable «ID Analytics», la variable integrada Event, el activador «Eventos tienda» y la etiqueta «GA4 - Eventos tienda».
 - **Al terminar:** se desactiva GTM4WP en las tiendas.
 
-## Cambios pendientes
+## [~] Cambios pendientes
 
-1. **Texto de las categorías fijas en Ajustes → Categorías.** Hoy `Admin::pintarCampo()` pone «Siempre activa» en necesarias y en analítica, y en la analítica puede entenderse que siempre está aceptada. Cambiarlo por «Siempre se muestra» o «Siempre visible», con un texto propio para cada campo fijo (clave `texto` en `campos()`):
+- [ ] **1. Texto de las categorías fijas en Ajustes → Categorías (en F1-4).** Hoy `Admin::pintarCampo()` pone «Siempre activa» en necesarias y en analítica, y en la analítica puede entenderse que siempre está aceptada. Cambiarlo por «Siempre se muestra» o «Siempre visible», con un texto propio para cada campo fijo (clave `texto` en `campos()`):
    - Necesarias: siempre aceptadas; el visitante no puede desactivarlas.
    - Analítica: siempre aparece en el banner; el visitante decide si la acepta.
-2. **Mensaje por defecto del banner (en F1-4).** El texto actual de `Textos::todos()` («Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas.») suena raro. Se cambia en F1-4, antes de generar el `.pot`, por algo como «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites.». Acordado el 2026-12-03.
-3. **Texto por defecto en gris en los campos vacíos (en F1-4).** En la pantalla de ajustes, los campos de texto del banner y las descripciones de las categorías muestran su texto por defecto como `placeholder`: se ve qué saldrá, pero no se guarda. No se rellena el campo con ese texto, porque se perderían la traducción con el `.po` y las mejoras futuras de los textos. Cambios: `Textos::porDefecto()` (método nuevo, público, que también usa `todos()`) y `Admin::pintarCampo()` pone el `placeholder` en los campos con texto por defecto. Acordado el 2026-12-03.
-4. **Aviso si falta la página de la política (en F1-4).** Sin página elegida, `[sjb_cookies_politica]` no pinta nada y el mensaje por defecto acaba en «Más información en nuestra .». En F1-4: la pestaña Estado avisa de que falta la página de la política, y el mensaje nuevo se redacta para que no quede raro sin el enlace. Acordado el 2026-12-03.
-5. **Snippet del interruptor (después del commit de F1-3).** El interruptor accesible solo con CSS de `banner.css` (`input[type="checkbox"][role="switch"]`, acento en `:checked`, foco visible y `prefers-reduced-motion`) pasa a SNIPPETS-IA como snippet genérico, con su propio prompt (carpeta, `README.md`, `demo.html` y línea en el índice). Después se vuelve a copiar a `banner.css` con el comentario de origen. Acordado el 2026-12-03.
+- [ ] **2. Mensaje por defecto del banner (en F1-4).** El texto actual de `Textos::todos()` («Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas.») suena raro. Se cambia en F1-4, antes de generar el `.pot`, por algo como «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites.». Acordado el 2026-12-03.
+- [ ] **3. Texto por defecto en gris en los campos vacíos (en F1-4).** En la pantalla de ajustes, los campos de texto del banner y las descripciones de las categorías muestran su texto por defecto como `placeholder`: se ve qué saldrá, pero no se guarda. No se rellena el campo con ese texto, porque se perderían la traducción con el `.po` y las mejoras futuras de los textos. Cambios: `Textos::porDefecto()` (método nuevo, público, que también usa `todos()`) y `Admin::pintarCampo()` pone el `placeholder` en los campos con texto por defecto. Acordado el 2026-12-03.
+- [ ] **4. Aviso si falta la página de la política (en F1-4).** Sin página elegida, `[sjb_cookies_politica]` no pinta nada y el mensaje por defecto acaba en «Más información en nuestra .». En F1-4: la pestaña Estado avisa de que falta la página de la política, y el mensaje nuevo se redacta para que no quede raro sin el enlace. Acordado el 2026-12-03.
+- [~] **5. Snippet del interruptor (después del commit de F1-3).** El interruptor accesible solo con CSS de `banner.css` (`input[type="checkbox"][role="switch"]`, acento en `:checked`, foco visible y `prefers-reduced-motion`) pasa a SNIPPETS-IA como snippet genérico, con su propio prompt (carpeta, `README.md`, `demo.html` y línea en el índice). Después se vuelve a copiar a `banner.css` con el comentario de origen. Acordado el 2026-12-03.
+    - [x] Crear `sjb-switch-css-only` en SNIPPETS-IA (clase `sjb-switch`, tamaños en `em`, variables `--sjb-switch-*`, `:disabled` y `forced-colors`), con el círculo centrado a cualquier tamaño y el carril apagado en `#8c8f94` (3,24:1) (2026-12-03, SNIPPETS-IA `ea64a44`).
+    - [ ] Hacer que el snippet resista los estilos de checkbox del host (`forms.css` del escritorio de WordPress: la ✓, el margen y el `float` del `::before`, y el `box-shadow` del foco). Prompt entregado el 2026-12-03 a las 11:20.
+    - [ ] Copiarlo a `banner.css` en lugar de las reglas actuales, con el comentario de origen; clase `sjb-switch` en los checkboxes de `Frontend::banner()` y `--sjb-switch-acento: var(--sjb-cookies-acento)`.
+    - [ ] Copiarlo también a `admin.css` y usarlo en los campos `interruptor` de los ajustes (Marketing y Preferencias): `class="sjb-switch"` y `role="switch"` en `Admin::pintarCampo()`.
 
-## Mejoras futuras
+## [ ] Mejoras futuras
 
-1. Consentimiento de píxeles pegados fuera de Tag Manager (Facebook, Hotjar…).
-2. Consentimiento de vídeos de YouTube, con un recuadro en su lugar hasta que se acepte.
-3. Consentimiento de Google Maps.
-4. Registro de consentimientos en la base de datos.
-5. Carrito y caja con bloques de WooCommerce.
-6. AdSense / Ad Manager con IAB TCF, si algún día se necesita.
-7. Carga directa de Analytics con `G-…`, sin Tag Manager, si alguna web lo necesita.
+- [ ] Consentimiento de píxeles pegados fuera de Tag Manager (Facebook, Hotjar…).
+- [ ] Consentimiento de vídeos de YouTube, con un recuadro en su lugar hasta que se acepte.
+- [ ] Consentimiento de Google Maps.
+- [ ] Registro de consentimientos en la base de datos.
+- [ ] Carrito y caja con bloques de WooCommerce.
+- [ ] AdSense / Ad Manager con IAB TCF, si algún día se necesita.
+- [ ] Carga directa de Analytics con `G-…`, sin Tag Manager, si alguna web lo necesita.
+- [ ] Abrir la configuración también al cambiar a mano el hash a `#sjb-cookies-ajustes` sin recargar (escuchar `hashchange` en `banner.js`). Hoy se abre con un enlace o al cargar la página con el hash.
