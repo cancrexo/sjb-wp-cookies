@@ -196,7 +196,7 @@ class Frontend {
                 $id = 'sjb-cookies-' . $valor;
                 echo '<label class="sjb-cookies-categoria-nombre" for="' . esc_attr($id) . '">'
                     . esc_html($categoria->etiqueta()) . '</label>';
-                echo '<input type="checkbox" role="switch" name="' . esc_attr($valor) . '" id="'
+                echo '<input type="checkbox" class="sjb-switch" role="switch" name="' . esc_attr($valor) . '" id="'
                     . esc_attr($id) . '" aria-describedby="' . esc_attr($idDesc) . '">';
             }
             echo '<p class="sjb-cookies-categoria-desc" id="' . esc_attr($idDesc) . '">'

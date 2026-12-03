@@ -468,7 +468,7 @@ class Admin {
                 . $opcionesHtml
                 . '</select>',
             'interruptor' => sprintf(
-                '<input type="checkbox" id="%1$s" name="%2$s" value="1"%3$s>',
+                '<input type="checkbox" class="sjb-switch" role="switch" id="%1$s" name="%2$s" value="1"%3$s>',
                 esc_attr($id),
                 esc_attr($nombre),
                 checked(!empty($valor), true, false)
