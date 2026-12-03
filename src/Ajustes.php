@@ -38,6 +38,9 @@ class Ajustes {
     /**
      * Valores por defecto de la opción.
      *
+     * traducciones guarda los textos de los idiomas que no son el principal:
+     * idioma => [ clave => texto ]. El principal sigue en las claves planas.
+     *
      * @return array<string, mixed>
      */
     public static function valoresPorDefecto(): array {
@@ -61,6 +64,7 @@ class Ajustes {
             'boton_guardar' => '',
             'color' => '',
             'posicion' => Posicion::ABAJO->value,
+            'traducciones' => [],
         ];
     }
 
@@ -199,8 +203,28 @@ class Ajustes {
 
     /**
      * Texto guardado en esa clave, o una cadena vacía si no existe.
+     *
+     * Sin idioma, o con el idioma principal, lee la clave plana.
+     * Con otro idioma, lee traducciones de ese idioma. Si lo guardado
+     * no es un array de strings, se trata como vacío.
      */
-    public function texto(string $clave): string {
+    public function texto(string $clave, string $idioma = ''): string {
+        if ($idioma !== '' && $idioma !== Textos::instancia()->idiomaPrincipal()) {
+            $traducciones = $this->todos()['traducciones'] ?? null;
+            if (!is_array($traducciones)) {
+                return '';
+            }
+
+            $delIdioma = $traducciones[$idioma] ?? null;
+            if (!is_array($delIdioma)) {
+                return '';
+            }
+
+            $valor = $delIdioma[$clave] ?? '';
+
+            return is_string($valor) ? $valor : '';
+        }
+
         $valor = $this->todos()[$clave] ?? '';
 
         return is_string($valor) ? $valor : '';

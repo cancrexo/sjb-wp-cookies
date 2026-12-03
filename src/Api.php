@@ -53,6 +53,10 @@ class Api {
                     'required' => true,
                     'enum' => $pestanas,
                 ],
+                'idioma' => [
+                    'type' => 'string',
+                    'required' => false,
+                ],
                 // additionalProperties en true para no perder claves: el esquema
                 // no las enumera. Quien sanea es Admin::sanear().
                 'valores' => [
@@ -96,10 +100,14 @@ class Api {
             $valores = [];
         }
 
+        $admin = Admin::instancia();
+        $idioma = $admin->normalizarIdioma($peticion->get_param('idioma'));
+
         $entrada = $valores;
         $entrada['_pestana'] = $pestana->value;
+        $entrada['_idioma'] = $idioma;
 
-        $resultado = Admin::instancia()->sanear($entrada);
+        $resultado = $admin->sanear($entrada);
         // false solo significa que la opción no ha cambiado.
         update_option(Plugin::OPCION, $resultado);
 
@@ -113,11 +121,17 @@ class Api {
         }
 
         $guardados = [];
-        foreach (Admin::instancia()->campos($pestana) as $campo) {
+        foreach ($admin->campos($pestana) as $campo) {
             $clave = (string) $campo['clave'];
-            if (array_key_exists($clave, $resultado)) {
-                $guardados[$clave] = $resultado[$clave];
+            if (!array_key_exists($clave, $resultado)) {
+                continue;
             }
+
+            // El texto de otro idioma no está en la clave plana: si se devolviera,
+            // el formulario se rellenaría con el del idioma principal.
+            $guardados[$clave] = $admin->esTextoTraducible($campo)
+                ? Ajustes::instancia()->texto($clave, $idioma)
+                : $resultado[$clave];
         }
 
         if ($errores === []) {

@@ -17,7 +17,9 @@ defined('ABSPATH') || exit;
 /**
  * Texto guardado en los ajustes, si no está vacío, o el de por defecto.
  *
- * Polylang se añade en F1-4: registrarCadenas() y la traducción dentro de todos().
+ * El texto por defecto lo traduce el fichero .po, en el locale de la página.
+ * Con Polylang, el texto propio se guarda por idioma en los ajustes.
+ * Sin Polylang, hay un solo texto por campo.
  */
 class Textos {
     use Singleton;
@@ -30,9 +32,116 @@ class Textos {
     private ?array $textos = null;
 
     /**
+     * Slug del idioma de Polylang en esta petición, o cadena vacía.
+     *
+     * En la web es el idioma de la página. En el administrador, el de la barra
+     * superior: con «Todos los idiomas» Polylang devuelve false y aquí queda vacío.
+     */
+    public function idioma(): string {
+        if (!function_exists('pll_current_language')) {
+            return '';
+        }
+
+        $idioma = pll_current_language();
+
+        return is_string($idioma) && $idioma !== '' ? $idioma : '';
+    }
+
+    /**
+     * Slug del idioma principal de Polylang, o cadena vacía.
+     *
+     * Sin la función, o si no devuelve un string, no hay idioma principal
+     * y los textos se leen de las claves planas.
+     */
+    public function idiomaPrincipal(): string {
+        if (!function_exists('pll_default_language')) {
+            return '';
+        }
+
+        $idioma = pll_default_language();
+
+        return is_string($idioma) && $idioma !== '' ? $idioma : '';
+    }
+
+    /**
+     * Dato de un idioma de Polylang (locale, name), o cadena vacía.
+     *
+     * Polylang 3.9 no define pll_get_language(). Si existe, se usa; si no,
+     * se lee el idioma del modelo, que sí lo devuelve por slug.
+     */
+    public function datoIdioma(string $idioma, string $campo): string {
+        if ($idioma === '') {
+            return '';
+        }
+
+        if (function_exists('pll_get_language')) {
+            $valor = pll_get_language($idioma, $campo);
+
+            return is_string($valor) ? $valor : '';
+        }
+
+        if (!function_exists('PLL')) {
+            return '';
+        }
+
+        $lenguaje = PLL()->model->get_language($idioma);
+        if (!$lenguaje instanceof \PLL_Language) {
+            return '';
+        }
+
+        $valor = $lenguaje->get_prop($campo);
+
+        return is_string($valor) ? $valor : '';
+    }
+
+    /**
+     * Textos por defecto del banner, traducidos con el fichero .po.
+     *
+     * Sin idioma, usa el locale de la petición. Con un idioma de Polylang,
+     * cambia a su locale solo para calcular la lista y lo restaura antes de devolver.
+     * Si el cambio no llega a hacerse, no se restaura: no hay nada que deshacer.
+     *
+     * @return array<string, string>
+     */
+    public function porDefecto(string $idioma = ''): array {
+        $locale = $idioma === '' ? '' : $this->datoIdioma($idioma, 'locale');
+        $restaurar = $locale !== '' && switch_to_locale($locale);
+
+        try {
+            return [
+                'titulo' => __('Usamos cookies', 'sjb-wp-cookies'),
+                'mensaje' => __(
+                    'Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites. [sjb_cookies_politica texto="Consulta nuestra política de cookies."]',
+                    'sjb-wp-cookies'
+                ),
+                'boton_aceptar' => __('Aceptar', 'sjb-wp-cookies'),
+                'boton_rechazar' => __('Rechazar', 'sjb-wp-cookies'),
+                'boton_configurar' => __('Configurar', 'sjb-wp-cookies'),
+                'boton_guardar' => __('Guardar', 'sjb-wp-cookies'),
+                'desc_necesarias' => __('Permiten que el sitio funcione y no se pueden desactivar.', 'sjb-wp-cookies'),
+                'desc_analitica' => __('Miden las visitas para saber cómo se usa el sitio.', 'sjb-wp-cookies'),
+                'desc_marketing' => __('Sirven para mostrar anuncios y medir campañas.', 'sjb-wp-cookies'),
+                'desc_preferencias' => __('Recuerdan opciones del sitio, como el idioma.', 'sjb-wp-cookies'),
+                'titulo_configuracion' => __('Configuración de cookies', 'sjb-wp-cookies'),
+                'boton_aceptar_todo' => __('Aceptar todo', 'sjb-wp-cookies'),
+                'boton_rechazar_todo' => __('Rechazar todo', 'sjb-wp-cookies'),
+                'enlace_politica' => __('Política de cookies', 'sjb-wp-cookies'),
+                'enlace_ajustes' => __('Configurar cookies', 'sjb-wp-cookies'),
+                'siempre_activa' => __('Siempre activa', 'sjb-wp-cookies'),
+            ];
+        } finally {
+            if ($restaurar) {
+                restore_previous_locale();
+            }
+        }
+    }
+
+    /**
      * Textos finales del banner, calculados una vez por petición.
      *
      * Las claves sin campo no están en la opción: texto() devuelve vacío y se queda el de por defecto.
+     * El texto propio es el del idioma de la página. Si está vacío, se usa el de por defecto,
+     * ya traducido: Polylang deja el locale de la página antes de llegar aquí.
      *
      * @return array<string, string>
      */
@@ -41,32 +150,11 @@ class Textos {
             return $this->textos;
         }
 
-        $defecto = [
-            'titulo' => __('Usamos cookies', 'sjb-wp-cookies'),
-            'mensaje' => __(
-                'Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas. Más información en nuestra [sjb_cookies_politica].',
-                'sjb-wp-cookies'
-            ),
-            'boton_aceptar' => __('Aceptar', 'sjb-wp-cookies'),
-            'boton_rechazar' => __('Rechazar', 'sjb-wp-cookies'),
-            'boton_configurar' => __('Configurar', 'sjb-wp-cookies'),
-            'boton_guardar' => __('Guardar', 'sjb-wp-cookies'),
-            'desc_necesarias' => __('Permiten que el sitio funcione y no se pueden desactivar.', 'sjb-wp-cookies'),
-            'desc_analitica' => __('Miden las visitas para saber cómo se usa el sitio.', 'sjb-wp-cookies'),
-            'desc_marketing' => __('Sirven para mostrar anuncios y medir campañas.', 'sjb-wp-cookies'),
-            'desc_preferencias' => __('Recuerdan opciones del sitio, como el idioma.', 'sjb-wp-cookies'),
-            'titulo_configuracion' => __('Configuración de cookies', 'sjb-wp-cookies'),
-            'boton_aceptar_todo' => __('Aceptar todo', 'sjb-wp-cookies'),
-            'boton_rechazar_todo' => __('Rechazar todo', 'sjb-wp-cookies'),
-            'enlace_politica' => __('Política de cookies', 'sjb-wp-cookies'),
-            'enlace_ajustes' => __('Configurar cookies', 'sjb-wp-cookies'),
-            'siempre_activa' => __('Siempre activa', 'sjb-wp-cookies'),
-        ];
-
         $ajustes = Ajustes::instancia();
+        $idioma = $this->idioma();
         $textos = [];
-        foreach ($defecto as $clave => $texto) {
-            $guardado = trim($ajustes->texto($clave));
+        foreach ($this->porDefecto() as $clave => $texto) {
+            $guardado = trim($ajustes->texto($clave, $idioma));
             $textos[$clave] = $guardado !== '' ? $guardado : $texto;
         }
 

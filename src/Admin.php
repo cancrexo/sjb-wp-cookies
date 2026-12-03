@@ -31,11 +31,21 @@ class Admin {
      * Si la opción aún no está en la base de datos, o sigue igual que los
      * valores por defecto, update_option() llama a add_option() y WordPress
      * vuelve a pasar el resultado por sanitize_option(). Esa segunda pasada
-     * ya no trae _pestana: hay que devolver el mismo array, no los valores viejos.
+     * ya no trae _pestana ni _idioma: hay que devolver el mismo array, no los valores viejos.
      *
      * @var array<string, mixed>|null
      */
     private ?array $saneado = null;
+
+    /**
+     * Textos por defecto de la petición, leídos una sola vez.
+     *
+     * Sirven para saber qué claves son traducibles y, sin Polylang, para el
+     * texto en gris. Con Polylang el placeholder sale en el idioma que se edita.
+     *
+     * @var array<string, string>|null
+     */
+    private ?array $textosPorDefecto = null;
 
     /**
      * HTML admitido en el mensaje del banner.
@@ -115,6 +125,7 @@ class Admin {
         };
 
         $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
+        $vacio = __('Vacío: se usa el texto en gris, en el idioma de cada página.', 'sjb-wp-cookies');
 
         return match ($pestana) {
             Pestana::GENERAL => [
@@ -132,6 +143,9 @@ class Admin {
                         /* translators: %s: shortcode de la política de cookies, entre corchetes. */
                         __('El shortcode %s enlaza a esta página. Úsalo en el mensaje del banner.', 'sjb-wp-cookies'),
                         $shortcode
+                    ) . ' ' . __(
+                        'Con Polylang, elige la página en el idioma principal: en los demás idiomas se enlaza su traducción y, si no la tiene, esta.',
+                        'sjb-wp-cookies'
                     ),
                 ],
                 [
@@ -162,11 +176,13 @@ class Admin {
                     'clave' => 'necesarias',
                     'tipo' => 'fijo',
                     'etiqueta' => __('Necesarias', 'sjb-wp-cookies'),
+                    'texto' => __('Siempre activa: el visitante no puede desactivarla.', 'sjb-wp-cookies'),
                 ],
                 [
                     'clave' => 'analitica',
                     'tipo' => 'fijo',
                     'etiqueta' => __('Analítica', 'sjb-wp-cookies'),
+                    'texto' => __('Siempre se muestra en el banner: el visitante decide si la acepta.', 'sjb-wp-cookies'),
                 ],
                 [
                     'clave' => 'marketing',
@@ -184,25 +200,25 @@ class Admin {
                     'clave' => 'desc_necesarias',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción de las necesarias', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'desc_analitica',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción de la analítica', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'desc_marketing',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción del marketing', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'desc_preferencias',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción de las preferencias', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
             ],
             Pestana::BANNER => [
@@ -210,41 +226,42 @@ class Admin {
                     'clave' => 'titulo',
                     'tipo' => 'texto',
                     'etiqueta' => __('Título', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'mensaje',
                     'tipo' => 'html',
                     'etiqueta' => __('Mensaje', 'sjb-wp-cookies'),
                     'descripcion' => sprintf(
-                        /* translators: %s: shortcode de la política de cookies, entre corchetes. */
-                        __('Obligatorio: escribe %s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD lo exige. Admite enlaces, negrita, cursiva y saltos de línea. Vacío: texto por defecto, que ya lo incluye.', 'sjb-wp-cookies'),
-                        $shortcode
+                        /* translators: 1: shortcode de la política de cookies, entre corchetes. 2: aviso de texto vacío. */
+                        __('Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s', 'sjb-wp-cookies'),
+                        $shortcode,
+                        $vacio
                     ),
                 ],
                 [
                     'clave' => 'boton_aceptar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Aceptar', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'boton_rechazar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Rechazar', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'boton_configurar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Configurar', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'boton_guardar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Guardar', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
                 ],
                 [
                     'clave' => 'color',
@@ -305,6 +322,29 @@ class Admin {
     }
 
     /**
+     * Slug de idioma de la entrada, o cadena vacía si no vale.
+     *
+     * Sin Polylang se ignora. Con Polylang, solo se acepta un slug de la lista.
+     */
+    public function normalizarIdioma(mixed $bruto): string {
+        if (!function_exists('pll_languages_list')) {
+            return '';
+        }
+
+        $candidato = sanitize_key(is_string($bruto) ? $bruto : '');
+        if ($candidato === '') {
+            return '';
+        }
+
+        $slugs = pll_languages_list(['fields' => 'slug']);
+        if (!is_array($slugs) || !in_array($candidato, $slugs, true)) {
+            return '';
+        }
+
+        return $candidato;
+    }
+
+    /**
      * Valida la entrada y devuelve la opción completa, solo con claves conocidas.
      *
      * Con _pestana válida (el formulario): sanea todos los campos de esa pestaña.
@@ -313,6 +353,13 @@ class Admin {
      * Sin _pestana, o con una que no existe (wp option update, update_option()):
      * recorre los campos de todas las pestañas y solo sanea las claves presentes.
      * Las que no llegan, interruptores incluidos, conservan su valor.
+     *
+     * Con Polylang, _idioma elige dónde se guardan los textos traducibles.
+     * Vacío: no se tocan (un campo disabled no se envía y no debe borrar nada).
+     * Idioma principal: clave plana. Otro idioma: traducciones[idioma][clave].
+     * Sin Polylang, _idioma se ignora y el texto se guarda en la clave plana.
+     * La clave traducciones no se lee de la entrada: se conserva y solo se
+     * escribe desde esos campos.
      *
      * add_option() puede volver a llamar con el array ya saneado. Esa segunda
      * pasada se devuelve igual, sin pasar otra vez por los campos.
@@ -349,6 +396,10 @@ class Admin {
         }
 
         $resultado = $actual;
+        $polylang = function_exists('pll_languages_list');
+        $idioma = $polylang ? $this->normalizarIdioma($entrada['_idioma'] ?? null) : '';
+        $principal = $polylang ? Textos::instancia()->idiomaPrincipal() : '';
+
         foreach ($campos as $campo) {
             $clave = $campo['clave'];
             if (!array_key_exists($clave, $defecto)) {
@@ -356,6 +407,32 @@ class Admin {
             }
 
             if ($soloPresentes && !array_key_exists($clave, $entrada)) {
+                continue;
+            }
+
+            if ($polylang && $this->esTextoTraducible($campo)) {
+                // Un campo disabled no se envía. Tratarlo como vacío borraría el texto.
+                if ($idioma === '') {
+                    continue;
+                }
+
+                $saneado = $this->sanearValor($campo, $entrada[$clave] ?? null);
+                if ($idioma === $principal) {
+                    $resultado[$clave] = $saneado;
+                    continue;
+                }
+
+                if (!is_array($resultado['traducciones'] ?? null)) {
+                    $resultado['traducciones'] = [];
+                }
+
+                $delIdioma = $resultado['traducciones'][$idioma] ?? [];
+                if (!is_array($delIdioma)) {
+                    $delIdioma = [];
+                }
+
+                $delIdioma[$clave] = $saneado;
+                $resultado['traducciones'][$idioma] = $delIdioma;
                 continue;
             }
 
@@ -408,14 +485,74 @@ class Admin {
             return;
         }
 
+        if (function_exists('pll_languages_list')) {
+            $hayTraducibles = false;
+            foreach ($this->campos($pestana) as $campo) {
+                if ($this->esTextoTraducible($campo)) {
+                    $hayTraducibles = true;
+                    break;
+                }
+            }
+
+            if ($hayTraducibles) {
+                $idioma = Textos::instancia()->idioma();
+                if ($idioma === '') {
+                    echo '<div class="notice notice-warning inline"><p>';
+                    echo esc_html__(
+                        'Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos.',
+                        'sjb-wp-cookies'
+                    );
+                    echo '</p></div>';
+                } else {
+                    $nombre = Textos::instancia()->datoIdioma($idioma, 'name');
+                    if ($nombre === '') {
+                        $nombre = $idioma;
+                    }
+
+                    echo '<div class="notice notice-info inline"><p>';
+                    echo esc_html(sprintf(
+                        /* translators: %s: nombre del idioma. */
+                        __('Textos del idioma: %s.', 'sjb-wp-cookies'),
+                        $nombre
+                    ));
+                    echo '</p></div>';
+                }
+            }
+        }
+
         echo '<form class="sjb-wp-cookies-form" action="' . esc_url(admin_url('options.php')) . '" method="post">';
         settings_fields(Plugin::SLUG);
         echo '<input type="hidden" name="' . esc_attr(Plugin::OPCION . '[_pestana]') . '" value="'
             . esc_attr($pestana->value) . '">';
+        if (function_exists('pll_languages_list')) {
+            echo '<input type="hidden" name="' . esc_attr(Plugin::OPCION . '[_idioma]') . '" value="'
+                . esc_attr(Textos::instancia()->idioma()) . '">';
+        }
         do_settings_sections(Plugin::SLUG . '-' . $pestana->value);
         submit_button();
         echo '</form>';
         echo '</div>';
+    }
+
+    /**
+     * True si el campo es un texto que, con Polylang, se guarda por idioma.
+     *
+     * Basta con las claves de porDefecto(): el idioma no cambia qué campos lo son.
+     * El contenedor es texto, pero no está en esa lista.
+     *
+     * @param array<string, mixed> $campo
+     */
+    public function esTextoTraducible(array $campo): bool {
+        $tipo = (string) ($campo['tipo'] ?? '');
+        if ($tipo !== 'texto' && $tipo !== 'area' && $tipo !== 'html') {
+            return false;
+        }
+
+        if ($this->textosPorDefecto === null) {
+            $this->textosPorDefecto = Textos::instancia()->porDefecto();
+        }
+
+        return array_key_exists((string) ($campo['clave'] ?? ''), $this->textosPorDefecto);
     }
 
     /**
@@ -430,6 +567,30 @@ class Admin {
         $nombre = Plugin::OPCION . '[' . $clave . ']';
         $valor = Ajustes::instancia()->todos()[$clave] ?? '';
         $opcionesHtml = '';
+        $desactivado = '';
+        $placeholder = '';
+
+        if ($this->esTextoTraducible($campo)) {
+            if (function_exists('pll_languages_list')) {
+                $textos = Textos::instancia();
+                $idioma = $textos->idioma();
+                if ($idioma === '') {
+                    $valor = Ajustes::instancia()->texto($clave);
+                    $idiomaPlaceholder = $textos->idiomaPrincipal();
+                    $desactivado = ' disabled';
+                } else {
+                    $valor = Ajustes::instancia()->texto($clave, $idioma);
+                    $idiomaPlaceholder = $idioma;
+                }
+
+                $defecto = $textos->porDefecto($idiomaPlaceholder);
+                if (isset($defecto[$clave])) {
+                    $placeholder = ' placeholder="' . esc_attr($defecto[$clave]) . '"';
+                }
+            } elseif (isset($this->textosPorDefecto[$clave])) {
+                $placeholder = ' placeholder="' . esc_attr($this->textosPorDefecto[$clave]) . '"';
+            }
+        }
 
         if ($tipo === 'selector' && is_array($campo['opciones'] ?? null)) {
             foreach ($campo['opciones'] as $opcion => $etiqueta) {
@@ -442,19 +603,40 @@ class Admin {
             }
         }
 
+        $argumentosPagina = [];
+        if ($tipo === 'pagina') {
+            $argumentosPagina = [
+                'name' => $nombre,
+                'id' => $id,
+                'selected' => is_numeric($valor) ? (int) $valor : 0,
+                'show_option_none' => __('— Ninguna —', 'sjb-wp-cookies'),
+                'option_none_value' => '0',
+                'echo' => 0,
+            ];
+            $idiomaPrincipal = Textos::instancia()->idiomaPrincipal();
+            if ($idiomaPrincipal !== '') {
+                // Siempre las páginas del idioma principal: si no, al guardar se pierde la elegida.
+                $argumentosPagina['lang'] = $idiomaPrincipal;
+            }
+        }
+
         $html = match ($tipo) {
             'texto' => sprintf(
-                '<input type="text" class="regular-text" id="%1$s" name="%2$s" value="%3$s">',
+                '<input type="text" class="regular-text" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s>',
                 esc_attr($id),
                 esc_attr($nombre),
-                esc_attr(is_string($valor) ? $valor : '')
+                esc_attr(is_string($valor) ? $valor : ''),
+                $placeholder,
+                $desactivado
             ),
             'area', 'html' => sprintf(
-                '<textarea class="large-text" rows="%1$d" id="%2$s" name="%3$s">%4$s</textarea>',
+                '<textarea class="large-text" rows="%1$d" id="%2$s" name="%3$s"%5$s%6$s>%4$s</textarea>',
                 $tipo === 'html' ? 8 : 4,
                 esc_attr($id),
                 esc_attr($nombre),
-                esc_textarea(is_string($valor) ? $valor : '')
+                esc_textarea(is_string($valor) ? $valor : ''),
+                $placeholder,
+                $desactivado
             ),
             'numero' => sprintf(
                 '<input type="number" class="small-text" id="%1$s" name="%2$s" value="%3$d" min="%4$d"%5$s step="1">',
@@ -473,14 +655,7 @@ class Admin {
                 esc_attr($nombre),
                 checked(!empty($valor), true, false)
             ),
-            'pagina' => (string) (wp_dropdown_pages([
-                'name' => $nombre,
-                'id' => $id,
-                'selected' => is_numeric($valor) ? (int) $valor : 0,
-                'show_option_none' => __('— Ninguna —', 'sjb-wp-cookies'),
-                'option_none_value' => '0',
-                'echo' => 0,
-            ]) ?: ''),
+            'pagina' => (string) (wp_dropdown_pages($argumentosPagina) ?: ''),
             'color' => sprintf(
                 '<input type="text" class="sjb-wp-cookies-color" id="%1$s" name="%2$s" value="%3$s" data-default-color="">',
                 esc_attr($id),
@@ -490,7 +665,11 @@ class Admin {
             'fijo' => sprintf(
                 '<span id="%1$s">%2$s</span>',
                 esc_attr($id),
-                esc_html__('Siempre activa', 'sjb-wp-cookies')
+                esc_html(
+                    is_string($campo['texto'] ?? null)
+                        ? $campo['texto']
+                        : __('Siempre activa', 'sjb-wp-cookies')
+                )
             ),
             default => '',
         };
@@ -721,7 +900,8 @@ class Admin {
      * Información de solo lectura de la pestaña Estado.
      */
     private function pintarEstado(): void {
-        $contenedor = Ajustes::instancia()->idContenedor();
+        $ajustes = Ajustes::instancia();
+        $contenedor = $ajustes->idContenedor();
         $conflictos = $this->conflictos();
 
         echo '<table class="form-table" role="presentation"><tbody>';
@@ -739,6 +919,43 @@ class Admin {
         echo '<tr><th scope="row">' . esc_html__('Fuente de país en esta petición', 'sjb-wp-cookies') . '</th><td><p>';
         echo esc_html(Pais::fuente()->etiqueta());
         echo '</p></td></tr>';
+
+        $pagina = $ajustes->paginaPolitica();
+        $url = $pagina === 0 ? '' : get_permalink($pagina);
+
+        echo '<tr><th scope="row">' . esc_html__('Página de la política de cookies', 'sjb-wp-cookies') . '</th><td>';
+        if ($pagina === 0 || !is_string($url) || $url === '') {
+            echo '<div class="notice notice-warning inline"><p>';
+            echo esc_html__('No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General.', 'sjb-wp-cookies');
+            echo '</p></div>';
+        } else {
+            $idiomas = function_exists('pll_languages_list') ? pll_languages_list(['fields' => 'slug']) : [];
+            if (!is_array($idiomas) || $idiomas === []) {
+                echo '<p><a href="' . esc_url($url) . '">' . esc_html(get_the_title($pagina)) . '</a></p>';
+            } else {
+                foreach ($idiomas as $slug) {
+                    if (!is_string($slug) || $slug === '') {
+                        continue;
+                    }
+
+                    $traducida = function_exists('pll_get_post') ? pll_get_post($pagina, $slug) : 0;
+                    echo '<p><code>' . esc_html($slug) . '</code> ';
+                    if (is_int($traducida) && $traducida > 0) {
+                        $urlIdioma = get_permalink($traducida);
+                        $titulo = get_the_title($traducida);
+                        if (is_string($urlIdioma) && $urlIdioma !== '') {
+                            echo '<a href="' . esc_url($urlIdioma) . '">' . esc_html($titulo) . '</a>';
+                        } else {
+                            echo esc_html($titulo);
+                        }
+                    } else {
+                        echo esc_html__('Sin traducción: se enlaza la página original.', 'sjb-wp-cookies');
+                    }
+                    echo '</p>';
+                }
+            }
+        }
+        echo '</td></tr>';
 
         echo '<tr><th scope="row">' . esc_html__('Conflictos', 'sjb-wp-cookies') . '</th><td>';
         if ($conflictos === []) {

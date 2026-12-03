@@ -313,6 +313,7 @@
 
                 const datos = new FormData(formulario);
                 let pestana = '';
+                let idioma = '';
                 const valores = {};
 
                 datos.forEach((valor, nombre) => {
@@ -323,6 +324,11 @@
                     const clave = nombre.slice(prefijo.length, -1);
                     if (clave === '_pestana') {
                         pestana = valor;
+                        return;
+                    }
+
+                    if (clave === '_idioma') {
+                        idioma = valor;
                         return;
                     }
 
@@ -346,7 +352,7 @@
                 }
 
                 const boton = formulario.querySelector('[type="submit"]');
-                const respuesta = await peticiones.enviar('ajustes', { pestana, valores }, boton);
+                const respuesta = await peticiones.enviar('ajustes', { pestana, idioma, valores }, boton);
                 if (!respuesta || !respuesta.datos || typeof respuesta.datos.valores !== 'object' || respuesta.datos.valores === null) {
                     return;
                 }

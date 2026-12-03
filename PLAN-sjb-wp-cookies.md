@@ -6,9 +6,9 @@ Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyec
 
 **Leyenda de las casillas:** `[x]` hecho (probado y commiteado) · `[~]` parcial · `[ ]` pendiente. En las tablas: ✅ hecho · 🟡 parcial · ⬜ pendiente.
 
-- [~] **Fase 1:** 5 de 7 pasos hechos (F1-1 a F1-3b). El siguiente es F1-4. Cada paso, con su marca, al principio de la sección «Fase 1».
+- [~] **Fase 1:** 5 de 7 pasos hechos (F1-1 a F1-3b). En curso F1-4a: revisado, pendiente de probar y de commit. Cada paso, con su marca, al principio de la sección «Fase 1».
 - [ ] **Fase 2:** sin empezar.
-- [~] **Cambios pendientes:** 0 de 5 hechos; el 5 (snippet del interruptor) está a medias. Los demás van en F1-4.
+- [~] **Cambios pendientes:** 1 de 5 hechos (el 5, snippet del interruptor). Los otros cuatro, hechos en F1-4a: pendientes de probar y de commit.
 - [x] **Stub de GTM4WP para Intelephense** (`/home/tecnico/webproyects/wp.lan/project-stubs/gtm4wp-stubs.php`, fuera del repositorio): quita los avisos de las constantes de GTM4WP en `Admin.php` (2026-12-03, sin commit: la carpeta no es un repositorio).
 
 **Cómo se trabaja:** Claude analiza y prepara los prompts, el agente (Cursor) los ejecuta y Claude revisa el resultado con `git diff`. El commit lo hace siempre el usuario. Reglas completas en `~/.claude/CLAUDE.md`.
@@ -92,10 +92,11 @@ HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. In
 ### [x] F1-3b: shortcode de la política de cookies
 `[sjb_cookies_politica]`: el enlace solo sale donde se pone el shortcode en el mensaje; aviso de que es obligatorio bajo el campo; y confirmación con `confirm()` al guardar un mensaje propio sin él. Probado en wordpress.lan, 7 de 7 pruebas. Hecho el 2026-12-03, commit `19254d0`.
 
-### [ ] F1-4: textos e idiomas
-- [ ] Polylang en `Textos`: `registrarCadenas()` y traducción en `todos()`, también del enlace a la política (página traducida).
-- [ ] Cambios pendientes 1 a 4: texto de las categorías fijas, mensaje por defecto nuevo, texto por defecto en gris y aviso si falta la página de la política.
-- [ ] `.pot` y traducción al gallego (`.po` y `.mo`).
+### [~] F1-4: textos e idiomas
+**Planteamiento de idiomas (decidido el 2026-12-03):** base en español con las traducciones normales de WordPress (`.pot`, `.po`, `.mo`). Polylang es opcional. Sin Polylang, un texto por campo. Con Polylang, los textos se editan por idioma en los propios ajustes, según el idioma elegido en la barra superior del administrador; con «Todos los idiomas» los campos de texto salen desactivados. El idioma principal usa las claves planas de la opción y los demás, `traducciones[idioma][clave]`. Si un campo de un idioma está vacío, sale el texto por defecto en ese idioma. Gallego no obligatorio: de momento español e inglés.
+- [~] **F1-4a:** cambios pendientes 1 a 4 (categorías fijas, mensaje nuevo, texto en gris, aviso en Estado). Hecho y revisado el 2026-12-03; pendiente de probar y de commit. Su parte de Polylang (`registrarCadenas()` y `pll__()`) se sustituye en F1-4a-2.
+- [~] **F1-4a-2:** Polylang opcional con textos por idioma. Hecho y revisado el 2026-12-03 (12:50): pruebas A a D correctas (todos los idiomas, español, inglés y web); faltan E (página de la política), F (resto de F1-4a) y G (sin Polylang), y el commit, junto con F1-4a. Quita `registrarCadenas()` y `pll__()`; `Textos::idioma()`; `traducciones` en la opción; campos desactivados con «Todos los idiomas»; idioma enviado en el guardado; selector de la página de la política con el idioma principal; Estado con la página de cada idioma.
+- [ ] **F1-4b:** `.pot` y traducción al inglés (`.po`, `.mo` y `.l10n.php`), sin gallego. Después del commit de F1-4a-2.
 
 ### [ ] F1-5: cierre de la fase 1
 - [ ] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin).
@@ -376,7 +377,7 @@ Antes de cada caso, borrar las cookies `sjb_wp_cookies` y `moove_gdpr_popup` y l
 | 7 | Subir la versión de la política | Vuelve a salir el banner. | 🟡 F1-2 (la cookie deja de valer; falta verlo con el banner) |
 | 8 | Enlace `#sjb-cookies-ajustes` | Abre la configuración. | ✅ F1-3 (al cargar con el hash y con el shortcode) |
 | 9 | Visita desde un enlace con `?utm_source=prueba` y aceptar | Tras la recarga, Analytics atribuye la sesión a `prueba` (Tiempo real). | ⬜ necesita un contenedor real |
-| 10 | Web con Polylang en gallego | Banner en gallego. | ⬜ F1-4 |
+| 10 | Web con Polylang en español e inglés | Textos y página de la política por idioma; «Todos los idiomas» desactiva los campos de texto. | 🟡 F1-4a-2: pendiente de probar |
 | 11 | Con caché de página activa | Mismo HTML para todos. La decisión, correcta en cada navegador. | ⬜ |
 
 ### [ ] Migración de cada web
@@ -409,17 +410,17 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 
 ## [~] Cambios pendientes
 
-- [ ] **1. Texto de las categorías fijas en Ajustes → Categorías (en F1-4).** Hoy `Admin::pintarCampo()` pone «Siempre activa» en necesarias y en analítica, y en la analítica puede entenderse que siempre está aceptada. Cambiarlo por «Siempre se muestra» o «Siempre visible», con un texto propio para cada campo fijo (clave `texto` en `campos()`):
+- [~] **1. Texto de las categorías fijas en Ajustes → Categorías (en F1-4).** Hoy `Admin::pintarCampo()` pone «Siempre activa» en necesarias y en analítica, y en la analítica puede entenderse que siempre está aceptada. Cambiarlo por «Siempre se muestra» o «Siempre visible», con un texto propio para cada campo fijo (clave `texto` en `campos()`):
    - Necesarias: siempre aceptadas; el visitante no puede desactivarlas.
    - Analítica: siempre aparece en el banner; el visitante decide si la acepta.
-- [ ] **2. Mensaje por defecto del banner (en F1-4).** El texto actual de `Textos::todos()` («Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas.») suena raro. Se cambia en F1-4, antes de generar el `.pot`, por algo como «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites.». Acordado el 2026-12-03.
-- [ ] **3. Texto por defecto en gris en los campos vacíos (en F1-4).** En la pantalla de ajustes, los campos de texto del banner y las descripciones de las categorías muestran su texto por defecto como `placeholder`: se ve qué saldrá, pero no se guarda. No se rellena el campo con ese texto, porque se perderían la traducción con el `.po` y las mejoras futuras de los textos. Cambios: `Textos::porDefecto()` (método nuevo, público, que también usa `todos()`) y `Admin::pintarCampo()` pone el `placeholder` en los campos con texto por defecto. Acordado el 2026-12-03.
-- [ ] **4. Aviso si falta la página de la política (en F1-4).** Sin página elegida, `[sjb_cookies_politica]` no pinta nada y el mensaje por defecto acaba en «Más información en nuestra .». En F1-4: la pestaña Estado avisa de que falta la página de la política, y el mensaje nuevo se redacta para que no quede raro sin el enlace. Acordado el 2026-12-03.
-- [~] **5. Snippet del interruptor (después del commit de F1-3).** El interruptor accesible solo con CSS de `banner.css` (`input[type="checkbox"][role="switch"]`, acento en `:checked`, foco visible y `prefers-reduced-motion`) pasa a SNIPPETS-IA como snippet genérico, con su propio prompt (carpeta, `README.md`, `demo.html` y línea en el índice). Después se vuelve a copiar a `banner.css` con el comentario de origen. Acordado el 2026-12-03.
+- [~] **2. Mensaje por defecto del banner (en F1-4).** El texto actual de `Textos::todos()` («Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas.») suena raro. Se cambia en F1-4, antes de generar el `.pot`, por algo como «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites.». Acordado el 2026-12-03.
+- [~] **3. Texto por defecto en gris en los campos vacíos (en F1-4).** En la pantalla de ajustes, los campos de texto del banner y las descripciones de las categorías muestran su texto por defecto como `placeholder`: se ve qué saldrá, pero no se guarda. No se rellena el campo con ese texto, porque se perderían la traducción con el `.po` y las mejoras futuras de los textos. Cambios: `Textos::porDefecto()` (método nuevo, público, que también usa `todos()`) y `Admin::pintarCampo()` pone el `placeholder` en los campos con texto por defecto. Acordado el 2026-12-03.
+- [~] **4. Aviso si falta la página de la política (en F1-4).** Sin página elegida, `[sjb_cookies_politica]` no pinta nada y el mensaje por defecto acaba en «Más información en nuestra .». En F1-4: la pestaña Estado avisa de que falta la página de la política, y el mensaje nuevo se redacta para que no quede raro sin el enlace. Acordado el 2026-12-03.
+- [x] **5. Snippet del interruptor (después del commit de F1-3).** El interruptor accesible solo con CSS de `banner.css` (`input[type="checkbox"][role="switch"]`, acento en `:checked`, foco visible y `prefers-reduced-motion`) pasa a SNIPPETS-IA como snippet genérico, con su propio prompt (carpeta, `README.md`, `demo.html` y línea en el índice). Después se vuelve a copiar a `banner.css` con el comentario de origen. Acordado el 2026-12-03.
     - [x] Crear `sjb-switch-css-only` en SNIPPETS-IA (clase `sjb-switch`, tamaños en `em`, variables `--sjb-switch-*`, `:disabled` y `forced-colors`), con el círculo centrado a cualquier tamaño y el carril apagado en `#8c8f94` (3,24:1) (2026-12-03, SNIPPETS-IA `ea64a44`).
     - [x] Hacer que el snippet resista los estilos de checkbox del host (`forms.css` del escritorio de WordPress: la ✓, el margen y el `float` del `::before`, y el `box-shadow` del foco) (2026-12-03, SNIPPETS-IA `b9365d5`).
-    - [~] Copiarlo a `banner.css` en lugar de las reglas actuales, con el comentario de origen; clase `sjb-switch` en los checkboxes de `Frontend::banner()` y `--sjb-switch-acento: var(--sjb-cookies-acento)`. Hecho, revisado y probado en wordpress.lan el 2026-12-03 (copia idéntica al snippet); pendiente de commit.
-    - [~] Copiarlo también a `admin.css` y usarlo en los campos `interruptor` de los ajustes (Marketing y Preferencias): `class="sjb-switch"` y `role="switch"` en `Admin::pintarCampo()`; acento con `--wp-admin-theme-color`. Hecho, revisado y probado en wordpress.lan el 2026-12-03 (copia idéntica al snippet); pendiente de commit.
+    - [x] Copiarlo a `banner.css` en lugar de las reglas actuales, con el comentario de origen; clase `sjb-switch` en los checkboxes de `Frontend::banner()` y `--sjb-switch-acento: var(--sjb-cookies-acento)`. Probado en wordpress.lan (2026-12-03, `2f06ac5`).
+    - [x] Copiarlo también a `admin.css` y usarlo en los campos `interruptor` de los ajustes (Marketing y Preferencias): `class="sjb-switch"` y `role="switch"` en `Admin::pintarCampo()`; acento con `--wp-admin-theme-color`. Probado en wordpress.lan (2026-12-03, `2f06ac5`).
 
 ## [ ] Mejoras futuras
 

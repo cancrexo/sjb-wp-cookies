@@ -268,6 +268,14 @@ class Frontend {
             return '';
         }
 
+        // Traducción de la página en el idioma actual. Si no hay, se queda la original.
+        if (function_exists('pll_get_post')) {
+            $traducida = pll_get_post($pagina);
+            if (is_int($traducida) && $traducida > 0) {
+                $pagina = $traducida;
+            }
+        }
+
         $url = get_permalink($pagina);
         if (!is_string($url) || $url === '') {
             return '';
