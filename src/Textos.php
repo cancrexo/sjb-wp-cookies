@@ -44,7 +44,7 @@ class Textos {
         $defecto = [
             'titulo' => __('Usamos cookies', 'sjb-wp-cookies'),
             'mensaje' => __(
-                'Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas.',
+                'Usamos cookies de analítica y, si hace falta, de otras categorías. Puedes aceptarlas, rechazarlas o configurarlas. Más información en nuestra [sjb_cookies_politica].',
                 'sjb-wp-cookies'
             ),
             'boton_aceptar' => __('Aceptar', 'sjb-wp-cookies'),

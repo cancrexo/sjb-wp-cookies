@@ -329,6 +329,22 @@
                     valores[clave] = valor;
                 });
 
+                // El enlace a la política solo sale donde esté el shortcode. Un mensaje
+                // propio que no lo lleve pide confirmación: Cancelar no envía nada.
+                // El campo vacío usa el texto por defecto, que ya lo incluye.
+                if (
+                    pestana === 'banner'
+                    && typeof config.shortcodePolitica === 'string'
+                    && config.shortcodePolitica !== ''
+                ) {
+                    const mensaje = typeof valores.mensaje === 'string' ? valores.mensaje.trim() : '';
+                    if (mensaje !== '' && !mensaje.includes('[' + config.shortcodePolitica)) {
+                        if (!window.confirm(config.textos.avisoPolitica)) {
+                            return;
+                        }
+                    }
+                }
+
                 const boton = formulario.querySelector('[type="submit"]');
                 const respuesta = await peticiones.enviar('ajustes', { pestana, valores }, boton);
                 if (!respuesta || !respuesta.datos || typeof respuesta.datos.valores !== 'object' || respuesta.datos.valores === null) {

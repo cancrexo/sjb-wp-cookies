@@ -114,6 +114,8 @@ class Admin {
             return $opciones;
         };
 
+        $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
+
         return match ($pestana) {
             Pestana::GENERAL => [
                 [
@@ -126,7 +128,11 @@ class Admin {
                     'clave' => 'pagina_politica',
                     'tipo' => 'pagina',
                     'etiqueta' => __('Página de la política de cookies', 'sjb-wp-cookies'),
-                    'descripcion' => __('El mensaje del banner enlaza a esta página.', 'sjb-wp-cookies'),
+                    'descripcion' => sprintf(
+                        /* translators: %s: shortcode de la política de cookies, entre corchetes. */
+                        __('El shortcode %s enlaza a esta página. Úsalo en el mensaje del banner.', 'sjb-wp-cookies'),
+                        $shortcode
+                    ),
                 ],
                 [
                     'clave' => 'version_politica',
@@ -210,7 +216,11 @@ class Admin {
                     'clave' => 'mensaje',
                     'tipo' => 'html',
                     'etiqueta' => __('Mensaje', 'sjb-wp-cookies'),
-                    'descripcion' => __('Admite enlaces, negrita, cursiva y saltos de línea. Vacío: texto por defecto.', 'sjb-wp-cookies'),
+                    'descripcion' => sprintf(
+                        /* translators: %s: shortcode de la política de cookies, entre corchetes. */
+                        __('Obligatorio: escribe %s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD lo exige. Admite enlaces, negrita, cursiva y saltos de línea. Vacío: texto por defecto, que ya lo incluye.', 'sjb-wp-cookies'),
+                        $shortcode
+                    ),
                 ],
                 [
                     'clave' => 'boton_aceptar',
@@ -619,10 +629,13 @@ class Admin {
             true
         );
 
+        $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
+
         $config = [
             'raiz' => rest_url(Api::ESPACIO . '/'),
             'nonce' => wp_create_nonce('wp_rest'),
             'tiempo' => 15000,
+            'shortcodePolitica' => Frontend::SHORTCODE_POLITICA,
             'textos' => [
                 'guardando' => __('Guardando…', 'sjb-wp-cookies'),
                 'errorRed' => __('No se ha podido conectar con el servidor.', 'sjb-wp-cookies'),
@@ -630,6 +643,11 @@ class Admin {
                 'errorPermiso' => __('No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página.', 'sjb-wp-cookies'),
                 'errorDesconocido' => __('Se ha producido un error inesperado.', 'sjb-wp-cookies'),
                 'cerrar' => __('Cerrar', 'sjb-wp-cookies'),
+                'avisoPolitica' => sprintf(
+                    /* translators: %s: shortcode de la política de cookies, entre corchetes. */
+                    __('El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD lo exige. ¿Guardar igualmente?', 'sjb-wp-cookies'),
+                    $shortcode
+                ),
             ],
         ];
 

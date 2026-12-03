@@ -33,6 +33,11 @@ class Frontend {
     public const string CLAVE_PAIS = 'sjb_wp_cookies_pais';
 
     /**
+     * Shortcode del enlace a la política de cookies.
+     */
+    public const string SHORTCODE_POLITICA = 'sjb_cookies_politica';
+
+    /**
      * Imprime el consentimiento al principio de la cabecera.
      */
     protected function inicializar(): void {
@@ -40,6 +45,7 @@ class Frontend {
         add_action('wp_enqueue_scripts', [$this, 'encolar']);
         add_action('wp_footer', [$this, 'banner']);
         add_shortcode('sjb_cookies_ajustes', [$this, 'shortcodeAjustes']);
+        add_shortcode(self::SHORTCODE_POLITICA, [$this, 'shortcodePolitica']);
     }
 
     /**
@@ -157,17 +163,14 @@ class Frontend {
             . '" role="region" aria-labelledby="sjb-cookies-titulo" hidden>' . "\n";
         echo '<p id="sjb-cookies-titulo" class="sjb-cookies-titulo">' . esc_html($textos['titulo']) . '</p>' . "\n";
         echo '<p class="sjb-cookies-mensaje">';
-        echo wp_kses($textos['mensaje'], Admin::HTML_PERMITIDO);
-
-        $pagina = $ajustes->paginaPolitica();
-        if ($pagina > 0) {
-            $url = get_permalink($pagina);
-            if (is_string($url) && $url !== '') {
-                echo ' <a class="sjb-cookies-politica" href="' . esc_url($url) . '">'
-                    . esc_html($textos['enlace_politica']) . '</a>';
-            }
-        }
-
+        $mensaje = wp_kses($textos['mensaje'], Admin::HTML_PERMITIDO);
+        // Solo este shortcode: uno del tema pegado en el mensaje no se ejecuta en el banner.
+        $procesado = preg_replace_callback(
+            '/' . get_shortcode_regex([self::SHORTCODE_POLITICA]) . '/',
+            'do_shortcode_tag',
+            $mensaje
+        );
+        echo is_string($procesado) ? $procesado : $mensaje;
         echo '</p>' . "\n";
         echo '<div class="sjb-cookies-acciones">' . "\n";
         $this->boton('aceptar', $textos['boton_aceptar']);
@@ -235,6 +238,42 @@ class Frontend {
         }
 
         return '<a href="#sjb-cookies-ajustes" class="sjb-cookies-ajustes">' . esc_html($texto) . '</a>';
+    }
+
+    /**
+     * Enlace a la página de la política. Vacío si no hay página o no tiene URL.
+     *
+     * No depende del contenedor de Tag Manager: sirve en cualquier página.
+     *
+     * @param array<string, string>|string $atributos Atributo opcional texto.
+     */
+    public function shortcodePolitica(array|string $atributos = []): string {
+        if (!is_array($atributos)) {
+            $atributos = [];
+        }
+
+        $atributos = shortcode_atts(
+            ['texto' => ''],
+            $atributos,
+            self::SHORTCODE_POLITICA
+        );
+
+        $texto = is_string($atributos['texto']) ? trim($atributos['texto']) : '';
+        if ($texto === '') {
+            $texto = Textos::instancia()->todos()['enlace_politica'];
+        }
+
+        $pagina = Ajustes::instancia()->paginaPolitica();
+        if ($pagina === 0) {
+            return '';
+        }
+
+        $url = get_permalink($pagina);
+        if (!is_string($url) || $url === '') {
+            return '';
+        }
+
+        return '<a class="sjb-cookies-politica" href="' . esc_url($url) . '">' . esc_html($texto) . '</a>';
     }
 
     /**
