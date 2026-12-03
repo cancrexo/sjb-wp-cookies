@@ -18,5 +18,6 @@ return array(
     'SJB\\WpCookies\\Frontend' => $baseDir . '/src/Frontend.php',
     'SJB\\WpCookies\\Pais' => $baseDir . '/src/Pais.php',
     'SJB\\WpCookies\\Plugin' => $baseDir . '/src/Plugin.php',
+    'SJB\\WpCookies\\Textos' => $baseDir . '/src/Textos.php',
     'SJB\\WpCookies\\Traits\\Singleton' => $baseDir . '/src/Traits/Singleton.php',
 );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Cabecera pública: consentimiento, país y carga de Tag Manager.
+ * Parte pública: cabecera de Tag Manager, banner y shortcode.
  *
  * @package sjb-wp-cookies
  * @author  Daniel "Cancrexo" Prol <cancrexo@gmail.com>
@@ -11,12 +11,13 @@ declare(strict_types=1);
 namespace SJB\WpCookies;
 
 use SJB\WpCookies\Enums\Categoria;
+use SJB\WpCookies\Enums\Posicion;
 use SJB\WpCookies\Traits\Singleton;
 
 defined('ABSPATH') || exit;
 
 /**
- * Imprime en wp_head la configuración y cabecera.js, iguales para todos los visitantes.
+ * Imprime la cabecera, el banner y el shortcode. El HTML es el mismo para todos los visitantes.
  */
 class Frontend {
     use Singleton;
@@ -36,6 +37,9 @@ class Frontend {
      */
     protected function inicializar(): void {
         add_action('wp_head', [$this, 'cabecera'], 0);
+        add_action('wp_enqueue_scripts', [$this, 'encolar']);
+        add_action('wp_footer', [$this, 'banner']);
+        add_shortcode('sjb_cookies_ajustes', [$this, 'shortcodeAjustes']);
     }
 
     /**
@@ -94,5 +98,150 @@ class Frontend {
                 'data-no-defer' => '1',
             ]
         );
+    }
+
+    /**
+     * Estilos y script del banner. El script va en la cabecera, con defer.
+     */
+    public function encolar(): void {
+        $ajustes = Ajustes::instancia();
+        if ($ajustes->idContenedor() === '') {
+            return;
+        }
+
+        $manejador = Plugin::SLUG . '-banner';
+
+        wp_enqueue_style(
+            $manejador,
+            plugins_url('assets/css/banner.css', Plugin::ruta()),
+            [],
+            Plugin::VERSION
+        );
+
+        wp_enqueue_script(
+            $manejador,
+            plugins_url('assets/js/banner.js', Plugin::ruta()),
+            [],
+            Plugin::VERSION,
+            [
+                'strategy' => 'defer',
+                'in_footer' => false,
+            ]
+        );
+
+        $color = $ajustes->colorAcento();
+        if ($color !== '') {
+            wp_add_inline_style($manejador, ':root{--sjb-cookies-acento:' . $color . ';}');
+        }
+    }
+
+    /**
+     * HTML del banner y de la configuración. No lee la cookie ni el país.
+     */
+    public function banner(): void {
+        $ajustes = Ajustes::instancia();
+        if ($ajustes->idContenedor() === '') {
+            return;
+        }
+
+        $textos = Textos::instancia()->todos();
+        $posicion = $ajustes->posicion();
+
+        // El fondo solo existe en el centro. Arriba y abajo dejan la página visible.
+        if ($posicion === Posicion::CENTRO) {
+            echo '<div class="sjb-cookies-fondo" hidden></div>' . "\n";
+        }
+
+        echo '<div id="sjb-cookies-banner" class="sjb-cookies-banner sjb-cookies-banner--'
+            . esc_attr($posicion->value)
+            . '" role="region" aria-labelledby="sjb-cookies-titulo" hidden>' . "\n";
+        echo '<p id="sjb-cookies-titulo" class="sjb-cookies-titulo">' . esc_html($textos['titulo']) . '</p>' . "\n";
+        echo '<p class="sjb-cookies-mensaje">';
+        echo wp_kses($textos['mensaje'], Admin::HTML_PERMITIDO);
+
+        $pagina = $ajustes->paginaPolitica();
+        if ($pagina > 0) {
+            $url = get_permalink($pagina);
+            if (is_string($url) && $url !== '') {
+                echo ' <a class="sjb-cookies-politica" href="' . esc_url($url) . '">'
+                    . esc_html($textos['enlace_politica']) . '</a>';
+            }
+        }
+
+        echo '</p>' . "\n";
+        echo '<div class="sjb-cookies-acciones">' . "\n";
+        $this->boton('aceptar', $textos['boton_aceptar']);
+        $this->boton('rechazar', $textos['boton_rechazar']);
+        $this->boton('configurar', $textos['boton_configurar']);
+        echo '</div>' . "\n";
+        echo '</div>' . "\n";
+
+        echo '<dialog id="sjb-cookies-configuracion" class="sjb-cookies-configuracion"'
+            . ' aria-labelledby="sjb-cookies-titulo-configuracion">' . "\n";
+        echo '<p id="sjb-cookies-titulo-configuracion" class="sjb-cookies-titulo">'
+            . esc_html($textos['titulo_configuracion']) . '</p>' . "\n";
+
+        foreach ($ajustes->categoriasActivas() as $categoria) {
+            $valor = $categoria->value;
+            $idDesc = 'sjb-cookies-desc-' . $valor;
+
+            echo '<div class="sjb-cookies-categoria">';
+            if ($categoria->obligatoria()) {
+                echo '<p class="sjb-cookies-categoria-nombre">' . esc_html($categoria->etiqueta()) . '</p>';
+                echo '<p class="sjb-cookies-siempre">' . esc_html($textos['siempre_activa']) . '</p>';
+            } else {
+                $id = 'sjb-cookies-' . $valor;
+                echo '<label class="sjb-cookies-categoria-nombre" for="' . esc_attr($id) . '">'
+                    . esc_html($categoria->etiqueta()) . '</label>';
+                echo '<input type="checkbox" role="switch" name="' . esc_attr($valor) . '" id="'
+                    . esc_attr($id) . '" aria-describedby="' . esc_attr($idDesc) . '">';
+            }
+            echo '<p class="sjb-cookies-categoria-desc" id="' . esc_attr($idDesc) . '">'
+                . esc_html($textos['desc_' . $valor]) . '</p>';
+            echo '</div>' . "\n";
+        }
+
+        echo '<div class="sjb-cookies-acciones">' . "\n";
+        $this->boton('guardar', $textos['boton_guardar']);
+        $this->boton('aceptar', $textos['boton_aceptar_todo']);
+        $this->boton('rechazar', $textos['boton_rechazar_todo']);
+        echo '</div>' . "\n";
+        echo '</dialog>' . "\n";
+    }
+
+    /**
+     * Enlace para volver a abrir la configuración. Vacío si no hay contenedor.
+     *
+     * @param array<string, string>|string $atributos
+     */
+    public function shortcodeAjustes(array|string $atributos = []): string {
+        if (Ajustes::instancia()->idContenedor() === '') {
+            return '';
+        }
+
+        if (!is_array($atributos)) {
+            $atributos = [];
+        }
+
+        $atributos = shortcode_atts(
+            ['texto' => ''],
+            $atributos,
+            'sjb_cookies_ajustes'
+        );
+
+        $texto = is_string($atributos['texto']) ? trim($atributos['texto']) : '';
+        if ($texto === '') {
+            $texto = Textos::instancia()->todos()['enlace_ajustes'];
+        }
+
+        return '<a href="#sjb-cookies-ajustes" class="sjb-cookies-ajustes">' . esc_html($texto) . '</a>';
+    }
+
+    /**
+     * Botón de la primera capa o de la configuración. El mismo marcado en los seis.
+     */
+    private function boton(string $accion, string $texto): void {
+        echo '<button type="button" class="sjb-cookies-boton" data-sjb-accion="'
+            . esc_attr($accion) . '">' . esc_html($texto) . '</button>' . "\n";
     }
 }

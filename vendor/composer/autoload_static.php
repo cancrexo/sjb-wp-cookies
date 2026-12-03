@@ -33,6 +33,7 @@ class ComposerStaticInitda6a312475f4cf7bf9981ef2c4a6e7f6
         'SJB\\WpCookies\\Frontend' => __DIR__ . '/../..' . '/src/Frontend.php',
         'SJB\\WpCookies\\Pais' => __DIR__ . '/../..' . '/src/Pais.php',
         'SJB\\WpCookies\\Plugin' => __DIR__ . '/../..' . '/src/Plugin.php',
+        'SJB\\WpCookies\\Textos' => __DIR__ . '/../..' . '/src/Textos.php',
         'SJB\\WpCookies\\Traits\\Singleton' => __DIR__ . '/../..' . '/src/Traits/Singleton.php',
     );
 

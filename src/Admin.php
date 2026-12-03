@@ -42,7 +42,7 @@ class Admin {
      *
      * @var array<string, array<string, bool>>
      */
-    private const array HTML_PERMITIDO = [
+    public const array HTML_PERMITIDO = [
         'a' => [
             'href' => true,
             'target' => true,
