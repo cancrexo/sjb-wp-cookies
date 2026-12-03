@@ -170,6 +170,12 @@ class Admin {
                     'opciones' => $etiquetas(Retardo::cases()),
                     'enum' => Retardo::class,
                 ],
+                [
+                    'clave' => 'borrar_al_desinstalar',
+                    'tipo' => 'interruptor',
+                    'etiqueta' => __('Borrar los datos al desinstalar', 'sjb-wp-cookies'),
+                    'descripcion' => __('Si lo activas, al desinstalar el plugin se borran todos sus ajustes y textos, de todos los idiomas. Si no, se conservan por si lo vuelves a instalar. Las cookies que ya tienen los visitantes en su navegador no se pueden borrar: caducan solas.', 'sjb-wp-cookies'),
+                ],
             ],
             Pestana::CATEGORIAS => [
                 [

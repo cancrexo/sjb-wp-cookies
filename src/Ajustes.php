@@ -50,6 +50,7 @@ class Ajustes {
             'version_politica' => 1,
             'meses' => 12,
             'retardo' => Retardo::IDLE->value,
+            'borrar_al_desinstalar' => false,
             'marketing' => false,
             'preferencias' => false,
             'desc_necesarias' => '',

@@ -64,9 +64,17 @@ class Plugin {
     }
 
     /**
-     * Borra la opción al desinstalar el plugin.
+     * Borra la opción al desinstalar solo si el usuario lo ha pedido.
+     *
+     * Antes se borraba siempre. En la desinstalación Ajustes no está cargado,
+     * así que se lee la opción directamente. sanearValor() guarda el interruptor
+     * como bool: solo true provoca el borrado. Si no existe, no es un array o
+     * no trae la clave, se conserva.
      */
     public static function desinstalar(): void {
-        delete_option(self::OPCION);
+        $opcion = get_option(self::OPCION, []);
+        if (is_array($opcion) && ($opcion['borrar_al_desinstalar'] ?? null) === true) {
+            delete_option(self::OPCION);
+        }
     }
 }
