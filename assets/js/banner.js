@@ -61,6 +61,16 @@
                 this.cerrarConfiguracion();
             });
 
+            const flotante = document.getElementById('sjb-cookies-flotante');
+            if (flotante) {
+                flotante.addEventListener('click', () => {
+                    this.abrirConfiguracion();
+                });
+                if (this.consentimiento.decision !== null) {
+                    flotante.hidden = false;
+                }
+            }
+
             // Si además hay ancla, la configuración se abre después y se queda con el foco.
             if (this.consentimiento.decision === null) {
                 this.mostrar();

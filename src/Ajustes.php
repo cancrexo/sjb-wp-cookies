@@ -12,6 +12,7 @@ namespace SJB\WpCookies;
 
 use SJB\WpCookies\Enums\Categoria;
 use SJB\WpCookies\Enums\Posicion;
+use SJB\WpCookies\Enums\PosicionBoton;
 use SJB\WpCookies\Enums\Retardo;
 use SJB\WpCookies\Traits\Singleton;
 
@@ -65,6 +66,8 @@ class Ajustes {
             'boton_guardar' => '',
             'color' => '',
             'posicion' => Posicion::ABAJO->value,
+            'boton_flotante' => false,
+            'posicion_boton' => PosicionBoton::IZQUIERDA->value,
             'traducciones' => [],
         ];
     }

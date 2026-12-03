@@ -12,6 +12,7 @@ namespace SJB\WpCookies;
 
 use SJB\WpCookies\Enums\Categoria;
 use SJB\WpCookies\Enums\Posicion;
+use SJB\WpCookies\Enums\PosicionBoton;
 use SJB\WpCookies\Traits\Singleton;
 
 defined('ABSPATH') || exit;
@@ -210,6 +211,37 @@ class Frontend {
         $this->boton('rechazar', $textos['boton_rechazar_todo']);
         echo '</div>' . "\n";
         echo '</dialog>' . "\n";
+
+        $this->botonFlotante();
+    }
+
+    /**
+     * Botón redondo para volver a abrir la configuración. Solo se imprime si está activo.
+     *
+     * Sale oculto: el script lo muestra cuando el visitante ya ha elegido.
+     */
+    private function botonFlotante(): void {
+        $ajustes = Ajustes::instancia()->todos();
+        if (empty($ajustes['boton_flotante'])) {
+            return;
+        }
+
+        $valor = $ajustes['posicion_boton'] ?? '';
+        $posicion = PosicionBoton::tryFrom(is_string($valor) ? $valor : '') ?? PosicionBoton::IZQUIERDA;
+        $texto = Textos::instancia()->todos()['enlace_ajustes'];
+
+        echo '<button type="button" id="sjb-cookies-flotante" class="sjb-cookies-flotante sjb-cookies-flotante--'
+            . esc_attr($posicion->value)
+            . '" aria-label="' . esc_attr($texto) . '" hidden>' . "\n";
+        // Círculo con mordisco y pepitas recortadas (evenodd) para que se vean sobre el fondo.
+        echo '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">'
+            . '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z'
+            . 'M7.35 8.5a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0z'
+            . 'M10.8 12a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z'
+            . 'M7 16.1a1 1 0 1 0 2 0 1 1 0 1 0-2 0z'
+            . 'M14.65 15.45a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0z"/>'
+            . '</svg>' . "\n";
+        echo '</button>' . "\n";
     }
 
     /**

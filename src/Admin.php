@@ -12,6 +12,7 @@ namespace SJB\WpCookies;
 
 use SJB\WpCookies\Enums\Pestana;
 use SJB\WpCookies\Enums\Posicion;
+use SJB\WpCookies\Enums\PosicionBoton;
 use SJB\WpCookies\Enums\Retardo;
 use SJB\WpCookies\Traits\Singleton;
 
@@ -282,6 +283,20 @@ class Admin {
                     'descripcion' => __('Arriba y abajo son una barra. Centro es una ventana con un fondo semitransparente.', 'sjb-wp-cookies'),
                     'opciones' => $etiquetas(Posicion::cases()),
                     'enum' => Posicion::class,
+                ],
+                [
+                    'clave' => 'boton_flotante',
+                    'tipo' => 'interruptor',
+                    'etiqueta' => __('Botón flotante', 'sjb-wp-cookies'),
+                    'descripcion' => __('Muestra abajo un botón redondo con un icono de cookie para que el visitante pueda cambiar su elección. Solo sale cuando ya ha elegido. Si ya tienes el enlace «Configurar cookies» en el pie o en el menú, no hace falta.', 'sjb-wp-cookies'),
+                ],
+                [
+                    'clave' => 'posicion_boton',
+                    'tipo' => 'selector',
+                    'etiqueta' => __('Posición del botón flotante', 'sjb-wp-cookies'),
+                    'descripcion' => __('Izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat.', 'sjb-wp-cookies'),
+                    'opciones' => $etiquetas(PosicionBoton::cases()),
+                    'enum' => PosicionBoton::class,
                 ],
             ],
             Pestana::ESTADO => [],
