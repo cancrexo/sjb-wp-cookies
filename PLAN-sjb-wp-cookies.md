@@ -6,7 +6,7 @@ Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyec
 
 **Leyenda de las casillas:** `[x]` hecho (probado y commiteado) · `[~]` parcial · `[ ]` pendiente. En las tablas: ✅ hecho · 🟡 parcial · ⬜ pendiente.
 
-- [~] **Fase 1:** F1-1 a F1-3b, F1-4a y F1-4a-2 hechos. En curso F1-4: faltan F1-4c (interruptor para borrar los datos al desinstalar, antes de F1-4b) y F1-4b (`.pot` e inglés). Después, F1-5. Cada paso, con su marca, al principio de la sección «Fase 1».
+- [~] **Fase 1:** F1-1 a F1-3b, F1-4a, F1-4a-2 y F1-4c hechos. En curso F1-4b (`.pot` e inglés). Después, F1-5. Cada paso, con su marca, al principio de la sección «Fase 1».
 - [ ] **Fase 2:** sin empezar.
 - [x] **Cambios pendientes:** 5 de 5 hechos (2026-12-03, 7eb489c).
 - [x] **Stub de GTM4WP para Intelephense** (`/home/tecnico/webproyects/wp.lan/project-stubs/gtm4wp-stubs.php`, fuera del repositorio): quita los avisos de las constantes de GTM4WP en `Admin.php` (2026-12-03, sin commit: la carpeta no es un repositorio).
@@ -60,7 +60,7 @@ Solo para nuestras webs. No se publica.
   - El país se decide en el navegador (Cloudflare, `pais.php` o zona horaria), y el resultado se guarda en `sessionStorage`.
   - Sin decisión previa, en el EEE, Reino Unido o Suiza, o si el país no se conoce, no se carga Tag Manager.
   - En el resto, se carga con retraso.
-- **Idiomas:** español y gallego. Los textos del banner se traducen con Polylang si está activo.
+- **Idiomas** (cambiado el 2026-12-03): español de base y, de momento, inglés; el gallego no es obligatorio. Los textos por defecto se traducen con los ficheros de idioma de WordPress. Con Polylang activo, los textos propios se escriben por idioma en los ajustes, según el idioma de la barra del administrador.
 - **Estilo:** usa las fuentes del tema y no carga fuentes externas.
 - **Caché:** el HTML es el mismo para todos los visitantes. Todo lo que depende del visitante se decide en el navegador.
 - **Fase 1:** sin registro de consentimientos en la base de datos.
@@ -96,13 +96,14 @@ HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. In
 **Planteamiento de idiomas (decidido el 2026-12-03):** base en español con las traducciones normales de WordPress (`.pot`, `.po`, `.mo`). Polylang es opcional. Sin Polylang, un texto por campo. Con Polylang, los textos se editan por idioma en los propios ajustes, según el idioma elegido en la barra superior del administrador; con «Todos los idiomas» los campos de texto salen desactivados. El idioma principal usa las claves planas de la opción y los demás, `traducciones[idioma][clave]`. Si un campo de un idioma está vacío, sale el texto por defecto en ese idioma. Gallego no obligatorio: de momento español e inglés.
 - [x] **F1-4a:** cambios pendientes 1 a 4 (categorías fijas, mensaje nuevo, texto en gris, aviso en Estado). Probado en wordpress.lan. Su parte de Polylang con `registrarCadenas()` y `pll__()` se sustituyó en F1-4a-2. (2026-12-03, 7eb489c) (commit común con F1-4a-2).
 - [x] **F1-4a-2:** Polylang opcional con textos por idioma: `Textos::idioma()`, `traducciones` en la opción, campos de texto desactivados con «Todos los idiomas», idioma enviado en el guardado, selector de la página de la política con el idioma principal y Estado con la página de cada idioma. Probado en wordpress.lan con Polylang (todos los idiomas, español, inglés, web, página de la política) y sin Polylang. (2026-12-03, 7eb489c).
-- [~] **F1-4c:** interruptor «Borrar los datos al desinstalar» en la pestaña General (se hace antes de F1-4b). Sin funciones nuevas. Hecho, revisado y probado el 2026-12-03 (pantalla; desinstalación con el interruptor apagado y encendido): pendiente de commit.
+- [x] **F1-4c:** interruptor «Borrar los datos al desinstalar» en la pestaña General (se hace antes de F1-4b). Sin funciones nuevas. Hecho, revisado y probado (pantalla; desinstalación con el interruptor apagado y encendido). (2026-12-03, 862f0d1)
     - [ ] Clave `borrar_al_desinstalar` en `Ajustes::valoresPorDefecto()`, apagada por defecto, y un campo de tipo `interruptor` en `campos()` de la pestaña General. Texto de ayuda: al activarlo se borran los ajustes y los textos de todos los idiomas; las cookies de los visitantes caducan solas y no se pueden borrar.
     - [ ] `Plugin::desinstalar()`: hoy borra siempre la opción `sjb_wp_cookies`. Pasa a leerla con `get_option()` y a borrarla solo si el interruptor está activo.
     - [ ] Prueba, a cargo del usuario (toca la base de datos): desinstalar con el interruptor apagado (la opción se queda) y encendido (se borra).
-- [ ] **F1-4b:** `.pot` y traducción al inglés (`.po`, `.mo` y `.l10n.php`), sin gallego. Después del commit de F1-4a-2.
+- [~] **F1-4b:** `.pot` y traducción al inglés (`sjb-wp-cookies.pot`, `-en_US.po`, `.mo` y `.l10n.php`), sin gallego. Hecho, revisado y probado el 2026-12-03 (web en inglés y en español, textos propios y texto en gris según la barra; y administrador en inglés): pendiente de commit. Al cambiar el `.po`, regenerar `.mo` y `.l10n.php` a la vez.
 
 ### [ ] F1-5: cierre de la fase 1
+Se hace en dos prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de cuatro textos, con los ficheros de idioma regenerados) y **F1-5b** (`README.md`, `gtm/base.json` y las pruebas que falten).
 - [ ] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin).
 - [ ] `README.md` para quien instala y configura el plugin en una web:
     - [ ] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y plugins que hay que desactivar antes (GDPR Cookie Compliance, sjb-rgpd-gtm; GTM4WP con el contenedor en Off).
@@ -110,7 +111,8 @@ HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. In
     - [ ] Configuración de Google Tag Manager: crear o revisar el contenedor, la etiqueta de Google (`G-…`) en todas las páginas, quitar las etiquetas de Consent Mode y de banner, y publicar.
     - [ ] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
     - [ ] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento), `dataLayer` en la consola y `gtm.js` en Network.
-- [ ] `gtm/base.json`: contenedor de Tag Manager para importar en una web sin WooCommerce (acordado el 2026-12-03). Lleva la variable «ID Analytics» (el `G-…` de la propiedad) y la etiqueta de Google en todas las páginas, con la comprobación de consentimiento de analítica. En cada web: importar, poner el `G-…` y publicar. El README explica cómo importarlo (Admin → Importar contenedor → Combinar) y cómo comprobarlo. Más adelante `tienda.json` (fase 2) lo ampliará con los eventos de WooCommerce. Se escribe a mano y el usuario lo importa en un contenedor de pruebas; si falla, se corrige con el error que dé. Respaldo: montar la etiqueta a mano en un contenedor de pruebas, exportarlo y limpiar los IDs propios (acordado el 2026-12-03).
+- [ ] `gtm/base.json`: contenedor de Tag Manager para importar en una web sin WooCommerce (acordado el 2026-12-03). Lleva la variable «ID Analytics» (el `G-…` de la propiedad) y la etiqueta de Google en todas las páginas, con la comprobación de consentimiento de analítica. **Se importa con «Sobrescribir»:** el espacio de trabajo queda exactamente como el fichero, sin etiquetas duplicadas ni borrado a mano (el usuario recrea los contenedores desde cero). En cada web: importar con Sobrescribir, poner el `G-…` en la variable y publicar. El README explica cómo importarlo (Administrador → Importar contenedor → Sobrescribir; con «Combinar» habría que borrar antes la etiqueta de Google antigua) y cómo comprobarlo. Más adelante `tienda.json` (fase 2) lo ampliará con los eventos de WooCommerce. Se escribe a mano y el usuario lo importa en un contenedor de pruebas; si falla, se corrige con el error que dé. Respaldo: montar la etiqueta a mano en un contenedor de pruebas, exportarlo y limpiar los IDs propios (acordado el 2026-12-03).
+- [ ] Opcional: pulir cuatro textos del original y regenerar `.pot`, `.po`, `.mo` y `.l10n.php`: «Sin un ID GTM- no se carga Tag Manager» (guion final), «Súbelo…» (decir que es el número de versión), «el texto en gris» (decir que es el de ejemplo) y «la AEPD» (desarrollar el nombre).
 - [ ] `CHANGELOG.md`, empezando por la 1.0.0, la primera versión funcional. Después, una entrada por versión.
 - [ ] Pruebas de la fase 1 que falten.
 
@@ -394,7 +396,7 @@ Pasos para cada web (se copian como lista propia cuando se migre cada una):
 
 - [ ] Desactivar GDPR Cookie Compliance y sjb-rgpd-gtm. En las tiendas, desactivar todavía no GTM4WP: mantener sus eventos hasta la fase 2, con su opción de contenedor en **Off**.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política.
-- [ ] En Tag Manager: pausar o borrar las etiquetas de Consent Mode o de banner y publicar. En una web sin tienda, o nueva, importar `gtm/base.json` (F1-5) en lugar de configurar la etiqueta a mano.
+- [ ] En Tag Manager: importar `gtm/base.json` (web sin tienda; en las tiendas, `gtm/tienda.json` cuando exista, hasta entonces la etiqueta de Google a mano) con «Sobrescribir», poner el `G-…` en la variable y publicar. Eso deja el contenedor sin etiquetas de Consent Mode ni de banner.
 - [ ] Pasar las pruebas 1 a 6.
 
 ## [ ] Fase 2: eventos de WooCommerce para Analytics 4
@@ -413,7 +415,7 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
   - Antes de cada evento se envía `{ ecommerce: null }`.
 - **`purchase`:** se envía una sola vez por pedido, guardando una marca en los datos del pedido. Compatible con HPOS.
 - **Datos:** siempre se escriben en el `dataLayer`. Si Tag Manager no está cargado, se quedan en la página, sin enviarse.
-- **Fichero `gtm/tienda.json`:** el contenedor exportado con la variable «ID Analytics», la variable integrada Event, el activador «Eventos tienda» y la etiqueta «GA4 - Eventos tienda».
+- **Fichero `gtm/tienda.json`** (se importa con «Sobrescribir», como `base.json`; acordado el 2026-12-03): el contenedor completo, con lo de `base.json` (variable «ID Analytics» y etiqueta de Google en todas las páginas) más la variable integrada Event, el activador «Eventos tienda» y la etiqueta «GA4 - Eventos tienda».
 - **Al terminar:** se desactiva GTM4WP en las tiendas.
 
 ## [x] Cambios pendientes
@@ -440,3 +442,4 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 - [ ] AdSense / Ad Manager con IAB TCF, si algún día se necesita.
 - [ ] Carga directa de Analytics con `G-…`, sin Tag Manager, si alguna web lo necesita.
 - [ ] Abrir la configuración también al cambiar a mano el hash a `#sjb-cookies-ajustes` sin recargar (escuchar `hashchange` en `banner.js`). Hoy se abre con un enlace o al cargar la página con el hash.
+- [ ] **Generador del JSON de Tag Manager (propuesto el 2026-12-03).** Pestaña «Tag Manager» en los ajustes: el usuario escribe el `G-…` de su propiedad (validado con `G-` y letras o números, sin guardarlo), marca si es tienda (o se detecta WooCommerce) y descarga el JSON ya con su ID dentro, para importarlo con «Sobrescribir». Un solo contenedor definido en PHP, del que salen las versiones de `base.json` y `tienda.json`. Solo para administradores, con comprobación de seguridad. Ahorra escribir el `G-…` en la variable tras importar y mantener dos ficheros largos iguales. Recomendado para la fase 2, cuando existan las dos variantes; antes, `base.json` y `tienda.json` siguen siendo ficheros normales.
