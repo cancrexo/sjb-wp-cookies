@@ -3,10 +3,10 @@
 # Este fichero se distribuye con la misma licencia que el plugin (GPL v2 o posterior).
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 0.1.0\n"
+"Project-Id-Version: SJB WP Cookies 1.0.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
-"POT-Creation-Date: 2026-12-03T12:30:17+00:00\n"
-"PO-Revision-Date: 2026-12-03 13:30+0100\n"
+"POT-Creation-Date: 2026-12-03T12:46:30+00:00\n"
+"PO-Revision-Date: 2026-12-03 13:46+0100\n"
 "Last-Translator: Daniel \"Cancrexo\" Prol <cancrexo@gmail.com>\n"
 "Language-Team: English (United States)\n"
 "Language: en_US\n"
@@ -18,9 +18,7 @@ msgstr ""
 "X-Domain: sjb-wp-cookies\n"
 
 #. Plugin Name of the plugin
-#: sjb-wp-cookies.php
-#: src/Admin.php:85
-#: src/Admin.php:86
+#: sjb-wp-cookies.php src/Admin.php:85 src/Admin.php:86
 msgid "SJB WP Cookies"
 msgstr "SJB WP Cookies"
 
@@ -32,8 +30,12 @@ msgstr "https://www.sjbdixital.es"
 
 #. Description of the plugin
 #: sjb-wp-cookies.php
-msgid "Banner de cookies propio, Consent Mode v2 y carga condicional de Google Tag Manager."
-msgstr "Custom cookie banner, Consent Mode v2, and conditional loading of Google Tag Manager."
+msgid ""
+"Banner de cookies propio, Consent Mode v2 y carga condicional de Google Tag "
+"Manager."
+msgstr ""
+"Custom cookie banner, Consent Mode v2, and conditional loading of Google Tag "
+"Manager."
 
 #. Author of the plugin
 #: sjb-wp-cookies.php
@@ -45,8 +47,11 @@ msgid "Ajustes"
 msgstr "Settings"
 
 #: src/Admin.php:128
-msgid "Vacío: se usa el texto en gris, en el idioma de cada página."
-msgstr "Empty: the gray placeholder is used, in the language of each page."
+msgid ""
+"Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada "
+"página."
+msgstr ""
+"Empty: the example text shown in gray is used, in the language of each page."
 
 #: src/Admin.php:135
 msgid "ID del contenedor"
@@ -56,8 +61,7 @@ msgstr "Container ID"
 msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Format: GTM-XXXXXXX. Without a valid ID, Tag Manager is not loaded."
 
-#: src/Admin.php:141
-#: src/Admin.php:932
+#: src/Admin.php:141 src/Admin.php:932
 msgid "Página de la política de cookies"
 msgstr "Cookie policy page"
 
@@ -68,16 +72,22 @@ msgid "El shortcode %s enlaza a esta página. Úsalo en el mensaje del banner."
 msgstr "The %s shortcode links to this page. Use it in the banner message."
 
 #: src/Admin.php:146
-msgid "Con Polylang, elige la página en el idioma principal: en los demás idiomas se enlaza su traducción y, si no la tiene, esta."
-msgstr "With Polylang, choose the page in the default language: other languages link to its translation, or to this page if it has none."
+msgid ""
+"Con Polylang, elige la página en el idioma principal: en los demás idiomas "
+"se enlaza su traducción y, si no la tiene, esta."
+msgstr ""
+"With Polylang, choose the page in the default language: other languages link "
+"to its translation, or to this page if it has none."
 
 #: src/Admin.php:154
 msgid "Versión de la política"
 msgstr "Policy version"
 
 #: src/Admin.php:155
-msgid "Súbelo para volver a pedir el consentimiento a todos los visitantes."
-msgstr "Raise it to ask all visitors for consent again."
+msgid ""
+"Sube este número para volver a pedir el consentimiento a todos los "
+"visitantes."
+msgstr "Increase this number to ask all visitors for consent again."
 
 #: src/Admin.php:161
 msgid "Duración de la elección (meses)"
@@ -96,11 +106,18 @@ msgid "Borrar los datos al desinstalar"
 msgstr "Delete data on uninstall"
 
 #: src/Admin.php:177
-msgid "Si lo activas, al desinstalar el plugin se borran todos sus ajustes y textos, de todos los idiomas. Si no, se conservan por si lo vuelves a instalar. Las cookies que ya tienen los visitantes en su navegador no se pueden borrar: caducan solas."
-msgstr "If you turn this on, uninstalling the plugin deletes all of its settings and texts, for every language. If you leave it off, they are kept in case you install it again. Cookies already stored in visitors' browsers cannot be deleted: they expire on their own."
+msgid ""
+"Si lo activas, al desinstalar el plugin se borran todos sus ajustes y "
+"textos, de todos los idiomas. Si no, se conservan por si lo vuelves a "
+"instalar. Las cookies que ya tienen los visitantes en su navegador no se "
+"pueden borrar: caducan solas."
+msgstr ""
+"If you turn this on, uninstalling the plugin deletes all of its settings and "
+"texts, for every language. If you leave it off, they are kept in case you "
+"install it again. Cookies already stored in visitors' browsers cannot be "
+"deleted: they expire on their own."
 
-#: src/Admin.php:184
-#: src/Enums/Categoria.php:29
+#: src/Admin.php:184 src/Enums/Categoria.php:29
 msgid "Necesarias"
 msgstr "Necessary"
 
@@ -108,8 +125,7 @@ msgstr "Necessary"
 msgid "Siempre activa: el visitante no puede desactivarla."
 msgstr "Always active: the visitor cannot turn it off."
 
-#: src/Admin.php:190
-#: src/Enums/Categoria.php:30
+#: src/Admin.php:190 src/Enums/Categoria.php:30
 msgid "Analítica"
 msgstr "Analytics"
 
@@ -117,8 +133,7 @@ msgstr "Analytics"
 msgid "Siempre se muestra en el banner: el visitante decide si la acepta."
 msgstr "Always shown in the banner: the visitor decides whether to accept it."
 
-#: src/Admin.php:196
-#: src/Enums/Categoria.php:31
+#: src/Admin.php:196 src/Enums/Categoria.php:31
 msgid "Marketing"
 msgstr "Marketing"
 
@@ -126,8 +141,7 @@ msgstr "Marketing"
 msgid "Desactivada: las señales de anuncios quedan siempre denegadas."
 msgstr "Disabled: ad signals are always denied."
 
-#: src/Admin.php:202
-#: src/Enums/Categoria.php:32
+#: src/Admin.php:202 src/Enums/Categoria.php:32
 msgid "Preferencias"
 msgstr "Preferences"
 
@@ -162,8 +176,16 @@ msgstr "Message"
 #. translators: 1: shortcode de la política de cookies, entre corchetes. 2: aviso de texto vacío.
 #: src/Admin.php:243
 #, php-format
-msgid "Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s"
-msgstr "Required: enter %1$s where you want the cookie policy link to appear. Without it, the banner does not link to the policy, and the AEPD requires it. Links, bold, italic, and line breaks are allowed. %2$s"
+msgid ""
+"Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de "
+"cookies. Sin él, el banner no enlaza a la política, y la AEPD (Agencia "
+"Española de Protección de Datos) lo exige. Admite enlaces, negrita, cursiva "
+"y saltos de línea. %2$s"
+msgstr ""
+"Required: enter %1$s where you want the cookie policy link to appear. "
+"Without it, the banner does not link to the policy, and the AEPD (Spanish "
+"Data Protection Agency) requires it. Links, bold, italic, and line breaks "
+"are allowed. %2$s"
 
 #: src/Admin.php:251
 msgid "Botón Aceptar"
@@ -194,16 +216,24 @@ msgid "Posición"
 msgstr "Position"
 
 #: src/Admin.php:282
-msgid "Arriba y abajo son una barra. Centro es una ventana con un fondo semitransparente."
-msgstr "Top and bottom are a bar. Center is a window with a semi-transparent background."
+msgid ""
+"Arriba y abajo son una barra. Centro es una ventana con un fondo "
+"semitransparente."
+msgstr ""
+"Top and bottom are a bar. Center is a window with a semi-transparent "
+"background."
 
 #: src/Admin.php:459
 msgid "No tienes permiso para ver estos ajustes."
 msgstr "You do not have permission to view these settings."
 
 #: src/Admin.php:507
-msgid "Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos."
-msgstr "You are viewing all languages. Choose a language in the top bar to edit the texts."
+msgid ""
+"Estás viendo todos los idiomas. Elige un idioma en la barra superior para "
+"editar los textos."
+msgstr ""
+"You are viewing all languages. Choose a language in the top bar to edit the "
+"texts."
 
 #. translators: %s: nombre del idioma.
 #: src/Admin.php:521
@@ -215,30 +245,44 @@ msgstr "Texts for language: %s."
 msgid "— Ninguna —"
 msgstr "— None —"
 
-#: src/Admin.php:677
-#: src/Textos.php:130
+#: src/Admin.php:677 src/Textos.php:130
 msgid "Siempre activa"
 msgstr "Always active"
 
 #: src/Admin.php:699
-msgid "GDPR Cookie Compliance está activo. Desactívalo: este plugin sustituye su banner."
-msgstr "GDPR Cookie Compliance is active. Deactivate it: this plugin replaces its banner."
+msgid ""
+"GDPR Cookie Compliance está activo. Desactívalo: este plugin sustituye su "
+"banner."
+msgstr ""
+"GDPR Cookie Compliance is active. Deactivate it: this plugin replaces its "
+"banner."
 
 #: src/Admin.php:706
 msgid "sjb-rgpd-gtm está activo. Desactívalo: este plugin lo sustituye."
 msgstr "sjb-rgpd-gtm is active. Deactivate it: this plugin replaces it."
 
 #: src/Admin.php:722
-msgid "GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin."
-msgstr "GTM4WP has the container enabled. Set the code placement to Off: this plugin loads the container."
+msgid ""
+"GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el "
+"contenedor lo carga este plugin."
+msgstr ""
+"GTM4WP has the container enabled. Set the code placement to Off: this plugin "
+"loads the container."
 
 #: src/Admin.php:734
-msgid "GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin."
-msgstr "GTM4WP has Consent Mode enabled. Turn it off: this plugin manages consent."
+msgid ""
+"GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo "
+"gestiona este plugin."
+msgstr ""
+"GTM4WP has Consent Mode enabled. Turn it off: this plugin manages consent."
 
 #: src/Admin.php:742
-msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
-msgstr "Site Kit is active: check that it does not insert the Analytics or Tag Manager tags."
+msgid ""
+"Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni "
+"de Tag Manager."
+msgstr ""
+"Site Kit is active: check that it does not insert the Analytics or Tag "
+"Manager tags."
 
 #: src/Admin.php:778
 msgid "SJB WP Cookies ha detectado conflictos con otros plugins."
@@ -261,8 +305,11 @@ msgid "El servidor ha tardado demasiado en responder."
 msgstr "The server took too long to respond."
 
 #: src/Admin.php:828
-msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
-msgstr "You do not have permission to do this, or the session has expired. Reload the page."
+msgid ""
+"No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
+msgstr ""
+"You do not have permission to do this, or the session has expired. Reload "
+"the page."
 
 #: src/Admin.php:829
 msgid "Se ha producido un error inesperado."
@@ -275,8 +322,14 @@ msgstr "Close"
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
 #: src/Admin.php:833
 #, php-format
-msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD lo exige. ¿Guardar igualmente?"
-msgstr "The message does not include %s, so the banner will not link to the cookie policy, and the AEPD requires it. Save anyway?"
+msgid ""
+"El mensaje no incluye %s, así que el banner no enlazará a la política de "
+"cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. "
+"¿Guardar igualmente?"
+msgstr ""
+"The message does not include %s, so the banner will not link to the cookie "
+"policy, and the AEPD (Spanish Data Protection Agency) requires it. Save "
+"anyway?"
 
 #: src/Admin.php:868
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
@@ -287,16 +340,24 @@ msgid "Contenedor"
 msgstr "Container"
 
 #: src/Admin.php:918
-msgid "No hay un contenedor válido. Sin un ID GTM- no se carga Tag Manager."
-msgstr "There is no valid container. Without a GTM- ID, Tag Manager is not loaded."
+msgid ""
+"No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID "
+"con el formato GTM-XXXXXXX."
+msgstr ""
+"There is no valid container. Tag Manager is not loaded until there is an ID "
+"in the format GTM-XXXXXXX."
 
 #: src/Admin.php:925
 msgid "Fuente de país en esta petición"
 msgstr "Country source for this request"
 
 #: src/Admin.php:935
-msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
-msgstr "There is no cookie policy page. The banner will not link to the policy: choose it on the General tab."
+msgid ""
+"No hay página de la política de cookies. El banner no enlazará a la "
+"política: elígela en la pestaña General."
+msgstr ""
+"There is no cookie policy page. The banner will not link to the policy: "
+"choose it on the General tab."
 
 #: src/Admin.php:958
 msgid "Sin traducción: se enlaza la página original."
@@ -315,8 +376,12 @@ msgid "Recordatorio"
 msgstr "Reminder"
 
 #: src/Admin.php:979
-msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
-msgstr "The Tag Manager container must not contain Consent Mode or cookie banner tags: this plugin manages consent."
+msgid ""
+"El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de "
+"banner de cookies: el consentimiento lo gestiona este plugin."
+msgstr ""
+"The Tag Manager container must not contain Consent Mode or cookie banner "
+"tags: this plugin manages consent."
 
 #: src/Api.php:91
 msgid "La pestaña no es válida."
@@ -383,8 +448,14 @@ msgid "Usamos cookies"
 msgstr "We use cookies"
 
 #: src/Textos.php:113
-msgid "Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites. [sjb_cookies_politica texto=\"Consulta nuestra política de cookies.\"]"
-msgstr "We use our own and third-party cookies to analyze how the site is used. You can accept them, reject them, or choose which ones to allow. [sjb_cookies_politica texto=\"Read our cookie policy.\"]"
+msgid ""
+"Usamos cookies propias y de terceros para analizar cómo se usa la web. "
+"Puedes aceptarlas, rechazarlas o elegir cuáles permites. "
+"[sjb_cookies_politica texto=\"Consulta nuestra política de cookies.\"]"
+msgstr ""
+"We use our own and third-party cookies to analyze how the site is used. You "
+"can accept them, reject them, or choose which ones to allow. "
+"[sjb_cookies_politica texto=\"Read our cookie policy.\"]"
 
 #: src/Textos.php:117
 msgid "Aceptar"

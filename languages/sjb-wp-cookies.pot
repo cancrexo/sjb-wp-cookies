@@ -3,9 +3,9 @@
 # Plantilla de traducción. Idioma de origen: español.
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 0.1.0\n"
+"Project-Id-Version: SJB WP Cookies 1.0.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
-"POT-Creation-Date: 2026-12-03T12:30:17+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:46:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Daniel \"Cancrexo\" Prol <cancrexo@gmail.com>\n"
 "Language-Team: Español\n"
@@ -45,7 +45,7 @@ msgid "Ajustes"
 msgstr ""
 
 #: src/Admin.php:128
-msgid "Vacío: se usa el texto en gris, en el idioma de cada página."
+msgid "Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada página."
 msgstr ""
 
 #: src/Admin.php:135
@@ -76,7 +76,7 @@ msgid "Versión de la política"
 msgstr ""
 
 #: src/Admin.php:155
-msgid "Súbelo para volver a pedir el consentimiento a todos los visitantes."
+msgid "Sube este número para volver a pedir el consentimiento a todos los visitantes."
 msgstr ""
 
 #: src/Admin.php:161
@@ -162,7 +162,7 @@ msgstr ""
 #. translators: 1: shortcode de la política de cookies, entre corchetes. 2: aviso de texto vacío.
 #: src/Admin.php:243
 #, php-format
-msgid "Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s"
+msgid "Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD (Agencia Española de Protección de Datos) lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s"
 msgstr ""
 
 #: src/Admin.php:251
@@ -275,7 +275,7 @@ msgstr ""
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
 #: src/Admin.php:833
 #, php-format
-msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD lo exige. ¿Guardar igualmente?"
+msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
 msgstr ""
 
 #: src/Admin.php:868
@@ -287,7 +287,7 @@ msgid "Contenedor"
 msgstr ""
 
 #: src/Admin.php:918
-msgid "No hay un contenedor válido. Sin un ID GTM- no se carga Tag Manager."
+msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr ""
 
 #: src/Admin.php:925

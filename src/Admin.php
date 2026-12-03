@@ -125,7 +125,7 @@ class Admin {
         };
 
         $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
-        $vacio = __('Vacío: se usa el texto en gris, en el idioma de cada página.', 'sjb-wp-cookies');
+        $vacio = __('Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada página.', 'sjb-wp-cookies');
 
         return match ($pestana) {
             Pestana::GENERAL => [
@@ -152,7 +152,7 @@ class Admin {
                     'clave' => 'version_politica',
                     'tipo' => 'numero',
                     'etiqueta' => __('Versión de la política', 'sjb-wp-cookies'),
-                    'descripcion' => __('Súbelo para volver a pedir el consentimiento a todos los visitantes.', 'sjb-wp-cookies'),
+                    'descripcion' => __('Sube este número para volver a pedir el consentimiento a todos los visitantes.', 'sjb-wp-cookies'),
                     'min' => 1,
                 ],
                 [
@@ -240,7 +240,7 @@ class Admin {
                     'etiqueta' => __('Mensaje', 'sjb-wp-cookies'),
                     'descripcion' => sprintf(
                         /* translators: 1: shortcode de la política de cookies, entre corchetes. 2: aviso de texto vacío. */
-                        __('Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s', 'sjb-wp-cookies'),
+                        __('Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD (Agencia Española de Protección de Datos) lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s', 'sjb-wp-cookies'),
                         $shortcode,
                         $vacio
                     ),
@@ -830,7 +830,7 @@ class Admin {
                 'cerrar' => __('Cerrar', 'sjb-wp-cookies'),
                 'avisoPolitica' => sprintf(
                     /* translators: %s: shortcode de la política de cookies, entre corchetes. */
-                    __('El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD lo exige. ¿Guardar igualmente?', 'sjb-wp-cookies'),
+                    __('El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?', 'sjb-wp-cookies'),
                     $shortcode
                 ),
             ],
@@ -915,7 +915,7 @@ class Admin {
         echo '<tr><th scope="row">' . esc_html__('Contenedor', 'sjb-wp-cookies') . '</th><td>';
         if ($contenedor === '') {
             echo '<div class="notice notice-warning inline"><p>';
-            echo esc_html__('No hay un contenedor válido. Sin un ID GTM- no se carga Tag Manager.', 'sjb-wp-cookies');
+            echo esc_html__('No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX.', 'sjb-wp-cookies');
             echo '</p></div>';
         } else {
             echo '<p><code>' . esc_html($contenedor) . '</code></p>';

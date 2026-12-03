@@ -104,7 +104,7 @@ HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. In
 
 ### [ ] F1-5: cierre de la fase 1
 Se hace en dos prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de cuatro textos, con los ficheros de idioma regenerados) y **F1-5b** (`README.md`, `gtm/base.json` y las pruebas que falten).
-- [ ] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin).
+- [~] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin). Hecho y revisado el 2026-12-03 (13:50): pendiente de probar y de commit (F1-5a).
 - [ ] `README.md` para quien instala y configura el plugin en una web:
     - [ ] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y plugins que hay que desactivar antes (GDPR Cookie Compliance, sjb-rgpd-gtm; GTM4WP con el contenedor en Off).
     - [ ] Configuración del plugin: cada pestaña de Ajustes → SJB WP Cookies, los shortcodes `[sjb_cookies_politica]` y `[sjb_cookies_ajustes]`, el enlace `#sjb-cookies-ajustes` en un menú y los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`.
@@ -112,8 +112,8 @@ Se hace en dos prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de cu
     - [ ] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
     - [ ] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento), `dataLayer` en la consola y `gtm.js` en Network.
 - [ ] `gtm/base.json`: contenedor de Tag Manager para importar en una web sin WooCommerce (acordado el 2026-12-03). Lleva la variable «ID Analytics» (el `G-…` de la propiedad) y la etiqueta de Google en todas las páginas, con la comprobación de consentimiento de analítica. **Se importa con «Sobrescribir»:** el espacio de trabajo queda exactamente como el fichero, sin etiquetas duplicadas ni borrado a mano (el usuario recrea los contenedores desde cero). En cada web: importar con Sobrescribir, poner el `G-…` en la variable y publicar. El README explica cómo importarlo (Administrador → Importar contenedor → Sobrescribir; con «Combinar» habría que borrar antes la etiqueta de Google antigua) y cómo comprobarlo. Más adelante `tienda.json` (fase 2) lo ampliará con los eventos de WooCommerce. Se escribe a mano y el usuario lo importa en un contenedor de pruebas; si falla, se corrige con el error que dé. Respaldo: montar la etiqueta a mano en un contenedor de pruebas, exportarlo y limpiar los IDs propios (acordado el 2026-12-03).
-- [ ] Opcional: pulir cuatro textos del original y regenerar `.pot`, `.po`, `.mo` y `.l10n.php`: «Sin un ID GTM- no se carga Tag Manager» (guion final), «Súbelo…» (decir que es el número de versión), «el texto en gris» (decir que es el de ejemplo) y «la AEPD» (desarrollar el nombre).
-- [ ] `CHANGELOG.md`, empezando por la 1.0.0, la primera versión funcional. Después, una entrada por versión.
+- [~] Opcional: pulir cuatro textos del original y regenerar `.pot`, `.po`, `.mo` y `.l10n.php`: «Sin un ID GTM- no se carga Tag Manager» (guion final), «Súbelo…» (decir que es el número de versión), «el texto en gris» (decir que es el de ejemplo) y «la AEPD» (desarrollar el nombre). Hecho y revisado el 2026-12-03 (13:50) con los ficheros de idioma regenerados: pendiente de probar y de commit (F1-5a).
+- [~] `CHANGELOG.md`, empezando por la 1.0.0, la primera versión funcional. Después, una entrada por versión. Hecho y revisado el 2026-12-03 (13:50): pendiente de commit (F1-5a).
 - [ ] Pruebas de la fase 1 que falten.
 
 ### Cookie de consentimiento
