@@ -57,7 +57,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Format: GTM-XXXXXXX. Without a valid ID, Tag Manager is not loaded."
 
 #: src/Admin.php:142
-#: src/Admin.php:947
+#: src/Admin.php:933
 msgid "Página de la política de cookies"
 msgstr "Cookie policy page"
 
@@ -220,101 +220,93 @@ msgstr "— None —"
 msgid "Siempre activa"
 msgstr "Always active"
 
-#: src/Admin.php:714
-msgid "GDPR Cookie Compliance está activo. Desactívalo: este plugin sustituye su banner."
-msgstr "GDPR Cookie Compliance is active. Deactivate it: this plugin replaces its banner."
-
-#: src/Admin.php:721
-msgid "sjb-rgpd-gtm está activo. Desactívalo: este plugin lo sustituye."
-msgstr "sjb-rgpd-gtm is active. Deactivate it: this plugin replaces it."
-
-#: src/Admin.php:737
+#: src/Admin.php:723
 msgid "GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin."
 msgstr "GTM4WP has the container enabled. Set the code placement to Off: this plugin loads the container."
 
-#: src/Admin.php:749
+#: src/Admin.php:735
 msgid "GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin."
 msgstr "GTM4WP has Consent Mode enabled. Turn it off: this plugin manages consent."
 
-#: src/Admin.php:757
+#: src/Admin.php:743
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr "Site Kit is active: check that it does not insert the Analytics or Tag Manager tags."
 
-#: src/Admin.php:793
+#: src/Admin.php:779
 msgid "SJB WP Cookies ha detectado conflictos con otros plugins."
 msgstr "SJB WP Cookies has detected conflicts with other plugins."
 
-#: src/Admin.php:799
+#: src/Admin.php:785
 msgid "Ver la pestaña Estado"
 msgstr "View the Status tab"
 
-#: src/Admin.php:840
+#: src/Admin.php:826
 msgid "Guardando…"
 msgstr "Saving…"
 
-#: src/Admin.php:841
+#: src/Admin.php:827
 msgid "No se ha podido conectar con el servidor."
 msgstr "Could not connect to the server."
 
-#: src/Admin.php:842
+#: src/Admin.php:828
 msgid "El servidor ha tardado demasiado en responder."
 msgstr "The server took too long to respond."
 
-#: src/Admin.php:843
+#: src/Admin.php:829
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr "You do not have permission to do this, or the session has expired. Reload the page."
 
-#: src/Admin.php:844
+#: src/Admin.php:830
 msgid "Se ha producido un error inesperado."
 msgstr "An unexpected error occurred."
 
-#: src/Admin.php:845
+#: src/Admin.php:831
 msgid "Cerrar"
 msgstr "Close"
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:848
+#: src/Admin.php:834
 #, php-format
 msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
 msgstr "The message does not include %s, so the banner will not link to the cookie policy, and the AEPD (Spanish Data Protection Agency) requires it. Save anyway?"
 
-#: src/Admin.php:883
+#: src/Admin.php:869
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr "The container ID is not valid. Use the GTM-XXXXXXX format."
 
-#: src/Admin.php:930
+#: src/Admin.php:916
 msgid "Contenedor"
 msgstr "Container"
 
-#: src/Admin.php:933
+#: src/Admin.php:919
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr "There is no valid container. Tag Manager is not loaded until there is an ID in the format GTM-XXXXXXX."
 
-#: src/Admin.php:940
+#: src/Admin.php:926
 msgid "Fuente de país en esta petición"
 msgstr "Country source for this request"
 
-#: src/Admin.php:950
+#: src/Admin.php:936
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr "There is no cookie policy page. The banner will not link to the policy: choose it on the General tab."
 
-#: src/Admin.php:973
+#: src/Admin.php:959
 msgid "Sin traducción: se enlaza la página original."
 msgstr "No translation: the original page is linked."
 
-#: src/Admin.php:981
+#: src/Admin.php:967
 msgid "Conflictos"
 msgstr "Conflicts"
 
-#: src/Admin.php:983
+#: src/Admin.php:969
 msgid "Sin conflictos detectados."
 msgstr "No conflicts detected."
 
-#: src/Admin.php:993
+#: src/Admin.php:979
 msgid "Recordatorio"
 msgstr "Reminder"
 
-#: src/Admin.php:994
+#: src/Admin.php:980
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr "The Tag Manager container must not contain Consent Mode or cookie banner tags: this plugin manages consent."
 

@@ -18,4 +18,3 @@ y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 - Pantalla de ajustes con cuatro pestañas (General, Categorías, Banner y Estado), guardado por AJAX, avisos de conflicto con otros plugins y el interruptor «Borrar los datos al desinstalar».
 - Textos del banner por idioma con Polylang opcional (en cada idioma, según el idioma elegido en la barra del administrador) y traducción al inglés incluida.
 - Interruptor accesible hecho solo con CSS.
-- No migra la cookie del plugin anterior (GDPR Cookie Compliance): los visitantes vuelven a elegir.

@@ -8,7 +8,7 @@
 (() => {
     'use strict';
 
-    // Territorios del EEE cuya zona no empieza por Europe/. La misma lista que sjb-rgpd-gtm.
+    // Territorios del EEE cuya zona no empieza por Europe/.
     const ZONAS_ESPECIALES = [
         'Atlantic/Canary',
         'Atlantic/Madeira',

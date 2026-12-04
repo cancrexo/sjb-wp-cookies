@@ -17,14 +17,13 @@ Sin un ID de contenedor válido el plugin no pinta el banner ni carga nada en la
 ## Instalación
 
 1. Sube por SFTP la carpeta entera del plugin, con `vendor/` incluido. En el servidor no hace falta ejecutar Composer: esa carpeta ya trae el cargador de clases.
-2. Antes de activarlo, desactiva **GDPR Cookie Compliance** (Moove) y **sjb-rgpd-gtm**. Si los dos siguen activos se mezclan dos órdenes de consentimiento y Tag Manager puede cargarse dos veces.
+2. Este plugin sustituye a GDPR Cookie Compliance (Moove) y a sjb-rgpd-gtm, y no migra nada de ellos: desactívalos y bórralos antes de activarlo.
 3. En una tienda, **no** desactives GTM4WP: sus eventos de venta se mantienen hasta la fase 2. Sí hay que dejar de cargar su contenedor, porque el contenedor lo carga este plugin:
    - En los ajustes de GTM4WP, sección **Google Tag Manager container**, pon **Container code placement** en **Off**. En la versión 1.x del plugin esa opción está en la pestaña General. Off quita el código del contenedor y deja la capa de datos (el sitio donde GTM4WP anota los eventos de la tienda).
    - En la sección **Consent mode & consent tools**, grupo **Google Consent Mode**, deja desmarcada la casilla **Google Consent Mode**. En la versión 1.x esas casillas están en la pestaña Integration. Si sigue marcada, GTM4WP envía su propia orden de consentimiento y choca con la de este plugin.
 
    Los nombres de esas pantallas están en inglés, como en GTM4WP. La ruta sale de su documentación (gtm4wp.com). La pestaña Estado de este plugin avisa si el contenedor de GTM4WP no está en Off o si su Consent Mode sigue activo.
 4. Activa **SJB WP Cookies** y abre **Ajustes → SJB WP Cookies**. También hay un enlace **Ajustes** en la fila del plugin, en la lista de plugins.
-5. Los visitantes vuelven a ver el banner y tienen que elegir otra vez. La cookie del plugin anterior (`moove_gdpr_popup`) no se lee ni se convierte.
 
 Si Site Kit está activo, la pestaña Estado avisa de que compruebes que no inserta él las etiquetas de Analytics ni de Tag Manager. No hace falta desactivarlo si no las inserta.
 
@@ -95,7 +94,7 @@ Solo lectura. No guarda nada. Sirve para ver si la web está lista.
 - **Contenedor.** El ID en uso, o un aviso si no hay ninguno con el formato `GTM-XXXXXXX`.
 - **Fuente de país en esta petición.** De dónde saldría el país en esta carga del escritorio: Cloudflare, variables del servidor o zona horaria del navegador. Es la fuente de esta petición, no la de un visitante concreto.
 - **Página de la política de cookies.** Un enlace a la página elegida, o un aviso si falta. Con Polylang, una línea por idioma (ver [Idiomas](#idiomas)).
-- **Conflictos.** «Sin conflictos detectados.», o la lista: GDPR Cookie Compliance activo, sjb-rgpd-gtm activo, GTM4WP con el contenedor encendido, GTM4WP con su Consent Mode activo, o Site Kit activo (hay que comprobar que no inserte las etiquetas).
+- **Conflictos.** «Sin conflictos detectados.», o la lista: GTM4WP con el contenedor encendido, GTM4WP con su Consent Mode activo, o Site Kit activo (hay que comprobar que no inserte las etiquetas).
 - **Recordatorio.** El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin.
 
 Si hay un conflicto, el aviso también sale en el resto del escritorio, para quien pueda gestionar las opciones. En esta misma pantalla no se repite: aquí está la lista.
@@ -266,17 +265,16 @@ Pruebas mínimas, en la zona que exige consentimiento y con la etiqueta de Googl
 
 ## Lista de comprobación para migrar una web
 
-- [ ] Desactivar GDPR Cookie Compliance y sjb-rgpd-gtm. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con la colocación del contenedor en Off y su Consent Mode apagado.
+- [ ] Desactivar y borrar el plugin de cookies anterior. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con la colocación del contenedor en Off y su Consent Mode apagado.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, poner el `G-…` en la variable «ID Analytics» y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: no importar `gtm/base.json`. Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
-- [ ] Pasar las pruebas 1 a 6:
+- [ ] Pasar las pruebas 1 a 5:
   - [ ] Zona europea, sin cookie: sale el banner y no se carga Tag Manager. En Chrome, con F12 abierto: Ctrl+Mayús+P, «Show Sensors», ubicación «Berlin» (o «No override» si el ordenador ya está en Europa).
   - [ ] En ese caso, Aceptar: la página se recarga y Tag Manager se carga.
   - [ ] En ese caso, Rechazar: la página se recarga, no hay banner y no se carga Tag Manager.
   - [ ] Zona de fuera, sin cookie: sale el banner y Tag Manager se carga. En Sensors, ubicación «San Francisco».
   - [ ] En ese caso, Rechazar: la página se recarga y Tag Manager ya no se carga.
-  - [ ] Con la cookie antigua `moove_gdpr_popup` aceptada: sale igualmente el banner.
 
 Sensors solo vale con las herramientas de desarrollador abiertas. Antes de cada prueba, cierra todas las ventanas de incógnito y abre una nueva; eso borra a la vez la cookie del plugin y el país recordado. Con Sensors, elige la ubicación antes de escribir la dirección de la web.
 

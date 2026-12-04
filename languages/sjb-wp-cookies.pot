@@ -57,7 +57,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr ""
 
 #: src/Admin.php:142
-#: src/Admin.php:947
+#: src/Admin.php:933
 msgid "Página de la política de cookies"
 msgstr ""
 
@@ -236,101 +236,93 @@ msgstr ""
 msgid "Siempre activa"
 msgstr ""
 
-#: src/Admin.php:714
-msgid "GDPR Cookie Compliance está activo. Desactívalo: este plugin sustituye su banner."
-msgstr ""
-
-#: src/Admin.php:721
-msgid "sjb-rgpd-gtm está activo. Desactívalo: este plugin lo sustituye."
-msgstr ""
-
-#: src/Admin.php:737
+#: src/Admin.php:723
 msgid "GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin."
 msgstr ""
 
-#: src/Admin.php:749
+#: src/Admin.php:735
 msgid "GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin."
 msgstr ""
 
-#: src/Admin.php:757
+#: src/Admin.php:743
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr ""
 
-#: src/Admin.php:793
+#: src/Admin.php:779
 msgid "SJB WP Cookies ha detectado conflictos con otros plugins."
 msgstr ""
 
-#: src/Admin.php:799
+#: src/Admin.php:785
 msgid "Ver la pestaña Estado"
 msgstr ""
 
-#: src/Admin.php:840
+#: src/Admin.php:826
 msgid "Guardando…"
 msgstr ""
 
-#: src/Admin.php:841
+#: src/Admin.php:827
 msgid "No se ha podido conectar con el servidor."
 msgstr ""
 
-#: src/Admin.php:842
+#: src/Admin.php:828
 msgid "El servidor ha tardado demasiado en responder."
 msgstr ""
 
-#: src/Admin.php:843
+#: src/Admin.php:829
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr ""
 
-#: src/Admin.php:844
+#: src/Admin.php:830
 msgid "Se ha producido un error inesperado."
 msgstr ""
 
-#: src/Admin.php:845
+#: src/Admin.php:831
 msgid "Cerrar"
 msgstr ""
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:848
+#: src/Admin.php:834
 #, php-format
 msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
 msgstr ""
 
-#: src/Admin.php:883
+#: src/Admin.php:869
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr ""
 
-#: src/Admin.php:930
+#: src/Admin.php:916
 msgid "Contenedor"
 msgstr ""
 
-#: src/Admin.php:933
+#: src/Admin.php:919
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr ""
 
-#: src/Admin.php:940
+#: src/Admin.php:926
 msgid "Fuente de país en esta petición"
 msgstr ""
 
-#: src/Admin.php:950
+#: src/Admin.php:936
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr ""
 
-#: src/Admin.php:973
+#: src/Admin.php:959
 msgid "Sin traducción: se enlaza la página original."
 msgstr ""
 
-#: src/Admin.php:981
+#: src/Admin.php:967
 msgid "Conflictos"
 msgstr ""
 
-#: src/Admin.php:983
+#: src/Admin.php:969
 msgid "Sin conflictos detectados."
 msgstr ""
 
-#: src/Admin.php:993
+#: src/Admin.php:979
 msgid "Recordatorio"
 msgstr ""
 
-#: src/Admin.php:994
+#: src/Admin.php:980
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr ""
 

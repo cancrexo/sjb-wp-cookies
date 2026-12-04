@@ -710,20 +710,6 @@ class Admin {
     public function conflictos(): array {
         $lista = [];
 
-        if (class_exists('Moove_GDPR_Content')) {
-            $lista[] = __(
-                'GDPR Cookie Compliance está activo. Desactívalo: este plugin sustituye su banner.',
-                'sjb-wp-cookies'
-            );
-        }
-
-        if (class_exists('SJB_RGPD_GTM')) {
-            $lista[] = __(
-                'sjb-rgpd-gtm está activo. Desactívalo: este plugin lo sustituye.',
-                'sjb-wp-cookies'
-            );
-        }
-
         if (defined('GTM4WP_OPTIONS')) {
             $opcion = get_option(GTM4WP_OPTIONS);
             $claveColocacion = defined('GTM4WP_OPTION_GTM_PLACEMENT')

@@ -1,12 +1,12 @@
 # Plan: SJB WP Cookies (`sjb-wp-cookies`)
 
-Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyecto»)
+Creado: 2026-12-01 · Estado: **fase 1 cerrada (1.0.0); siguiente, fase 2** (ver «Estado del proyecto»)
 
 ## Estado del proyecto (actualizado 2026-12-04)
 
 **Leyenda de las casillas:** `[x]` hecho (probado y commiteado) · `[~]` parcial · `[ ]` pendiente. En las tablas: ✅ hecho · 🟡 parcial · ⬜ pendiente.
 
-- [~] **Fase 1:** F1-1 a F1-4 hechos, y en F1-5 la versión 1.0.0 y el CHANGELOG. F1-5b (`gtm/base.json`) hecho y probado con Analytics real (efcb0b7). F1-5d (botón flotante) hecho (aeb7aac). Siguiente, F1-5c (README y pruebas que falten). Cada paso, con su marca, al principio de la sección «Fase 1».
+- [x] **Fase 1:** cerrada el 2026-12-04. F1-1 a F1-5: versión 1.0.0, CHANGELOG, `gtm/base.json` probado con Analytics real, botón flotante, README y las 11 pruebas de la tabla (2026-12-04, 64b80cb). Siguiente: fase 2.
 - [ ] **Fase 2:** sin empezar.
 - [x] **Cambios pendientes:** 5 de 5 hechos (2026-12-03, 7eb489c).
 - [x] **Stub de GTM4WP para Intelephense** (`/home/tecnico/webproyects/wp.lan/project-stubs/gtm4wp-stubs.php`, fuera del repositorio): quita los avisos de las constantes de GTM4WP en `Admin.php` (2026-12-03, sin commit: la carpeta no es un repositorio).
@@ -15,8 +15,7 @@ Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyec
 
 **Entorno:**
 - Código en `/home/tecnico/webproyects/wp.lan/httpdocs/wp-content/plugins/sjb-wp-cookies/`, con repositorio git propio (rama `main`).
-- Se puede probar en cualquiera de los dos sitios de prueba: `wp.lan` o `wordpress.lan` (WordPress 7.1.5). Las pruebas de F1-2 se hicieron en **wordpress.lan** (`/var/www/vhost/wordpress.lan/httpdocs`), con el plugin activo y sin GDPR Cookie Compliance ni sjb-rgpd-gtm. Para probar, el usuario sincroniza la carpeta del plugin con el comando de VS Code «🔄 SJBSYNC-WPLAN» (rsync; excluye `.git`, copia `vendor/`).
-- Si en el sitio de pruebas están activos GDPR Cookie Compliance o sjb-rgpd-gtm, hay que desactivarlos antes de probar: si no, se mezclan dos `consent default` y Tag Manager se carga dos veces.
+- Se puede probar en cualquiera de los dos sitios de prueba: `wp.lan` o `wordpress.lan` (WordPress 7.1.5). Las pruebas de F1-2 se hicieron en **wordpress.lan** (`/var/www/vhost/wordpress.lan/httpdocs`), con el plugin activo. Para probar, el usuario sincroniza la carpeta del plugin con el comando de VS Code «🔄 SJBSYNC-WPLAN» (rsync; excluye `.git`, copia `vendor/`).
 - Sin un `GTM-…` en los ajustes, la parte pública no imprime nada. Para probar vale uno inventado (en wordpress.lan, `GTM-123`).
 
 **Lecciones de las pruebas:**
@@ -56,7 +55,7 @@ Solo para nuestras webs. No se publica.
   - Marketing y preferencias: preparadas, pero desactivadas por defecto. Se activan con un interruptor en los ajustes.
 - **Señales de anuncios** (`ad_storage`, `ad_user_data`, `ad_personalization`): solo se conceden si marketing está activo en la web y el visitante lo acepta. Con marketing desactivado, siempre `denied`.
 - **Recarga:** al aceptar, rechazar o guardar la configuración, se guarda la cookie y se recarga la página. Cada página decide una sola vez, al cargar, según la cookie.
-- **País:** se mantiene la lógica de sjb-rgpd-gtm:
+- **País:**
   - El país se decide en el navegador (Cloudflare, `pais.php` o zona horaria), y el resultado se guarda en `sessionStorage`.
   - Sin decisión previa, en el EEE, Reino Unido o Suiza, no se carga Tag Manager. Si Cloudflare o `pais.php` fallan, se decide por la zona horaria (Europa, UTC, `Etc/`, vacía o las zonas especiales piden consentimiento; el resto se trata como fuera).
   - En el resto, se carga con retraso.
@@ -69,11 +68,11 @@ Solo para nuestras webs. No se publica.
 
 - **Carga de Tag Manager:** basta con que esté aceptada analítica **o** marketing. Tag Manager no pone cookies por sí mismo, y cada etiqueta respeta su señal. Mientras marketing esté desactivado, equivale a «solo analítica».
 - **Banner en todo el mundo.** Fuera de Europa, Tag Manager se carga con permiso concedido aunque no se haya contestado, pero el visitante puede rechazar.
-- **Sin migración desde Moove** (decidido el 2026-12-03): al cambiar de plugin, todos los visitantes vuelven a ver el banner y a elegir. La cookie `moove_gdpr_popup` no se lee.
+- **Sustitución sin migración** (decidido el 2026-12-03; confirmado el 2026-12-04): este plugin sustituye a los de la tabla de arriba, pero no migra nada de ellos. Fuera de esa tabla y de una frase en el README, no se nombran en ningún sitio (ni en el código, ni en el CHANGELOG, ni en las pruebas).
 - **Duración de la elección:** 12 meses por defecto, ajustable. La AEPD recomienda no pasar de 24.
 - **Código JS:** inline en `wp_head` el que fija el consentimiento y carga Tag Manager, porque tiene que ir antes que nada. En un fichero aparte, con `defer`, el del banner.
 
-## [~] Fase 1: banner, consentimiento y Tag Manager
+## [x] Fase 1: banner, consentimiento y Tag Manager
 
 Cada paso es un prompt para el agente, con su revisión y su commit.
 
@@ -102,7 +101,7 @@ HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. In
     - [x] Prueba, a cargo del usuario (toca la base de datos): desinstalar con el interruptor apagado (la opción se queda) y encendido (se borra).
 - [x] **F1-4b:** `.pot` y traducción al inglés (`sjb-wp-cookies.pot`, `-en_US.po`, `.mo` y `.l10n.php`), sin gallego. Hecho, revisado y probado el 2026-12-03 (web en inglés y en español, textos propios y texto en gris según la barra; y administrador en inglés): (2026-12-03, 08d0b12) Al cambiar el `.po`, regenerar `.mo` y `.l10n.php` a la vez.
 
-### [~] F1-5: cierre de la fase 1
+### [x] F1-5: cierre de la fase 1
 Se hace en cuatro prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de cuatro textos, con los ficheros de idioma regenerados), **F1-5b** (`gtm/base.json`, que el usuario prueba en un contenedor de pruebas), **F1-5d** (botón flotante, que va antes del README para que este lo explique) y **F1-5c** (`README.md`, que describe el procedimiento ya probado, y las pruebas de la fase 1 que falten).
 - [x] **F1-5d: botón flotante para cambiar la elección** (acordado el 2026-12-03). Hecho, revisado y probado el 2026-12-03 (aparece solo tras elegir, abre la configuración con ratón y teclado, Esc la cierra, tres posiciones, activo con «Todos los idiomas» y desactivable). (2026-12-03, aeb7aac) Hoy solo hay un enlace para volver a abrir la configuración, y hay que ponerlo a mano en cada web. El botón es opcional:
     - [x] Pestaña Banner: interruptor «Mostrar un botón flotante para cambiar la elección», apagado por defecto (clave `boton_flotante`), y un desplegable con la posición abajo: izquierda, centro o derecha (clave `posicion_boton`, izquierda por defecto, porque el botón de WhatsApp o del chat suele ir a la derecha).
@@ -111,16 +110,17 @@ Se hace en cuatro prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de
     - [x] Funciones nuevas: `Frontend::botonFlotante()` y el enum `PosicionBoton` (izquierda, centro, derecha) con `etiqueta()`, copia del de `Posicion` (confirmado el 2026-12-03). Sin globo de ayuda: el snippet `sjb-tooltip-css-only` centra el globo sobre el botón y en las esquinas se saldría de la pantalla.
     - [x] Textos nuevos del administrador en el `.pot` y en inglés, y una línea en el `CHANGELOG.md` de la 1.0.0.
 - [x] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin). (2026-12-03, 014e737)
-- [~] `README.md` para quien instala y configura el plugin en una web: escrito y revisado el 2026-12-04 (F1-5c); con dos correcciones hechas (fuera la frase de GTM4WP 2.0.x sin comprobar; la prueba de país se repite cerrando las ventanas de incógnito). Pendiente de commit.
-    - [~] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y plugins que hay que desactivar antes (GDPR Cookie Compliance, sjb-rgpd-gtm; GTM4WP con el contenedor en Off).
-    - [~] Configuración del plugin: cada pestaña de Ajustes → SJB WP Cookies, los shortcodes `[sjb_cookies_politica]` y `[sjb_cookies_ajustes]`, el enlace `#sjb-cookies-ajustes` en un menú, el botón flotante y los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`.
-    - [~] Configuración de Google Tag Manager: crear o revisar el contenedor, la etiqueta de Google (`G-…`) en todas las páginas, quitar las etiquetas de Consent Mode y de banner, y publicar.
-    - [~] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
-    - [~] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento) y, sin herramientas, esta línea en la consola del navegador (probada el 2026-12-03; la pestaña Network no siempre muestra las peticiones): `[typeof google_tag_manager, Object.keys(window.google_tag_manager||{}).some(k=>k.startsWith('G-'))]`. `['object', true]` = Tag Manager y Analytics cargados; `['object', false]` = el contenedor publicado no tiene la etiqueta de Google (falta publicar); `['undefined', false]` = no se carga nada. Recordar que hay que **publicar** el contenedor: la Vista previa funciona sin publicar y engaña.
+- [x] `README.md` para quien instala y configura el plugin en una web: escrito y revisado el 2026-12-04 (F1-5c); con dos correcciones hechas (fuera la frase de GTM4WP 2.0.x sin comprobar; la prueba de país se repite cerrando las ventanas de incógnito). (2026-12-04, 64b80cb)
+    - [x] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y GTM4WP con el contenedor en Off en las tiendas.
+    - [x] Configuración del plugin: cada pestaña de Ajustes → SJB WP Cookies, los shortcodes `[sjb_cookies_politica]` y `[sjb_cookies_ajustes]`, el enlace `#sjb-cookies-ajustes` en un menú, el botón flotante y los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`.
+    - [x] Configuración de Google Tag Manager: crear o revisar el contenedor, la etiqueta de Google (`G-…`) en todas las páginas, quitar las etiquetas de Consent Mode y de banner, y publicar.
+    - [x] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
+    - [x] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento) y, sin herramientas, esta línea en la consola del navegador (probada el 2026-12-03; la pestaña Network no siempre muestra las peticiones): `[typeof google_tag_manager, Object.keys(window.google_tag_manager||{}).some(k=>k.startsWith('G-'))]`. `['object', true]` = Tag Manager y Analytics cargados; `['object', false]` = el contenedor publicado no tiene la etiqueta de Google (falta publicar); `['undefined', false]` = no se carga nada. Recordar que hay que **publicar** el contenedor: la Vista previa funciona sin publicar y engaña.
 - [x] `gtm/base.json`: hecho y revisado el 2026-12-03 (F1-5b, 14:00): importación con «Sobrescribir» correcta en un contenedor de pruebas; probado con Vista previa en wordpress.lan: sin elegir no se carga Tag Manager, al aceptar se dispara la etiqueta de Google con `analytics_storage` concedido y las señales de anuncios y personalización denegadas, y al rechazar no se carga. Con una propiedad real de Analytics y el contenedor publicado, al aceptar la visita sale en Tiempo real (prueba D, 2026-12-03). Repetido por consola con el contenedor ya publicado (aceptar, cambiar de opinión, rechazar, configurar y campaña): correcto. Ojo: la Vista previa usa lo que está en edición; una web real solo ve lo publicado (el contenedor de pruebas estaba publicado vacío y la etiqueta de Google no se cargaba). (2026-12-03, efcb0b7) contenedor de Tag Manager para importar en una web sin WooCommerce (acordado el 2026-12-03). Lleva la variable «ID Analytics» (el `G-…` de la propiedad) y la etiqueta de Google en todas las páginas, con la comprobación de consentimiento de analítica. **Se importa con «Sobrescribir»:** el espacio de trabajo queda exactamente como el fichero, sin etiquetas duplicadas ni borrado a mano (el usuario recrea los contenedores desde cero). En cada web: importar con Sobrescribir, poner el `G-…` en la variable y publicar. El README explica cómo importarlo (Administrador → Importar contenedor → Sobrescribir; con «Combinar» habría que borrar antes la etiqueta de Google antigua) y cómo comprobarlo. Más adelante `tienda.json` (fase 2) lo ampliará con los eventos de WooCommerce. Se escribe a mano y el usuario lo importa en un contenedor de pruebas; si falla, se corrige con el error que dé. Respaldo: montar la etiqueta a mano en un contenedor de pruebas, exportarlo y limpiar los IDs propios (acordado el 2026-12-03).
 - [x] Opcional: pulir cuatro textos del original y regenerar `.pot`, `.po`, `.mo` y `.l10n.php`: «Sin un ID GTM- no se carga Tag Manager» (guion final), «Súbelo…» (decir que es el número de versión), «el texto en gris» (decir que es el de ejemplo) y «la AEPD» (desarrollar el nombre). Hecho y revisado el 2026-12-03 (13:50) con los ficheros de idioma regenerados y probado. (2026-12-03, 014e737)
 - [x] `CHANGELOG.md`, empezando por la 1.0.0, la primera versión funcional. Después, una entrada por versión. (2026-12-03, 014e737)
-- [ ] Pruebas de la fase 1 que falten.
+- [x] Pruebas de la fase 1 que falten: las 11 de la tabla, hechas (2026-12-04, 64b80cb).
+- [~] **F1-5e: sin referencias a los plugins sustituidos** (2026-12-04): fuera el aviso de Estado de GDPR Cookie Compliance y sjb-rgpd-gtm (código y traducciones), el comentario de `cabecera.js`, la línea del CHANGELOG y las menciones del README salvo una frase en Instalación; la prueba de la cookie antigua, quitada. Revisado; pendiente de comprobar la pestaña Estado y de commit.
 
 ### Cookie de consentimiento
 
@@ -238,16 +238,15 @@ Reglas de los textos:
 **Estado** (solo lectura)
 
 - **Contenedor:** el que se está usando, o un aviso si no hay ninguno válido.
-- **Fuente de país en esta petición:** Cloudflare, servidor o zona horaria, como en sjb-rgpd-gtm.
+- **Fuente de país en esta petición:** Cloudflare, servidor o zona horaria.
 - **Plugins en conflicto:**
-  - GDPR Cookie Compliance o sjb-rgpd-gtm activos;
   - GTM4WP con el contenedor activado o con su Consent Mode activo;
   - Site Kit insertando etiquetas.
 
   Estos avisos salen también como aviso de administración en todo el escritorio, solo para quien tenga `manage_options`.
 - **Recordatorio de Tag Manager:** el contenedor no debe tener etiquetas de Consent Mode ni de banner.
 
-### Filtros (los de sjb-rgpd-gtm, renombrados)
+### Filtros
 
 - `sjb_wp_cookies_fuente`
 - `sjb_wp_cookies_regiones`
@@ -376,37 +375,36 @@ sjb-wp-cookies/
 - `shortcodePolitica()` (F1-3b): `[sjb_cookies_politica]`, enlace a la página de la política. En el mensaje del banner solo se ejecuta este shortcode.
 
 **JavaScript (ES6, una clase por fichero, sin variables globales salvo la configuración `window.sjbWpCookies`)**
-- `cabecera.js`: clase `ConsentimientoSjb`, con `leerCookie`, `resolverPais` (con los auxiliares de sjb-rgpd-gtm), `emitirConsentimiento`, `cargarGtm`, `programarCarga` e `iniciar`. Además, `escribirCookie( categorias )`, que escribe la cookie sin recargar: la usa `banner.js`. La instancia queda en `window.sjbWpCookies.consentimiento`, con la decisión leída en `decision` (`null` si no hay).
+- `cabecera.js`: clase `ConsentimientoSjb`, con `leerCookie`, `resolverPais` (con sus auxiliares), `emitirConsentimiento`, `cargarGtm`, `programarCarga` e `iniciar`. Además, `escribirCookie( categorias )`, que escribe la cookie sin recargar: la usa `banner.js`. La instancia queda en `window.sjbWpCookies.consentimiento`, con la decisión leída en `decision` (`null` si no hay).
 - `banner.js`: clase `BannerSjb`, con `mostrar`, `abrirConfiguracion`, `cerrarConfiguracion` y `guardar( eleccion )`, que escribe la cookie y recarga.
 
-### [~] Pruebas de la fase 1 (manuales, en el navegador)
+### [x] Pruebas de la fase 1 (manuales, en el navegador)
 
-Antes de cada caso, borrar las cookies `sjb_wp_cookies` y `moove_gdpr_popup` y las claves de `sessionStorage` `sjb_rgpd_pais` y `sjb_wp_cookies_pais`.
+Antes de cada caso, cerrar todas las ventanas de incógnito y abrir una nueva: así se borran la cookie `sjb_wp_cookies` y el país recordado (`sjb_wp_cookies_pais`).
 
 | # | Caso | Esperado | Estado |
 |---|---|---|---|
 | 1 | `Europe/Madrid`, sin cookie | Banner. No se pide `gtm.js`. | ✅ F1-2 y F1-3 |
 | 2 | Caso 1, pulsando **Aceptar** | Recarga. Se pide `gtm.js` tras `load`. `analytics_storage: granted`. | ✅ F1-3 |
 | 3 | Caso 1, pulsando **Rechazar** | Recarga. Sin banner. No se pide `gtm.js`. | ✅ F1-3 |
-| 4 | `America/New_York`, sin cookie | Banner. Se pide `gtm.js` tras `load`. | 🟡 F1-2 (con «San Francisco», antes de existir el banner) |
-| 5 | Caso 4, pulsando **Rechazar** | Recarga. No se pide `gtm.js`. | ⬜ |
-| 6 | Con cookie `moove_gdpr_popup` aceptada (visitante del banner anterior) | Sale el banner: no se migra la cookie de Moove. | ⬜ |
-| 7 | Subir la versión de la política | Vuelve a salir el banner. | 🟡 F1-2 (la cookie deja de valer; falta verlo con el banner) |
-| 8 | Enlace `#sjb-cookies-ajustes` | Abre la configuración. | ✅ F1-3 (al cargar con el hash y con el shortcode) |
-| 9 | Visita desde un enlace con `?utm_source=prueba` y aceptar | Tras la recarga, la dirección conserva `?utm_source=prueba` y el envío a Analytics (`collect`, parámetro `dl`) la lleva. | ✅ 2026-12-03, con una propiedad real de Analytics |
-| 10 | Web con Polylang en español e inglés | Textos y página de la política por idioma; «Todos los idiomas» desactiva los campos de texto. | ✅ F1-4a-2 |
-| 11 | Con caché de página activa | Mismo HTML para todos. La decisión, correcta en cada navegador. | ⬜ |
-| 12 | Botón flotante activado | Sin elegir, no sale. Tras elegir, sale abajo en la posición elegida y abre la configuración. | ✅ F1-5d (2026-12-03) |
+| 4 | `America/New_York`, sin cookie | Banner. Se pide `gtm.js` tras `load`. | ✅ 2026-12-04 (Sensors «San Francisco»: banner y `['object', true]` en la consola) |
+| 5 | Caso 4, pulsando **Rechazar** | Recarga. No se pide `gtm.js`. | ✅ 2026-12-04 (`['undefined', false]` tras rechazar) |
+| 6 | Subir la versión de la política | Vuelve a salir el banner. | ✅ 2026-12-04 (tras aceptar, subir a 2 vuelve a mostrar el banner; restaurada a 1) |
+| 7 | Enlace `#sjb-cookies-ajustes` | Abre la configuración. | ✅ F1-3 (al cargar con el hash y con el shortcode) |
+| 8 | Visita desde un enlace con `?utm_source=prueba` y aceptar | Tras la recarga, la dirección conserva `?utm_source=prueba` y el envío a Analytics (`collect`, parámetro `dl`) la lleva. | ✅ 2026-12-03, con una propiedad real de Analytics |
+| 9 | Web con Polylang en español e inglés | Textos y página de la política por idioma; «Todos los idiomas» desactiva los campos de texto. | ✅ F1-4a-2 |
+| 10 | Con caché de página activa | Mismo HTML para todos. La decisión, correcta en cada navegador. | ✅ 2026-12-04: el servidor devuelve exactamente el mismo HTML sin cookie, con cookie de aceptar y con cookie de rechazar (comparado con curl en wordpress.lan, sin plugin de caché); la decisión la toma el navegador (probado en las pruebas de consola) |
+| 11 | Botón flotante activado | Sin elegir, no sale. Tras elegir, sale abajo en la posición elegida y abre la configuración. | ✅ F1-5d (2026-12-03) |
 
 ### [ ] Migración de cada web
 
 Pasos para cada web (se copian como lista propia cuando se migre cada una):
 
-- [ ] Desactivar GDPR Cookie Compliance y sjb-rgpd-gtm. En las tiendas, desactivar todavía no GTM4WP: mantener sus eventos hasta la fase 2, con su opción de contenedor en **Off**.
+- [ ] Desactivar y borrar el plugin de cookies anterior. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con su opción de contenedor en **Off** y su Consent Mode apagado.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política.
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con «Sobrescribir», poner el `G-…` en la variable «ID Analytics» y publicar. Eso deja el contenedor sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: **no** importar `gtm/base.json` (borraría las etiquetas de los eventos de venta). Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
-- [ ] Pasar las pruebas 1 a 6.
+- [ ] Pasar las pruebas 1 a 5.
 
 ## [ ] Fase 2: eventos de WooCommerce para Analytics 4
 
