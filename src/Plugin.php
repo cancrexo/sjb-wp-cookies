@@ -43,6 +43,8 @@ class Plugin {
 
     /**
      * Carga los textos, registra la API y crea la pantalla de ajustes o la cabecera pública.
+     *
+     * En la parte pública prepara la tienda cuando WooCommerce ya está cargado.
      */
     protected function inicializar(): void {
         add_action('init', static function (): void {
@@ -60,6 +62,13 @@ class Plugin {
             Admin::instancia();
         } else {
             Frontend::instancia();
+
+            // Este plugin carga antes que WooCommerce. En plugins_loaded ya están todos.
+            add_action('plugins_loaded', static function (): void {
+                if (class_exists('WooCommerce')) {
+                    Tienda::instancia();
+                }
+            });
         }
     }
 

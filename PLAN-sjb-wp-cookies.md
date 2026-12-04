@@ -437,6 +437,45 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 - **Al terminar:** se desactiva GTM4WP en las tiendas.
 - **Decidido el 2026-12-03:** `tienda.json` se hace en la fase 2, no antes. Hasta entonces, las tiendas no se migran o se migran sin tocar su contenedor (nunca importar `base.json` con «Sobrescribir» en una tienda: borraría las etiquetas de los eventos de venta).
 
+### Diseño detallado de la fase 2 (acordado paso a paso el 2026-12-04)
+
+**Entorno de pruebas:** woo.lan (WooCommerce 11.3.1, tema The7 con plantilla hija, Polylang, HPOS, moneda EUR). Carrito de **bloques**; caja y mi cuenta con **shortcode**. 25 productos, 12 variables. AJAX al añadir al carrito activado y sin redirección. Pasarelas: transferencia (`bacs`) y TPV de pruebas. GTM4WP no está activo en woo.lan, así que no hay eventos duplicados al probar. The7 usa los hooks estándar de WooCommerce en la tienda y las categorías (`woocommerce_after_shop_loop_item`, `woocommerce_thankyou`, `woocommerce_before_checkout_form`, `woocommerce_before_cart`) y el evento de jQuery `added_to_cart`. **Excepción (descubierta en la prueba de F2-2a):** sus plantillas de productos relacionados, «También te recomendamos» (up-sells) y ventas cruzadas (`related.php`, `up-sells.php`, `cross-sells.php`) tienen su propio bucle y no llaman a `woocommerce_after_shop_loop_item`. Las webs reales (adegaeidos.com, blueoon.com) usan el mismo tema, con el mismo HTML en esas plantillas.
+
+**Alcance:** de momento las tiendas son con temas propios, es decir, con The7. Si WooCommerce está activo y el tema no es The7, el administrador avisa (F2-9). Sin ID de contenedor el plugin no imprime banner ni scripts, pero la clase `Tienda` escribe igualmente los eventos en el `dataLayer` (por eso las pruebas de eventos no necesitan ID; la prueba de «sin consentimiento» sí, porque necesita el banner).
+
+**Decisiones de diseño:**
+- **Sin interruptor de tienda** (decidido el 2026-12-04): GTM4WP se desinstala **antes** de instalar este plugin en cada tienda, así que los eventos van siempre activos cuando WooCommerce está activo. El aviso de GTM4WP de la pestaña Estado ya existe (`conflictos()`) y cubre el caso de que se quede activo por error.
+- **Formato:** el de GTM4WP (GA4): antes de cada evento se envía `{ ecommerce: null }`; después `event` y `ecommerce: { currency, value, items[] }`. Cada producto: `item_id` (ID del producto; en variaciones, el de la variación), `item_name`, `item_variant`, `item_category…item_category5`, `price` (el que ve el cliente), `quantity`, `index` y `item_list_name`. En `purchase`, también `transaction_id`, `tax`, `shipping` y `coupon`.
+- **Datos siempre en el `dataLayer`**, aunque Tag Manager no esté cargado: sin aceptación no se envía nada a Google. Al aceptar, la página se recarga y Tag Manager procesa los eventos de esa página.
+- **`purchase`:** una sola vez por pedido, con una marca en los datos del pedido (compatible con HPOS). No se envía en pedidos fallidos o cancelados.
+- **Sin cambios de comportamiento** en lo que no es tienda: si WooCommerce no está activo, el módulo no se carga. Arranque en `plugins_loaded` (este plugin carga antes que WooCommerce).
+- **Nombre de las listas (`item_list_name`):** sin textos traducibles. Relacionados, up-sells y ventas cruzadas salen como `related`, `up-sells` y `cross-sells` (los nombres de WooCommerce); el listado principal, con el título de la tienda o de la categoría (`woocommerce_page_title()`). Un `view_item_list` por cada lista de la página.
+- **Índice (`index`):** el del bucle de WooCommerce más `posts_per_page × (página − 1)`, como GTM4WP. En las tres plantillas de The7, la posición en el array.
+- **`select_item` por la dirección del enlace (decidido el 2026-12-04, opción 2):** no depende del HTML del tema ni de atributos de otros plugins. PHP apunta la dirección de cada producto de un listado (y su lista e índice) y la pasa al JavaScript con `wp_add_inline_script`; al hacer clic, el JavaScript busca el `<a>` más cercano y, si su dirección está en el mapa, escribe `select_item`. Sin `preventDefault` y sin esperar a Tag Manager (GTM4WP sí lo hace: mete datos en el HTML con filtros, busca el contenedor con selectores fijos, frena la navegación y redirige a mano). Limitación: si el mismo producto sale en dos listas de la misma página, se asigna a la primera.
+- **Lo que no se cubre de entrada:** carrito de bloques (F2-7), bloques de productos de Gutenberg, widgets de producto, vista rápida y productos agrupados (no pasan por los hooks usados), marca del producto, reembolsos y la selección de variante en la ficha (`found_variation`).
+- **Pruebas en página real:** el plugin se copia a woo.lan y se sincroniza a mano (el agente no copia nada al servidor); los eventos se comprueban con una línea en la consola.
+
+**Piezas (confirmadas tarea a tarea):**
+- `src/Tienda.php`, clase singleton. Hecho en F2-1 y F2-2a: `inicializar()`, `datosProducto()`, `imprimir()`, `acumularItemListado()`, `acumularDesdePlantilla()`, `emitirListado()`, `emitirProducto()` y los privados `nombreLista()`, `categorias()` y `guardarItemListado()`. Quedan los de carrito, caja y compra (se confirman en cada tarea).
+- `assets/js/tienda.js`, clase `EventosTiendaSjb`. Para F2-2b: `constructor()`, `alHacerClic()`, `normalizarUrl()`, `buscarItem()` y `enviar()`. Después se ampliará con `add_to_cart` por AJAX, `remove_from_cart` y los pasos de la caja.
+- `gtm/tienda.json`: lo de `base.json` más la variable «Event», el activador «Eventos tienda» y la etiqueta «GA4 - Eventos tienda».
+
+**Parte A (primero):**
+- [~] **F2-1:** clase `Tienda` con la base: carga solo si WooCommerce está activo, formateador de productos e `imprimir()`. Hecho y revisado el 2026-12-04; pendiente de commit.
+- [~] **F2-2a:** `view_item_list` y `view_item` (solo PHP, en `Tienda`). Hecho y revisado el 2026-12-04. Probado en woo.lan (ficha, relacionados, «También te recomendamos», tienda, categoría y sin consentimiento): correcto. La página 2 solo está verificada por simulación con WP-CLI (woo.lan no tiene paginación). The7 pinta relacionados, up-sells y cross-sells sin el hook del bucle: se recogen con `woocommerce_before_template_part`. Pendiente de commit. No cubre los bloques de productos de Gutenberg.
+- [ ] **F2-2b:** `select_item` (clic en un producto) con `assets/js/tienda.js`, por la dirección del enlace (ver decisiones). Prompt entregado el 2026-12-04 14:22; pendiente de ejecutar y revisar.
+- [ ] **F2-3:** `add_to_cart` (AJAX y sin AJAX) y `remove_from_cart`.
+- [ ] **F2-4:** `view_cart` (carrito clásico), `begin_checkout`, `add_shipping_info` y `add_payment_info`.
+- [ ] **F2-5:** `purchase`.
+- [ ] **F2-6:** `gtm/tienda.json`, importado con «Sobrescribir» en un contenedor de pruebas, y pruebas completas en woo.lan, incluida una propiedad real de Analytics: hasta entonces solo está comprobado que los eventos salen bien en el `dataLayer`, no que los informes de comercio electrónico los muestren bien.
+
+**Parte B (después):**
+- [ ] **F2-7:** carrito de bloques (`view_cart`, `remove_from_cart` y cantidades), que no usa los hooks de PHP y se hace con JavaScript.
+
+**Aparte de las partes A y B:**
+- [ ] **F2-8:** al cerrar la fase 2, actualizar el README (instalación en tiendas: GTM4WP desinstalado antes de instalar el plugin, sin su opción de contenedor en Off) y la lista «Migración de cada web» (quitar «no desactivar todavía GTM4WP»).
+- [~] **F2-9:** aviso en el administrador (en `Admin::conflictos()`, así sale también en la pestaña Estado) cuando WooCommerce está activo y el tema padre no es The7 (`get_template() !== 'dt-the7'`). Texto traducible nuevo: hay que actualizar `languages/`. Sin funciones nuevas. Pedido por el usuario el 2026-12-04. Prompt entregado el 2026-12-04 14:26; también cambia el título del aviso amarillo («conflictos con otros plugins» → «avisos de configuración»). Hecho y revisado el 2026-12-04 (101 mensajes; probado con WP-CLI en woo.lan con The7 y con otro tema simulado); pendiente de commit.
+
 ## [x] Cambios pendientes
 
 - [x] **1. Texto de las categorías fijas en Ajustes → Categorías (en F1-4).** Hoy `Admin::pintarCampo()` pone «Siempre activa» en necesarias y en analítica, y en la analítica puede entenderse que siempre está aceptada. Cambiarlo por «Siempre se muestra» o «Siempre visible», con un texto propio para cada campo fijo (clave `texto` en `campos()`): (2026-12-03, 7eb489c)
