@@ -2,11 +2,11 @@
 
 Creado: 2026-12-01 · Estado: **en desarrollo, fase 1** (ver «Estado del proyecto»)
 
-## Estado del proyecto (actualizado 2026-12-03)
+## Estado del proyecto (actualizado 2026-12-04)
 
 **Leyenda de las casillas:** `[x]` hecho (probado y commiteado) · `[~]` parcial · `[ ]` pendiente. En las tablas: ✅ hecho · 🟡 parcial · ⬜ pendiente.
 
-- [~] **Fase 1:** F1-1 a F1-4 hechos, y en F1-5 la versión 1.0.0 y el CHANGELOG. F1-5b (`gtm/base.json`) hecho y probado con Analytics real (efcb0b7). F1-5d (botón flotante) probado y pendiente de commit. Después, F1-5c (README y pruebas que falten). Cada paso, con su marca, al principio de la sección «Fase 1».
+- [~] **Fase 1:** F1-1 a F1-4 hechos, y en F1-5 la versión 1.0.0 y el CHANGELOG. F1-5b (`gtm/base.json`) hecho y probado con Analytics real (efcb0b7). F1-5d (botón flotante) hecho (aeb7aac). Siguiente, F1-5c (README y pruebas que falten). Cada paso, con su marca, al principio de la sección «Fase 1».
 - [ ] **Fase 2:** sin empezar.
 - [x] **Cambios pendientes:** 5 de 5 hechos (2026-12-03, 7eb489c).
 - [x] **Stub de GTM4WP para Intelephense** (`/home/tecnico/webproyects/wp.lan/project-stubs/gtm4wp-stubs.php`, fuera del repositorio): quita los avisos de las constantes de GTM4WP en `Admin.php` (2026-12-03, sin commit: la carpeta no es un repositorio).
@@ -58,7 +58,7 @@ Solo para nuestras webs. No se publica.
 - **Recarga:** al aceptar, rechazar o guardar la configuración, se guarda la cookie y se recarga la página. Cada página decide una sola vez, al cargar, según la cookie.
 - **País:** se mantiene la lógica de sjb-rgpd-gtm:
   - El país se decide en el navegador (Cloudflare, `pais.php` o zona horaria), y el resultado se guarda en `sessionStorage`.
-  - Sin decisión previa, en el EEE, Reino Unido o Suiza, o si el país no se conoce, no se carga Tag Manager.
+  - Sin decisión previa, en el EEE, Reino Unido o Suiza, no se carga Tag Manager. Si Cloudflare o `pais.php` fallan, se decide por la zona horaria (Europa, UTC, `Etc/`, vacía o las zonas especiales piden consentimiento; el resto se trata como fuera).
   - En el resto, se carga con retraso.
 - **Idiomas** (cambiado el 2026-12-03): español de base y, de momento, inglés; el gallego no es obligatorio. Los textos por defecto se traducen con los ficheros de idioma de WordPress. Con Polylang activo, los textos propios se escriben por idioma en los ajustes, según el idioma de la barra del administrador.
 - **Estilo:** usa las fuentes del tema y no carga fuentes externas.
@@ -97,26 +97,26 @@ HTML, `banner.js`, `banner.css`, recarga y shortcode `[sjb_cookies_ajustes]`. In
 - [x] **F1-4a:** cambios pendientes 1 a 4 (categorías fijas, mensaje nuevo, texto en gris, aviso en Estado). Probado en wordpress.lan. Su parte de Polylang con `registrarCadenas()` y `pll__()` se sustituyó en F1-4a-2. (2026-12-03, 7eb489c) (commit común con F1-4a-2).
 - [x] **F1-4a-2:** Polylang opcional con textos por idioma: `Textos::idioma()`, `traducciones` en la opción, campos de texto desactivados con «Todos los idiomas», idioma enviado en el guardado, selector de la página de la política con el idioma principal y Estado con la página de cada idioma. Probado en wordpress.lan con Polylang (todos los idiomas, español, inglés, web, página de la política) y sin Polylang. (2026-12-03, 7eb489c).
 - [x] **F1-4c:** interruptor «Borrar los datos al desinstalar» en la pestaña General (se hace antes de F1-4b). Sin funciones nuevas. Hecho, revisado y probado (pantalla; desinstalación con el interruptor apagado y encendido). (2026-12-03, 862f0d1)
-    - [ ] Clave `borrar_al_desinstalar` en `Ajustes::valoresPorDefecto()`, apagada por defecto, y un campo de tipo `interruptor` en `campos()` de la pestaña General. Texto de ayuda: al activarlo se borran los ajustes y los textos de todos los idiomas; las cookies de los visitantes caducan solas y no se pueden borrar.
-    - [ ] `Plugin::desinstalar()`: hoy borra siempre la opción `sjb_wp_cookies`. Pasa a leerla con `get_option()` y a borrarla solo si el interruptor está activo.
-    - [ ] Prueba, a cargo del usuario (toca la base de datos): desinstalar con el interruptor apagado (la opción se queda) y encendido (se borra).
+    - [x] Clave `borrar_al_desinstalar` en `Ajustes::valoresPorDefecto()`, apagada por defecto, y un campo de tipo `interruptor` en `campos()` de la pestaña General. Texto de ayuda: al activarlo se borran los ajustes y los textos de todos los idiomas; las cookies de los visitantes caducan solas y no se pueden borrar.
+    - [x] `Plugin::desinstalar()`: hoy borra siempre la opción `sjb_wp_cookies`. Pasa a leerla con `get_option()` y a borrarla solo si el interruptor está activo.
+    - [x] Prueba, a cargo del usuario (toca la base de datos): desinstalar con el interruptor apagado (la opción se queda) y encendido (se borra).
 - [x] **F1-4b:** `.pot` y traducción al inglés (`sjb-wp-cookies.pot`, `-en_US.po`, `.mo` y `.l10n.php`), sin gallego. Hecho, revisado y probado el 2026-12-03 (web en inglés y en español, textos propios y texto en gris según la barra; y administrador en inglés): (2026-12-03, 08d0b12) Al cambiar el `.po`, regenerar `.mo` y `.l10n.php` a la vez.
 
 ### [~] F1-5: cierre de la fase 1
 Se hace en cuatro prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de cuatro textos, con los ficheros de idioma regenerados), **F1-5b** (`gtm/base.json`, que el usuario prueba en un contenedor de pruebas), **F1-5d** (botón flotante, que va antes del README para que este lo explique) y **F1-5c** (`README.md`, que describe el procedimiento ya probado, y las pruebas de la fase 1 que falten).
-- [~] **F1-5d: botón flotante para cambiar la elección** (acordado el 2026-12-03). Hecho, revisado y probado el 2026-12-03 (aparece solo tras elegir, abre la configuración con ratón y teclado, Esc la cierra, tres posiciones, activo con «Todos los idiomas» y desactivable); pendiente de commit. Hoy solo hay un enlace para volver a abrir la configuración, y hay que ponerlo a mano en cada web. El botón es opcional:
-    - [ ] Pestaña Banner: interruptor «Mostrar un botón flotante para cambiar la elección», apagado por defecto (clave `boton_flotante`), y un desplegable con la posición abajo: izquierda, centro o derecha (clave `posicion_boton`, izquierda por defecto, porque el botón de WhatsApp o del chat suele ir a la derecha).
-    - [ ] Botón redondo y pequeño, con un icono de cookie y el color de acento, fijo abajo, en la posición elegida. Solo sale cuando el visitante ya ha elegido. Al pulsarlo se abre la misma configuración que con el enlace.
-    - [ ] Accesible: es un `<button>` con el texto «Configurar cookies» para los lectores de pantalla (el mismo texto que el enlace), se usa con el teclado y no se imprime.
-    - [ ] Funciones nuevas: `Frontend::botonFlotante()` y el enum `PosicionBoton` (izquierda, centro, derecha) con `etiqueta()`, copia del de `Posicion` (confirmado el 2026-12-03). Sin globo de ayuda: el snippet `sjb-tooltip-css-only` centra el globo sobre el botón y en las esquinas se saldría de la pantalla.
-    - [ ] Textos nuevos del administrador en el `.pot` y en inglés, y una línea en el `CHANGELOG.md` de la 1.0.0.
+- [x] **F1-5d: botón flotante para cambiar la elección** (acordado el 2026-12-03). Hecho, revisado y probado el 2026-12-03 (aparece solo tras elegir, abre la configuración con ratón y teclado, Esc la cierra, tres posiciones, activo con «Todos los idiomas» y desactivable). (2026-12-03, aeb7aac) Hoy solo hay un enlace para volver a abrir la configuración, y hay que ponerlo a mano en cada web. El botón es opcional:
+    - [x] Pestaña Banner: interruptor «Mostrar un botón flotante para cambiar la elección», apagado por defecto (clave `boton_flotante`), y un desplegable con la posición abajo: izquierda, centro o derecha (clave `posicion_boton`, izquierda por defecto, porque el botón de WhatsApp o del chat suele ir a la derecha).
+    - [x] Botón redondo y pequeño, con un icono de cookie y el color de acento, fijo abajo, en la posición elegida. Solo sale cuando el visitante ya ha elegido. Al pulsarlo se abre la misma configuración que con el enlace.
+    - [x] Accesible: es un `<button>` con el texto «Configurar cookies» para los lectores de pantalla (el mismo texto que el enlace), se usa con el teclado y no se imprime.
+    - [x] Funciones nuevas: `Frontend::botonFlotante()` y el enum `PosicionBoton` (izquierda, centro, derecha) con `etiqueta()`, copia del de `Posicion` (confirmado el 2026-12-03). Sin globo de ayuda: el snippet `sjb-tooltip-css-only` centra el globo sobre el botón y en las esquinas se saldría de la pantalla.
+    - [x] Textos nuevos del administrador en el `.pot` y en inglés, y una línea en el `CHANGELOG.md` de la 1.0.0.
 - [x] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin). (2026-12-03, 014e737)
-- [ ] `README.md` para quien instala y configura el plugin en una web:
-    - [ ] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y plugins que hay que desactivar antes (GDPR Cookie Compliance, sjb-rgpd-gtm; GTM4WP con el contenedor en Off).
-    - [ ] Configuración del plugin: cada pestaña de Ajustes → SJB WP Cookies, los shortcodes `[sjb_cookies_politica]` y `[sjb_cookies_ajustes]`, el enlace `#sjb-cookies-ajustes` en un menú, el botón flotante y los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`.
-    - [ ] Configuración de Google Tag Manager: crear o revisar el contenedor, la etiqueta de Google (`G-…`) en todas las páginas, quitar las etiquetas de Consent Mode y de banner, y publicar.
-    - [ ] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
-    - [ ] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento) y, sin herramientas, esta línea en la consola del navegador (probada el 2026-12-03; la pestaña Network no siempre muestra las peticiones): `[typeof google_tag_manager, Object.keys(window.google_tag_manager||{}).some(k=>k.startsWith('G-'))]`. `['object', true]` = Tag Manager y Analytics cargados; `['object', false]` = el contenedor publicado no tiene la etiqueta de Google (falta publicar); `['undefined', false]` = no se carga nada. Recordar que hay que **publicar** el contenedor: la Vista previa funciona sin publicar y engaña.
+- [~] `README.md` para quien instala y configura el plugin en una web: escrito y revisado el 2026-12-04 (F1-5c); con dos correcciones hechas (fuera la frase de GTM4WP 2.0.x sin comprobar; la prueba de país se repite cerrando las ventanas de incógnito). Pendiente de commit.
+    - [~] Instalación: requisitos (WordPress, PHP 8.3), subida por sftp con `vendor/` incluido, activación y plugins que hay que desactivar antes (GDPR Cookie Compliance, sjb-rgpd-gtm; GTM4WP con el contenedor en Off).
+    - [~] Configuración del plugin: cada pestaña de Ajustes → SJB WP Cookies, los shortcodes `[sjb_cookies_politica]` y `[sjb_cookies_ajustes]`, el enlace `#sjb-cookies-ajustes` en un menú, el botón flotante y los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`.
+    - [~] Configuración de Google Tag Manager: crear o revisar el contenedor, la etiqueta de Google (`G-…`) en todas las páginas, quitar las etiquetas de Consent Mode y de banner, y publicar.
+    - [~] Configuración de Google Analytics 4: la propiedad, el ID `G-…` que va en Tag Manager y cómo comprobarlo en Tiempo real.
+    - [~] Cómo comprobar que funciona: Tag Assistant (vista de consentimiento) y, sin herramientas, esta línea en la consola del navegador (probada el 2026-12-03; la pestaña Network no siempre muestra las peticiones): `[typeof google_tag_manager, Object.keys(window.google_tag_manager||{}).some(k=>k.startsWith('G-'))]`. `['object', true]` = Tag Manager y Analytics cargados; `['object', false]` = el contenedor publicado no tiene la etiqueta de Google (falta publicar); `['undefined', false]` = no se carga nada. Recordar que hay que **publicar** el contenedor: la Vista previa funciona sin publicar y engaña.
 - [x] `gtm/base.json`: hecho y revisado el 2026-12-03 (F1-5b, 14:00): importación con «Sobrescribir» correcta en un contenedor de pruebas; probado con Vista previa en wordpress.lan: sin elegir no se carga Tag Manager, al aceptar se dispara la etiqueta de Google con `analytics_storage` concedido y las señales de anuncios y personalización denegadas, y al rechazar no se carga. Con una propiedad real de Analytics y el contenedor publicado, al aceptar la visita sale en Tiempo real (prueba D, 2026-12-03). Repetido por consola con el contenedor ya publicado (aceptar, cambiar de opinión, rechazar, configurar y campaña): correcto. Ojo: la Vista previa usa lo que está en edición; una web real solo ve lo publicado (el contenedor de pruebas estaba publicado vacío y la etiqueta de Google no se cargaba). (2026-12-03, efcb0b7) contenedor de Tag Manager para importar en una web sin WooCommerce (acordado el 2026-12-03). Lleva la variable «ID Analytics» (el `G-…` de la propiedad) y la etiqueta de Google en todas las páginas, con la comprobación de consentimiento de analítica. **Se importa con «Sobrescribir»:** el espacio de trabajo queda exactamente como el fichero, sin etiquetas duplicadas ni borrado a mano (el usuario recrea los contenedores desde cero). En cada web: importar con Sobrescribir, poner el `G-…` en la variable y publicar. El README explica cómo importarlo (Administrador → Importar contenedor → Sobrescribir; con «Combinar» habría que borrar antes la etiqueta de Google antigua) y cómo comprobarlo. Más adelante `tienda.json` (fase 2) lo ampliará con los eventos de WooCommerce. Se escribe a mano y el usuario lo importa en un contenedor de pruebas; si falla, se corrige con el error que dé. Respaldo: montar la etiqueta a mano en un contenedor de pruebas, exportarlo y limpiar los IDs propios (acordado el 2026-12-03).
 - [x] Opcional: pulir cuatro textos del original y regenerar `.pot`, `.po`, `.mo` y `.l10n.php`: «Sin un ID GTM- no se carga Tag Manager» (guion final), «Súbelo…» (decir que es el número de versión), «el texto en gris» (decir que es el de ejemplo) y «la AEPD» (desarrollar el nombre). Hecho y revisado el 2026-12-03 (13:50) con los ficheros de idioma regenerados y probado. (2026-12-03, 014e737)
 - [x] `CHANGELOG.md`, empezando por la 1.0.0, la primera versión funcional. Después, una entrada por versión. (2026-12-03, 014e737)
@@ -143,7 +143,7 @@ Se hace en cuatro prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de
 | `functionality_storage`, `security_storage` | siempre `granted` (necesarias) |
 
 Sin cookie:
-- **zona restringida o país desconocido:** todo `denied`;
+- **zona restringida** (también si no hay zona horaria): todo `denied`;
 - **resto:** `granted` en las categorías activas.
 
 ### Comportamiento en cada página
@@ -228,12 +228,12 @@ Ajustes › SJB WP Cookies
 | Título | texto | por defecto traducible |
 | Mensaje | área de texto (HTML básico: enlaces, negrita) | por defecto traducible |
 | Textos de los botones (Aceptar, Rechazar, Configurar, Guardar) | texto | por defecto traducibles |
-| Color de acento | selector de color de WordPress | color de enlace neutro |
+| Color de acento | selector de color de WordPress | vacío (el CSS usa `#2271b1`) |
 | Posición | **arriba**: barra en la parte superior de la pantalla, la página sigue visible · **centro**: ventana en el centro de la pantalla, con un fondo semitransparente detrás · **abajo**: barra al pie de la pantalla, la página sigue visible | abajo |
 
 Reglas de los textos:
-- **Campo vacío:** se usa el texto por defecto, traducido con el fichero `.po` (español y gallego).
-- **Campo rellenado:** se usa ese texto. Si Polylang está activo, se registra como cadena y se traduce en **Idiomas → Traducciones de cadenas**.
+- **Campo vacío:** se usa el texto por defecto, traducido con los ficheros de idioma (español e inglés; gallego no obligatorio).
+- **Campo rellenado:** se usa ese texto. Con Polylang, cada idioma tiene su propio texto en los ajustes del plugin (no se usa **Idiomas → Traducciones de cadenas**); ver F1-4.
 
 **Estado** (solo lectura)
 
@@ -353,8 +353,8 @@ sjb-wp-cookies/
 - `static responder(): never`: envía las cabeceras sin caché y el JSON `{"pais":"XX"}`, y termina.
 
 **`Textos`** (singleton)
-- `todos(): array`: los textos finales, de los ajustes o por defecto, traducidos con Polylang si está activo.
-- `registrarCadenas(): void`: registra los textos en Polylang.
+- `todos(): array`: los textos finales del idioma de la página: los guardados para ese idioma o, si están vacíos, los de por defecto.
+- `idioma()`, `idiomaPrincipal()`, `porDefecto()`: idioma actual y principal de Polylang, y textos por defecto (F1-4a-2). `registrarCadenas()` ya no existe.
 
 **`Admin`** (singleton)
 - `anadirMenu()`: la página en Ajustes.
@@ -404,7 +404,8 @@ Pasos para cada web (se copian como lista propia cuando se migre cada una):
 
 - [ ] Desactivar GDPR Cookie Compliance y sjb-rgpd-gtm. En las tiendas, desactivar todavía no GTM4WP: mantener sus eventos hasta la fase 2, con su opción de contenedor en **Off**.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política.
-- [ ] En Tag Manager: importar `gtm/base.json` (web sin tienda; en las tiendas, `gtm/tienda.json` cuando exista, hasta entonces la etiqueta de Google a mano) con «Sobrescribir», poner el `G-…` en la variable y publicar. Eso deja el contenedor sin etiquetas de Consent Mode ni de banner.
+- [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con «Sobrescribir», poner el `G-…` en la variable «ID Analytics» y publicar. Eso deja el contenedor sin etiquetas de Consent Mode ni de banner.
+- [ ] Tienda: **no** importar `gtm/base.json` (borraría las etiquetas de los eventos de venta). Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
 - [ ] Pasar las pruebas 1 a 6.
 
 ## [ ] Fase 2: eventos de WooCommerce para Analytics 4
