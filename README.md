@@ -4,7 +4,7 @@ Plugin privado (no se publica) para poner el banner de cookies y cargar Google T
 
 ## Qué hace
 
-Muestra un banner de cookies propio y guarda lo que elige el visitante. Antes de cargar nada de Google envía el Consent Mode v2: la orden con la que se dice a las etiquetas de Google si pueden usar cookies de analítica y de anuncios. Google Tag Manager (el sitio donde se pegan esas etiquetas) solo se carga si el visitante acepta la analítica o el marketing, o si todavía no ha elegido y está fuera de la zona que exige consentimiento (Espacio Económico Europeo, Reino Unido, Suiza y los casos que se tratan como Europa; ver [Detección del país](#detección-del-país)). Al aceptar, rechazar o guardar, se escribe la cookie y se recarga la página: a partir de ahí cada visita obedece esa elección. No bloquea píxeles pegados fuera de Tag Manager, ni vídeos de YouTube, ni mapas de Google. Los eventos de venta de WooCommerce (añadir al carrito, compra y el resto) llegan en la fase 2; hasta entonces, en las tiendas los sigue enviando GTM4WP.
+Muestra un banner de cookies propio y guarda lo que elige el visitante. Antes de cargar nada de Google envía el Consent Mode v2: la orden con la que se dice a las etiquetas de Google si pueden usar cookies de analítica y de anuncios. Google Tag Manager (el sitio donde se pegan esas etiquetas) solo se carga si el visitante acepta la analítica o el marketing. Al aceptar, rechazar o guardar, se escribe la cookie y se recarga la página: a partir de ahí cada visita obedece esa elección. No bloquea píxeles pegados fuera de Tag Manager, ni vídeos de YouTube, ni mapas de Google. Los eventos de venta de WooCommerce (añadir al carrito, compra y el resto) llegan en la fase 2; hasta entonces, en las tiendas los sigue enviando GTM4WP.
 
 Sin un ID de contenedor válido el plugin no pinta el banner ni carga nada en la parte pública. El contenedor es el recipiente de Tag Manager de esa web; su ID empieza por `GTM-`.
 
@@ -93,7 +93,6 @@ Los tres botones de la primera capa (**Aceptar**, **Rechazar** y **Configurar**)
 Solo lectura. No guarda nada. Sirve para ver si la web está lista.
 
 - **Contenedor.** El ID en uso, o un aviso si no hay ninguno con el formato `GTM-XXXXXXX`.
-- **Fuente de país en esta petición.** De dónde saldría el país en esta carga del escritorio: Cloudflare, variables del servidor o zona horaria del navegador. Es la fuente de esta petición, no la de un visitante concreto.
 - **Página de la política de cookies.** Un enlace a la página elegida, o un aviso si falta. Con Polylang, una línea por idioma (ver [Idiomas](#idiomas)).
 - **Conflictos.** «Sin conflictos detectados.», o la lista: GTM4WP con el contenedor encendido, GTM4WP con su Consent Mode activo, o Site Kit activo (hay que comprobar que no inserte las etiquetas).
 - **Recordatorio.** El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin.
@@ -133,58 +132,6 @@ El shortcode `[sjb_cookies_politica]` pinta el enlace a la página elegida en Ge
 No pinta nada si no hay página elegida, o si esa página no tiene dirección. No depende del ID de Tag Manager: funciona en cualquier página, aunque el banner no se muestre. Con Polylang enlaza la traducción de la página en el idioma actual y, si no existe, la página original.
 
 Hay que escribirlo dentro del mensaje del banner. Fuera del banner se puede usar donde haga falta un enlace a la política.
-
-## Detección del país
-
-El HTML de la página es el mismo para todos. El navegador decide si hace falta consentimiento. La zona que exige consentimiento, sin una elección previa, es el Espacio Económico Europeo, Reino Unido y Suiza. Ahí no se carga Tag Manager hasta que el visitante acepte la analítica o el marketing. Fuera, Tag Manager se carga (con la carga diferida) aunque nadie haya elegido, con permiso concedido en las categorías activas; el banner se muestra igual, y si el visitante rechaza, la recarga ya no lo carga.
-
-El plugin elige la fuente en este orden:
-
-1. **Cloudflare.** Si la petición trae cabeceras de Cloudflare, el navegador pide `/cdn-cgi/trace` y lee el país de la línea `loc=`.
-2. **pais.php.** Si no hay Cloudflare, mira estas variables del servidor, en este orden: `GEOIP_COUNTRY_CODE`, `MM_COUNTRY_CODE`, `HTTP_X_COUNTRY_CODE`. Vale el primer código de dos letras distinto de `XX`. Entonces el navegador pide `pais.php` (en la carpeta del plugin; no carga WordPress) y lee el JSON `{"pais":"ES"}`.
-3. **Zona horaria del navegador.** Si no hay ninguna de las dos, o si la petición anterior falla o tarda más de un segundo y medio.
-
-Con la zona horaria se pide consentimiento (no se carga Tag Manager) si la zona empieza por `Europe/`, es `UTC`, empieza por `Etc/`, está vacía, o es una de estas: `Atlantic/Canary`, `Atlantic/Madeira`, `Atlantic/Azores`, `Atlantic/Reykjavik`, `Atlantic/Faroe`, `Asia/Nicosia`, `Asia/Famagusta`, `America/Guadeloupe`, `America/Martinique`, `America/Cayenne`, `America/St_Barthelemy`, `America/Marigot`, `Indian/Reunion`, `Indian/Mayotte`, `Arctic/Longyearbyen`. El resto de zonas se trata como fuera de la zona restringida.
-
-La pestaña recuerda el resultado en su memoria de sesión (sessionStorage, clave `sjb_wp_cookies_pais`) para no volver a preguntarlo mientras siga abierta. Para repetir una prueba de país hay que borrar esa clave.
-
-Códigos con los que, sin elección, no se carga Tag Manager: `AT`, `BE`, `BG`, `HR`, `CY`, `CZ`, `DK`, `EE`, `FI`, `FR`, `DE`, `GR`, `HU`, `IS`, `IE`, `IT`, `LV`, `LI`, `LT`, `LU`, `MT`, `NL`, `NO`, `PL`, `PT`, `RO`, `SK`, `SI`, `ES`, `SE`, `GB`, `CH`.
-
-Hay dos filtros, por si una web necesita otra fuente u otra lista. Se pegan en el `functions.php` del tema hijo o en un mu-plugin (un plugin obligatorio, de la carpeta `mu-plugins`). Solo actúan al generar la página: `pais.php` no carga WordPress y no los aplica.
-
-`sjb_wp_cookies_fuente` recibe la fuente que el plugin iba a usar. Valores válidos: `cloudflare`, `servidor`, `zona`. Si se devuelve otra cosa, o algo que no sea texto, se usa la zona horaria.
-
-```php
-/**
- * Fuerza la zona horaria como fuente del país.
- *
- * $fuente es la que el plugin iba a usar (cloudflare, servidor o zona).
- * Devolver otro valor válido la sustituye.
- */
-add_filter('sjb_wp_cookies_fuente', 'sjb_wp_cookies_forzar_fuente');
-
-function sjb_wp_cookies_forzar_fuente(string $fuente): string {
-    return 'zona';
-}
-```
-
-`sjb_wp_cookies_regiones` recibe la lista de países. Lo que se devuelve la sustituye. Cada valor tiene que ser un código de dos letras; el plugin lo pasa a mayúsculas y descarta el resto. Si no se devuelve un array, se queda la lista de arriba.
-
-```php
-/**
- * Añade un país a la zona que exige consentimiento.
- *
- * Hay que devolver el array. Para dejar solo unos países,
- * devuelve una lista nueva, por ejemplo array('ES', 'PT').
- */
-add_filter('sjb_wp_cookies_regiones', 'sjb_wp_cookies_anadir_region');
-
-function sjb_wp_cookies_anadir_region(array $regiones): array {
-    $regiones[] = 'US';
-
-    return $regiones;
-}
-```
 
 ## La cookie
 
@@ -231,7 +178,7 @@ GTM4WP sigue activo, con el contenedor en Off y su Consent Mode apagado, como en
 
 ## Cómo comprobar que funciona
 
-Hazlo con el contenedor ya publicado y con un `GTM-…` válido en el plugin. Estas pruebas suponen que estás en la zona que exige consentimiento (en España lo estás). Fuera de esa zona, antes de elegir, Tag Manager sí se carga: la consola no dará `undefined`.
+Hazlo con el contenedor ya publicado y con un `GTM-…` válido en el plugin.
 
 1. Abre una ventana de incógnito nueva.
 
@@ -251,12 +198,12 @@ Hazlo con el contenedor ya publicado y con un `GTM-…` válido en el plugin. Es
    |---|---|
    | `['object', true]` | Tag Manager y Analytics están cargados. |
    | `['object', false]` | Tag Manager se carga, pero el contenedor publicado no tiene la etiqueta de Google. Falta publicarla o falta la etiqueta. |
-   | `['undefined', false]` | No se carga nada. Es lo correcto antes de elegir, o después de rechazar, en la zona que exige consentimiento. |
+   | `['undefined', false]` | No se carga nada. Es lo correcto antes de elegir o después de rechazar. |
 
 5. En Analytics, abre **Informes → Tiempo real**. La visita aparece en uno o dos minutos, no al instante. Solo entra si la consola dio `['object', true]`.
 6. Opcional, para ver el estado del consentimiento con más detalle: [Tag Assistant](https://tagassistant.google.com/). No hace falta para la comprobación de arriba.
 
-Pruebas mínimas, en la zona que exige consentimiento y con la etiqueta de Google publicada. El resultado es el de la consola, pasados unos segundos:
+Pruebas mínimas, con la etiqueta de Google publicada. El resultado es el de la consola, pasados unos segundos:
 
 - **Sin elegir.** Sale el banner. La consola da `['undefined', false]`.
 - **Aceptar.** La página se recarga, el banner desaparece y la consola da `['object', true]`.
@@ -270,14 +217,10 @@ Pruebas mínimas, en la zona que exige consentimiento y con la etiqueta de Googl
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, poner el `G-…` en la variable «ID Analytics» y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: no importar `gtm/base.json`. Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
-- [ ] Pasar las pruebas 1 a 5:
-  - [ ] Zona europea, sin cookie: sale el banner y no se carga Tag Manager. En Chrome, con F12 abierto: Ctrl+Mayús+P, «Show Sensors», ubicación «Berlin» (o «No override» si el ordenador ya está en Europa).
-  - [ ] En ese caso, Aceptar: la página se recarga y Tag Manager se carga.
-  - [ ] En ese caso, Rechazar: la página se recarga, no hay banner y no se carga Tag Manager.
-  - [ ] Zona de fuera, sin cookie: sale el banner y Tag Manager se carga. En Sensors, ubicación «San Francisco».
-  - [ ] En ese caso, Rechazar: la página se recarga y Tag Manager ya no se carga.
-
-Sensors solo vale con las herramientas de desarrollador abiertas. Antes de cada prueba, cierra todas las ventanas de incógnito y abre una nueva; eso borra a la vez la cookie del plugin y el país recordado. Con Sensors, elige la ubicación antes de escribir la dirección de la web.
+- [ ] Pasar estas pruebas:
+  - [ ] Sin elegir: sale el banner y no se carga Tag Manager.
+  - [ ] Aceptar: la página se recarga y se carga.
+  - [ ] Rechazar: se recarga, no hay banner y no se carga.
 
 ## Desinstalar
 

@@ -923,10 +923,6 @@ class Admin {
         }
         echo '</td></tr>';
 
-        echo '<tr><th scope="row">' . esc_html__('Fuente de país en esta petición', 'sjb-wp-cookies') . '</th><td><p>';
-        echo esc_html(Pais::fuente()->etiqueta());
-        echo '</p></td></tr>';
-
         $pagina = $ajustes->paginaPolitica();
         $url = $pagina === 0 ? '' : get_permalink($pagina);
 

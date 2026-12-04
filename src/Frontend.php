@@ -29,11 +29,6 @@ class Frontend {
     public const string COOKIE = 'sjb_wp_cookies';
 
     /**
-     * Clave de sessionStorage con la marca de país.
-     */
-    public const string CLAVE_PAIS = 'sjb_wp_cookies_pais';
-
-    /**
      * Shortcode del enlace a la política de cookies.
      */
     public const string SHORTCODE_POLITICA = 'sjb_cookies_politica';
@@ -52,7 +47,7 @@ class Frontend {
     /**
      * Configuración y script inline. Si no hay contenedor o no se puede leer el JS, no imprime nada.
      *
-     * No lee la cookie ni el país: eso lo decide el navegador, para que la página se pueda cachear.
+     * No lee la cookie: eso lo decide el navegador, para que la página se pueda cachear.
      */
     public function cabecera(): void {
         $ajustes = Ajustes::instancia();
@@ -79,10 +74,6 @@ class Frontend {
 
         $config = [
             'contenedor' => $contenedor,
-            'fuente' => Pais::fuente()->value,
-            'regiones' => Pais::regiones(),
-            'paisUrl' => esc_url_raw(plugins_url('pais.php', Plugin::ruta())),
-            'clavePais' => self::CLAVE_PAIS,
             'cookie' => self::COOKIE,
             'version' => $ajustes->versionPolitica(),
             'meses' => $ajustes->mesesDuracion(),
@@ -143,7 +134,7 @@ class Frontend {
     }
 
     /**
-     * HTML del banner y de la configuración. No lee la cookie ni el país.
+     * HTML del banner y de la configuración. No lee la cookie.
      */
     public function banner(): void {
         $ajustes = Ajustes::instancia();

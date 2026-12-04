@@ -107,7 +107,7 @@ Se hace en cuatro prompts: **F1-5a** (versión 1.0.0, `CHANGELOG.md` y pulido de
     - [x] Pestaña Banner: interruptor «Mostrar un botón flotante para cambiar la elección», apagado por defecto (clave `boton_flotante`; **encendido por defecto desde el 2026-12-04**, a petición del usuario, solo para instalaciones nuevas), y un desplegable con la posición abajo: izquierda, centro o derecha (clave `posicion_boton`, izquierda por defecto, porque el botón de WhatsApp o del chat suele ir a la derecha).
     - [x] Botón redondo y pequeño, con un icono de cookie y el color de acento, fijo abajo, en la posición elegida. Solo sale cuando el visitante ya ha elegido. Al pulsarlo se abre la misma configuración que con el enlace.
     - [x] Accesible: es un `<button>` con el texto «Configurar cookies» para los lectores de pantalla (el mismo texto que el enlace), se usa con el teclado y no se imprime.
-    - [x] Funciones nuevas: `Frontend::botonFlotante()` y el enum `PosicionBoton` (izquierda, centro, derecha) con `etiqueta()`, copia del de `Posicion` (confirmado el 2026-12-03). Sin globo de ayuda: el snippet `sjb-tooltip-css-only` centra el globo sobre el botón y en las esquinas se saldría de la pantalla. **Cambio del 2026-12-04:** el usuario pide que al pasar el ratón se vea «Configurar cookies»; se añade el atributo `title` con el mismo texto que `aria-label` (descartado mejorar el snippet).
+    - [x] Funciones nuevas: `Frontend::botonFlotante()` y el enum `PosicionBoton` (izquierda, centro, derecha) con `etiqueta()`, copia del de `Posicion` (confirmado el 2026-12-03). Sin globo de ayuda: el snippet `sjb-tooltip-css-only` centra el globo sobre el botón y en las esquinas se saldría de la pantalla. **Cambio del 2026-12-04:** el usuario pide que al pasar el ratón se vea «Configurar cookies»; se añade el atributo `title` con el mismo texto que `aria-label` (descartado mejorar el snippet). Hecho y probado el 2026-12-04, junto con el botón encendido por defecto y el README (desactivar sin borrar). (2026-12-04, 01e1e37)
     - [x] Textos nuevos del administrador en el `.pot` y en inglés, y una línea en el `CHANGELOG.md` de la 1.0.0.
 - [x] Subir la versión a 1.0.0 (`Plugin::VERSION` y la cabecera del plugin). (2026-12-03, 014e737)
 - [x] `README.md` para quien instala y configura el plugin en una web: escrito y revisado el 2026-12-04 (F1-5c); con dos correcciones hechas (fuera la frase de GTM4WP 2.0.x sin comprobar; la prueba de país se repite cerrando las ventanas de incógnito). (2026-12-04, 64b80cb)
@@ -405,6 +405,17 @@ Pasos para cada web (se copian como lista propia cuando se migre cada una):
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con «Sobrescribir», poner el `G-…` en la variable «ID Analytics» y publicar. Eso deja el contenedor sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: **no** importar `gtm/base.json` (borraría las etiquetas de los eventos de venta). Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
 - [ ] Pasar las pruebas 1 a 5.
+
+## [ ] Versión 1.1.0: consentimiento en todo el mundo (antes de la fase 2)
+
+Acordado el 2026-12-04, tras una revisión externa. Los negocios de las webs están en España: la LSSI y el RGPD obligan a pedir permiso a cualquier visitante, esté donde esté. Además, la detección por zona horaria falla con VPN o con el reloj mal puesto. **Tag Manager no se carga nunca hasta que el visitante acepta.**
+
+- [ ] **Ronda 1 = V11-1; ronda 2 = V11-2, V11-3 y V11-4** (decidido el 2026-12-04: se prueba solo lo que cambia el comportamiento legal antes de añadir el resto; los ficheros de idioma se regeneran una sola vez, en la ronda 2).
+- [~] **V11-1** (ronda 1): hecho, revisado y probado el 2026-12-04 (sin elegir, aceptar, rechazar y San Francisco: banner y nada cargado; pestaña Estado); pendiente de commit. Quitar la detección del país: `Pais`, `FuentePais`, `pais.php`, los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`, la fila «Fuente de país» de Estado y, en `cabecera.js`, todo lo que averigua el país y la memoria de sesión. Sin elección: todo `denied` y Tag Manager sin cargar.
+- [ ] **V11-2:** al guardar una elección sin analítica, borrar las cookies de Google Analytics (`_ga`, `_ga_*`, `_gid`, `_gat*`); sin marketing, las de anuncios (`_gcl_*`). Función nueva: `BannerSjb.borrarCookiesGoogle()` en `banner.js`. El navegador trata igual `.ejemplo.es` y `ejemplo.es`: se borra con y sin `domain`, y con cada sufijo del nombre del servidor (`www.ejemplo.es`, `ejemplo.es`, `es`). En la ronda 2 también: avisar en el CHANGELOG y el README de que, al actualizar desde la 1.0.0, hay que borrar `pais.php` a mano.
+- [ ] **V11-3:** la descripción por defecto de la analítica nombra Google Analytics: «Google Analytics mide las visitas para saber cómo se usa el sitio.».
+- [ ] **V11-4:** versión 1.1.0, CHANGELOG, README (fuera «Detección del país», las pruebas con Sensors y la frase de «fuera de la zona»), ficheros de idioma y autoload de Composer regenerados.
+- [ ] Pruebas: sin elegir, aceptar, rechazar y cambiar de opinión (las cookies `_ga` desaparecen). Las pruebas 4 y 5 de la fase 1 (fuera de Europa) dejan de existir: ahora se pide permiso a todos.
 
 ## [ ] Fase 2: eventos de WooCommerce para Analytics 4
 
