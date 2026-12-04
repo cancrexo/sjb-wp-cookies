@@ -143,6 +143,20 @@ Hay que escribirlo dentro del mensaje del banner. Fuera del banner se puede usar
 
 PHP no lee esta cookie. Así la página se puede cachear: la decisión se toma en el navegador.
 
+## Texto de la política de cookies
+
+Este plugin no redacta la política de cookies: cada web tiene la suya, en la página que se elige en la pestaña General. Antes de dar una web por migrada, comprueba que su texto cumple esta lista.
+
+- [ ] **Google Analytics, nombrado.** Dice que las cookies de analítica las pone Google Analytics (Google), no solo «cookies de analítica». El banner también lo dice.
+- [ ] **Cookies de Analytics y su duración.** Aparecen `_ga` y `_ga_…` (2 años), `_gid` (24 horas) y `_gat…` (1 minuto). Son datos de Google: comprueba en su documentación que siguen siendo esos antes de publicar. Las de anuncios (`_gcl_…`) solo se mencionan si en esa web está activado «Marketing».
+- [ ] **La cookie del propio plugin.** Aparece `sjb_wp_cookies`: guarda lo que ha elegido el visitante, es técnica y dura, por defecto, 12 meses (360 días, porque cada mes cuenta como 30).
+- [ ] **Cómo cambiar de opinión.** Explica que se hace con el botón flotante o con el enlace «Configurar cookies», y que al rechazar se borran las cookies de Google que ya tuviera el visitante.
+- [ ] **Nada del plugin anterior.** Sin menciones a su banner ni a sus cookies (por ejemplo `moove_gdpr_popup`).
+- [ ] **Nada que ya no sea verdad.** Por ejemplo, que la analítica dependa del país del visitante: ahora se pide permiso a todos, así que «las cookies de analítica solo se instalan cuando las aceptas» es cierto siempre.
+- [ ] **Fecha de última actualización,** al día.
+
+Esta lista es orientativa y no sustituye el asesoramiento legal: si la política la redacta un abogado, pásale estos puntos.
+
 ## Google Analytics 4
 
 El ID de medición (`G-…`) no se pone en el plugin. Se pone dentro de Tag Manager, en el paso siguiente. Aquí solo se crea la propiedad y se copia ese ID.
@@ -217,6 +231,7 @@ Pruebas mínimas, con la etiqueta de Google publicada. El resultado es el de la 
 
 - [ ] Desactivar (sin borrar) el plugin de cookies anterior y, en una web sin tienda, GTM4WP si lo usa. Quitar el código de Tag Manager si está pegado a mano. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con la colocación del contenedor en Off y su Consent Mode apagado.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
+- [ ] Revisar el texto de la política de cookies con la lista de [Texto de la política de cookies](#texto-de-la-política-de-cookies).
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, poner el `G-…` en la variable «ID Analytics» y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: no importar `gtm/base.json`. Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
 - [ ] Pasar estas pruebas:

@@ -1,6 +1,6 @@
 # Plan: SJB WP Cookies (`sjb-wp-cookies`)
 
-Creado: 2026-12-01 · Estado: **fase 1 cerrada (1.0.0); siguiente, fase 2** (ver «Estado del proyecto»)
+Creado: 2026-12-01 · Estado: **fase 1 cerrada (1.0.0) y versión 1.1.0 hecha (cba93ad); siguiente, fase 2** (ver «Estado del proyecto»)
 
 ## Estado del proyecto (actualizado 2026-12-04)
 
@@ -406,16 +406,16 @@ Pasos para cada web (se copian como lista propia cuando se migre cada una):
 - [ ] Tienda: **no** importar `gtm/base.json` (borraría las etiquetas de los eventos de venta). Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
 - [ ] Pasar las pruebas 1 a 5.
 
-## [ ] Versión 1.1.0: consentimiento en todo el mundo (antes de la fase 2)
+## [x] Versión 1.1.0: consentimiento en todo el mundo (antes de la fase 2)
 
 Acordado el 2026-12-04, tras una revisión externa. Los negocios de las webs están en España: la LSSI y el RGPD obligan a pedir permiso a cualquier visitante, esté donde esté. Además, la detección por zona horaria falla con VPN o con el reloj mal puesto. **Tag Manager no se carga nunca hasta que el visitante acepta.**
 
-- [ ] **Ronda 1 = V11-1; ronda 2 = V11-2, V11-3 y V11-4** (decidido el 2026-12-04: se prueba solo lo que cambia el comportamiento legal antes de añadir el resto; los ficheros de idioma se regeneran una sola vez, en la ronda 2).
+- [x] **Ronda 1 = V11-1; ronda 2 = V11-2, V11-3 y V11-4** (decidido el 2026-12-04: se prueba solo lo que cambia el comportamiento legal antes de añadir el resto; los ficheros de idioma se regeneran una sola vez, en la ronda 2).
 - [x] **V11-1** (ronda 1): hecho, revisado y probado el 2026-12-04 (sin elegir, aceptar, rechazar y San Francisco: banner y nada cargado; pestaña Estado). (2026-12-04, da23940) Quitar la detección del país: `Pais`, `FuentePais`, `pais.php`, los filtros `sjb_wp_cookies_fuente` y `sjb_wp_cookies_regiones`, la fila «Fuente de país» de Estado y, en `cabecera.js`, todo lo que averigua el país y la memoria de sesión. Sin elección: todo `denied` y Tag Manager sin cargar.
-- [~] **V11-2** (ronda 2, hecho, revisado y probado el 2026-12-04; pendiente de commit). La primera prueba dio `_ga_<ID>` aún presente tras rechazar: Analytics la reescribía al cerrar la página. Corregido avisando a Google del rechazo con `gtag('consent','update')` antes de borrar, y borrando también en cada carga: al guardar una elección sin analítica, borrar las cookies de Google Analytics (`_ga`, `_ga_*`, `_gid`, `_gat*`); sin marketing, las de anuncios (`_gcl_*`). Función nueva: `BannerSjb.borrarCookiesGoogle()` en `banner.js`. El navegador trata igual `.ejemplo.es` y `ejemplo.es`: se borra con y sin `domain`, y con cada sufijo del nombre del servidor (`www.ejemplo.es`, `ejemplo.es`, `es`). En la ronda 2 también: avisar en el CHANGELOG y el README de que, al actualizar desde la 1.0.0, hay que borrar `pais.php` a mano.
-- [~] **V11-3** (ronda 2, hecho, revisado y probado el 2026-12-04; pendiente de commit): la descripción por defecto de la analítica nombra Google Analytics: «Google Analytics mide las visitas para saber cómo se usa el sitio.».
-- [~] **V11-4** (ronda 2, hecho, revisado y probado el 2026-12-04; versión 1.1.0, CHANGELOG, README e idiomas; pendiente de commit): versión 1.1.0, CHANGELOG, README (fuera «Detección del país», las pruebas con Sensors y la frase de «fuera de la zona»), ficheros de idioma y autoload de Composer regenerados.
-- [ ] Pruebas: sin elegir, aceptar, rechazar y cambiar de opinión (las cookies `_ga` desaparecen). Las pruebas 4 y 5 de la fase 1 (fuera de Europa) dejan de existir: ahora se pide permiso a todos.
+- [x] **V11-2** (ronda 2, hecho, revisado y probado el 2026-12-04). (2026-12-04, cba93ad). La primera prueba dio `_ga_<ID>` aún presente tras rechazar: Analytics la reescribía al cerrar la página. Corregido avisando a Google del rechazo con `gtag('consent','update')` antes de borrar, y borrando también en cada carga: al guardar una elección sin analítica, borrar las cookies de Google Analytics (`_ga`, `_ga_*`, `_gid`, `_gat*`); sin marketing, las de anuncios (`_gcl_*`). Función nueva: `BannerSjb.borrarCookiesGoogle()` en `banner.js`. El navegador trata igual `.ejemplo.es` y `ejemplo.es`: se borra con y sin `domain`, y con cada sufijo del nombre del servidor (`www.ejemplo.es`, `ejemplo.es`, `es`). En la ronda 2 también: avisar en el CHANGELOG y el README de que, al actualizar desde la 1.0.0, hay que borrar `pais.php` a mano.
+- [x] **V11-3** (ronda 2, hecho, revisado y probado el 2026-12-04). (2026-12-04, cba93ad): la descripción por defecto de la analítica nombra Google Analytics: «Google Analytics mide las visitas para saber cómo se usa el sitio.».
+- [x] **V11-4** (ronda 2, hecho, revisado y probado el 2026-12-04; versión 1.1.0, CHANGELOG, README e idiomas). (2026-12-04, cba93ad): versión 1.1.0, CHANGELOG, README (fuera «Detección del país», las pruebas con Sensors y la frase de «fuera de la zona»), ficheros de idioma y autoload de Composer regenerados.
+- [x] Pruebas (hechas el 2026-12-04, cba93ad): sin elegir, aceptar, rechazar y cambiar de opinión (las cookies `_ga` desaparecen). Las pruebas 4 y 5 de la fase 1 (fuera de Europa) dejan de existir: ahora se pide permiso a todos.
 
 ## [ ] Fase 2: eventos de WooCommerce para Analytics 4
 
