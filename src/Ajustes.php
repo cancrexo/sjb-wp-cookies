@@ -66,7 +66,7 @@ class Ajustes {
             'boton_guardar' => '',
             'color' => '',
             'posicion' => Posicion::ABAJO->value,
-            'boton_flotante' => false,
+            'boton_flotante' => true,
             'posicion_boton' => PosicionBoton::IZQUIERDA->value,
             'traducciones' => [],
         ];

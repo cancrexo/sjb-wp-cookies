@@ -17,13 +17,14 @@ Sin un ID de contenedor válido el plugin no pinta el banner ni carga nada en la
 ## Instalación
 
 1. Sube por SFTP la carpeta entera del plugin, con `vendor/` incluido. En el servidor no hace falta ejecutar Composer: esa carpeta ya trae el cargador de clases.
-2. Este plugin sustituye a GDPR Cookie Compliance (Moove) y a sjb-rgpd-gtm, y no migra nada de ellos: desactívalos y bórralos antes de activarlo.
-3. En una tienda, **no** desactives GTM4WP: sus eventos de venta se mantienen hasta la fase 2. Sí hay que dejar de cargar su contenedor, porque el contenedor lo carga este plugin:
+2. Este plugin sustituye a GDPR Cookie Compliance (Moove) y a sjb-rgpd-gtm, y no migra nada de ellos: desactívalos antes de activarlo. No hace falta borrarlos; así puedes volver atrás si algo falla.
+3. En una web sin tienda que use GTM4WP, desactívalo también: allí solo cargaba el contenedor, y eso lo hace ahora este plugin. Si el código de Tag Manager está pegado a mano (en las opciones del tema, en un plugin de insertar código en la cabecera o en header.php), quítalo: si no, Tag Manager se carga dos veces, una de ellas sin pedir permiso.
+4. En una tienda, **no** desactives GTM4WP: sus eventos de venta se mantienen hasta la fase 2. Sí hay que dejar de cargar su contenedor, porque el contenedor lo carga este plugin:
    - En los ajustes de GTM4WP, sección **Google Tag Manager container**, pon **Container code placement** en **Off**. En la versión 1.x del plugin esa opción está en la pestaña General. Off quita el código del contenedor y deja la capa de datos (el sitio donde GTM4WP anota los eventos de la tienda).
    - En la sección **Consent mode & consent tools**, grupo **Google Consent Mode**, deja desmarcada la casilla **Google Consent Mode**. En la versión 1.x esas casillas están en la pestaña Integration. Si sigue marcada, GTM4WP envía su propia orden de consentimiento y choca con la de este plugin.
 
    Los nombres de esas pantallas están en inglés, como en GTM4WP. La ruta sale de su documentación (gtm4wp.com). La pestaña Estado de este plugin avisa si el contenedor de GTM4WP no está en Off o si su Consent Mode sigue activo.
-4. Activa **SJB WP Cookies** y abre **Ajustes → SJB WP Cookies**. También hay un enlace **Ajustes** en la fila del plugin, en la lista de plugins.
+5. Activa **SJB WP Cookies** y abre **Ajustes → SJB WP Cookies**. También hay un enlace **Ajustes** en la fila del plugin, en la lista de plugins.
 
 Si Site Kit está activo, la pestaña Estado avisa de que compruebes que no inserta él las etiquetas de Analytics ni de Tag Manager. No hace falta desactivarlo si no las inserta.
 
@@ -80,7 +81,7 @@ Tag Manager se carga si está aceptada la analítica **o** el marketing. Con los
 | **Botón Guardar** | Texto del botón que guarda lo marcado en esa ventana. | Vacío. Ejemplo: «Guardar» |
 | **Color de acento** | Color de los enlaces, el foco y el botón flotante, en hexadecimal (`#2271b1` o `#abc`). Vacío: se usa el color del propio estilo, `#2271b1`. | Vacío |
 | **Posición** | **Arriba**: barra en lo alto, la página sigue visible. **Centro**: ventana en el centro, con un fondo semitransparente. **Abajo**: barra al pie, la página sigue visible. | Abajo |
-| **Botón flotante** | Muestra abajo un botón redondo, con un icono de cookie, para volver a abrir la configuración. Solo aparece cuando el visitante ya ha elegido. No sale al imprimir. Si ya hay un enlace «Configurar cookies» en el pie o en el menú, no hace falta. | Apagado |
+| **Botón flotante** | Muestra abajo un botón redondo, con un icono de cookie, para volver a abrir la configuración. Al pasar el ratón por encima muestra «Configurar cookies». Solo aparece cuando el visitante ya ha elegido. No sale al imprimir. Si ya hay un enlace «Configurar cookies» en el pie o en el menú, no hace falta. En una web donde ya se guardaron los ajustes antes de la versión que lo enciende por defecto, se queda como estaba: actívalo a mano. | Encendido |
 | **Posición del botón flotante** | **Izquierda**, **Centro** o **Derecha**. Solo importa si el interruptor anterior está encendido. Izquierda por defecto, porque a la derecha suele estar el botón de WhatsApp o del chat. | Izquierda |
 
 La ventana de configuración tiene además tres textos que no se editan en esta pantalla y salen de la traducción: el título «Configuración de cookies», el botón «Aceptar todo» y el botón «Rechazar todo». Junto a las necesarias, el banner muestra «Siempre activa».
@@ -265,7 +266,7 @@ Pruebas mínimas, en la zona que exige consentimiento y con la etiqueta de Googl
 
 ## Lista de comprobación para migrar una web
 
-- [ ] Desactivar y borrar el plugin de cookies anterior. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con la colocación del contenedor en Off y su Consent Mode apagado.
+- [ ] Desactivar (sin borrar) el plugin de cookies anterior y, en una web sin tienda, GTM4WP si lo usa. Quitar el código de Tag Manager si está pegado a mano. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con la colocación del contenedor en Off y su Consent Mode apagado.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, poner el `G-…` en la variable «ID Analytics» y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: no importar `gtm/base.json`. Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.

@@ -232,7 +232,7 @@ class Frontend {
 
         echo '<button type="button" id="sjb-cookies-flotante" class="sjb-cookies-flotante sjb-cookies-flotante--'
             . esc_attr($posicion->value)
-            . '" aria-label="' . esc_attr($texto) . '" hidden>' . "\n";
+            . '" aria-label="' . esc_attr($texto) . '" title="' . esc_attr($texto) . '" hidden>' . "\n";
         // Círculo con mordisco y pepitas recortadas (evenodd) para que se vean sobre el fondo.
         echo '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">'
             . '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z'
