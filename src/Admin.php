@@ -703,7 +703,7 @@ class Admin {
     }
 
     /**
-     * Plugins que también insertan consentimiento o Tag Manager.
+     * Avisos de configuración: otros plugins y WooCommerce con un tema que no es The7.
      *
      * @return list<string>
      */
@@ -746,6 +746,14 @@ class Admin {
             );
         }
 
+        // get_template() es el tema padre: un hijo de The7 (dt-the7) no avisa.
+        if (class_exists('WooCommerce') && get_template() !== 'dt-the7') {
+            $lista[] = __(
+                'WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos.',
+                'sjb-wp-cookies'
+            );
+        }
+
         return $lista;
     }
 
@@ -776,7 +784,7 @@ class Admin {
         );
 
         echo '<div class="notice notice-warning"><p>';
-        echo esc_html__('SJB WP Cookies ha detectado conflictos con otros plugins.', 'sjb-wp-cookies');
+        echo esc_html__('SJB WP Cookies ha detectado avisos de configuración.', 'sjb-wp-cookies');
         echo '</p><ul class="ul-disc">';
         foreach ($conflictos as $conflicto) {
             echo '<li>' . esc_html($conflicto) . '</li>';

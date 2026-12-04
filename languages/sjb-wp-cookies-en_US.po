@@ -57,7 +57,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Format: GTM-XXXXXXX. Without a valid ID, Tag Manager is not loaded."
 
 #: src/Admin.php:142
-#: src/Admin.php:929
+#: src/Admin.php:937
 msgid "Página de la política de cookies"
 msgstr "Cookie policy page"
 
@@ -232,77 +232,73 @@ msgstr "GTM4WP has Consent Mode enabled. Turn it off: this plugin manages consen
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr "Site Kit is active: check that it does not insert the Analytics or Tag Manager tags."
 
-#: src/Admin.php:779
-msgid "SJB WP Cookies ha detectado conflictos con otros plugins."
-msgstr "SJB WP Cookies has detected conflicts with other plugins."
-
-#: src/Admin.php:785
+#: src/Admin.php:793
 msgid "Ver la pestaña Estado"
 msgstr "View the Status tab"
 
-#: src/Admin.php:826
+#: src/Admin.php:834
 msgid "Guardando…"
 msgstr "Saving…"
 
-#: src/Admin.php:827
+#: src/Admin.php:835
 msgid "No se ha podido conectar con el servidor."
 msgstr "Could not connect to the server."
 
-#: src/Admin.php:828
+#: src/Admin.php:836
 msgid "El servidor ha tardado demasiado en responder."
 msgstr "The server took too long to respond."
 
-#: src/Admin.php:829
+#: src/Admin.php:837
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr "You do not have permission to do this, or the session has expired. Reload the page."
 
-#: src/Admin.php:830
+#: src/Admin.php:838
 msgid "Se ha producido un error inesperado."
 msgstr "An unexpected error occurred."
 
-#: src/Admin.php:831
+#: src/Admin.php:839
 msgid "Cerrar"
 msgstr "Close"
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:834
+#: src/Admin.php:842
 #, php-format
 msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
 msgstr "The message does not include %s, so the banner will not link to the cookie policy, and the AEPD (Spanish Data Protection Agency) requires it. Save anyway?"
 
-#: src/Admin.php:869
+#: src/Admin.php:877
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr "The container ID is not valid. Use the GTM-XXXXXXX format."
 
-#: src/Admin.php:916
+#: src/Admin.php:924
 msgid "Contenedor"
 msgstr "Container"
 
-#: src/Admin.php:919
+#: src/Admin.php:927
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr "There is no valid container. Tag Manager is not loaded until there is an ID in the format GTM-XXXXXXX."
 
-#: src/Admin.php:932
+#: src/Admin.php:940
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr "There is no cookie policy page. The banner will not link to the policy: choose it on the General tab."
 
-#: src/Admin.php:955
+#: src/Admin.php:963
 msgid "Sin traducción: se enlaza la página original."
 msgstr "No translation: the original page is linked."
 
-#: src/Admin.php:963
+#: src/Admin.php:971
 msgid "Conflictos"
 msgstr "Conflicts"
 
-#: src/Admin.php:965
+#: src/Admin.php:973
 msgid "Sin conflictos detectados."
 msgstr "No conflicts detected."
 
-#: src/Admin.php:975
+#: src/Admin.php:983
 msgid "Recordatorio"
 msgstr "Reminder"
 
-#: src/Admin.php:976
+#: src/Admin.php:984
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr "The Tag Manager container must not contain Consent Mode or cookie banner tags: this plugin manages consent."
 
@@ -438,3 +434,11 @@ msgstr "Right"
 #: src/Textos.php:122
 msgid "Google Analytics mide las visitas para saber cómo se usa el sitio."
 msgstr "Google Analytics measures visits to understand how the site is used."
+
+#: src/Admin.php:751
+msgid "WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos."
+msgstr "WooCommerce is active and the theme is not The7. The store events of this plugin are designed for The7 templates: check that product lists, the product page, the cart and the checkout send the events correctly."
+
+#: src/Admin.php:787
+msgid "SJB WP Cookies ha detectado avisos de configuración."
+msgstr "SJB WP Cookies has detected configuration warnings."

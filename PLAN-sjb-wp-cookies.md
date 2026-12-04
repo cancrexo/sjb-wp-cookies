@@ -461,8 +461,8 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 - `gtm/tienda.json`: lo de `base.json` más la variable «Event», el activador «Eventos tienda» y la etiqueta «GA4 - Eventos tienda».
 
 **Parte A (primero):**
-- [~] **F2-1:** clase `Tienda` con la base: carga solo si WooCommerce está activo, formateador de productos e `imprimir()`. Hecho y revisado el 2026-12-04; pendiente de commit.
-- [~] **F2-2a:** `view_item_list` y `view_item` (solo PHP, en `Tienda`). Hecho y revisado el 2026-12-04. Probado en woo.lan (ficha, relacionados, «También te recomendamos», tienda, categoría y sin consentimiento): correcto. La página 2 solo está verificada por simulación con WP-CLI (woo.lan no tiene paginación). The7 pinta relacionados, up-sells y cross-sells sin el hook del bucle: se recogen con `woocommerce_before_template_part`. Pendiente de commit. No cubre los bloques de productos de Gutenberg.
+- [x] **F2-1:** clase `Tienda` con la base: carga solo si WooCommerce está activo, formateador de productos e `imprimir()`. (2026-12-04, fb55994)
+- [x] **F2-2a:** `view_item_list` y `view_item` (solo PHP, en `Tienda`). Hecho y revisado el 2026-12-04. Probado en woo.lan (ficha, relacionados, «También te recomendamos», tienda, categoría y sin consentimiento): correcto. La página 2 solo está verificada por simulación con WP-CLI (woo.lan no tiene paginación). The7 pinta relacionados, up-sells y cross-sells sin el hook del bucle: se recogen con `woocommerce_before_template_part`. No cubre los bloques de productos de Gutenberg. (2026-12-04, fb55994)
 - [ ] **F2-2b:** `select_item` (clic en un producto) con `assets/js/tienda.js`, por la dirección del enlace (ver decisiones). Prompt entregado el 2026-12-04 14:22; pendiente de ejecutar y revisar.
 - [ ] **F2-3:** `add_to_cart` (AJAX y sin AJAX) y `remove_from_cart`.
 - [ ] **F2-4:** `view_cart` (carrito clásico), `begin_checkout`, `add_shipping_info` y `add_payment_info`.
