@@ -52,6 +52,16 @@ class Tienda {
     private array $listados = [];
 
     /**
+     * Permalink de cada producto apuntado a la primera lista e índice de la página.
+     *
+     * La clave es la dirección tal como la da WooCommerce. El JavaScript
+     * normaliza los dos lados; aquí no se toca.
+     *
+     * @var array<string, array{lista: string, indice: int}>
+     */
+    private array $enlaces = [];
+
+    /**
      * Acumula los listados y escribe los eventos en el pie.
      *
      * El pie llega cuando ya se han pintado todos los listados de la página.
@@ -124,6 +134,8 @@ class Tienda {
 
     /**
      * Guarda un producto en su lista. El mismo item_id en el mismo índice no se repite.
+     *
+     * La primera vez que aparece una dirección se queda con esa lista e índice.
      */
     private function guardarItemListado(\WC_Product $producto, string $nombre, int $indice): void {
         $datos = $this->datosProducto($producto, [
@@ -138,12 +150,46 @@ class Tienda {
         }
 
         $this->listados[$nombre][] = $datos;
+
+        $direccion = $producto->get_permalink();
+        if (is_string($direccion) && $direccion !== '' && !isset($this->enlaces[$direccion])) {
+            $this->enlaces[$direccion] = [
+                'lista' => $nombre,
+                'indice' => $indice,
+            ];
+        }
     }
 
     /**
-     * Un view_item_list por cada nombre de lista. Sin productos, no escribe nada.
+     * Un view_item_list por cada nombre de lista.
+     *
+     * Con productos, antes encola tienda.js y el mapa de enlaces. Sin productos,
+     * no escribe nada. El script se imprime en el pie, en la prioridad 20.
      */
     public function emitirListado(): void {
+        if ($this->listados !== []) {
+            $manejador = Plugin::SLUG . '-tienda';
+
+            wp_enqueue_script(
+                $manejador,
+                plugins_url('assets/js/tienda.js', Plugin::ruta()),
+                [],
+                Plugin::VERSION,
+                [
+                    'strategy' => 'defer',
+                    'in_footer' => true,
+                ]
+            );
+
+            $json = wp_json_encode(
+                $this->enlaces,
+                JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+            );
+            if (is_string($json)) {
+                wp_add_inline_script($manejador, 'window.sjbTiendaEnlaces = ' . $json . ';', 'before');
+            }
+        }
+
         foreach ($this->listados as $nombre => $items) {
             $this->imprimir('view_item_list', [
                 'item_list_name' => $nombre,

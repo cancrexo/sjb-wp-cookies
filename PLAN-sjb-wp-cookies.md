@@ -463,7 +463,7 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 **Parte A (primero):**
 - [x] **F2-1:** clase `Tienda` con la base: carga solo si WooCommerce está activo, formateador de productos e `imprimir()`. (2026-12-04, fb55994)
 - [x] **F2-2a:** `view_item_list` y `view_item` (solo PHP, en `Tienda`). Hecho y revisado el 2026-12-04. Probado en woo.lan (ficha, relacionados, «También te recomendamos», tienda, categoría y sin consentimiento): correcto. La página 2 solo está verificada por simulación con WP-CLI (woo.lan no tiene paginación). The7 pinta relacionados, up-sells y cross-sells sin el hook del bucle: se recogen con `woocommerce_before_template_part`. No cubre los bloques de productos de Gutenberg. (2026-12-04, fb55994)
-- [ ] **F2-2b:** `select_item` (clic en un producto) con `assets/js/tienda.js`, por la dirección del enlace (ver decisiones). Prompt entregado el 2026-12-04 14:22; pendiente de ejecutar y revisar.
+- [~] **F2-2b:** `select_item` (clic en un producto) con `assets/js/tienda.js`, por la dirección del enlace (ver decisiones). Prompt entregado el 2026-12-04 14:22. Hecho y revisado el 2026-12-04 (JavaScript probado con node y HTML con WP-CLI); probado con clics reales en woo.lan (2026-12-04, sin errores en consola); pendiente de commit.
 - [ ] **F2-3:** `add_to_cart` (AJAX y sin AJAX) y `remove_from_cart`.
 - [ ] **F2-4:** `view_cart` (carrito clásico), `begin_checkout`, `add_shipping_info` y `add_payment_info`.
 - [ ] **F2-5:** `purchase`.
@@ -474,7 +474,7 @@ Solo se carga si WooCommerce está activo. Se esboza aquí; se detallará al ter
 
 **Aparte de las partes A y B:**
 - [ ] **F2-8:** al cerrar la fase 2, actualizar el README (instalación en tiendas: GTM4WP desinstalado antes de instalar el plugin, sin su opción de contenedor en Off) y la lista «Migración de cada web» (quitar «no desactivar todavía GTM4WP»).
-- [~] **F2-9:** aviso en el administrador (en `Admin::conflictos()`, así sale también en la pestaña Estado) cuando WooCommerce está activo y el tema padre no es The7 (`get_template() !== 'dt-the7'`). Texto traducible nuevo: hay que actualizar `languages/`. Sin funciones nuevas. Pedido por el usuario el 2026-12-04. Prompt entregado el 2026-12-04 14:26; también cambia el título del aviso amarillo («conflictos con otros plugins» → «avisos de configuración»). Hecho y revisado el 2026-12-04 (101 mensajes; probado con WP-CLI en woo.lan con The7 y con otro tema simulado); pendiente de commit.
+- [x] **F2-9:** aviso en el administrador (en `Admin::conflictos()`, así sale también en la pestaña Estado) cuando WooCommerce está activo y el tema padre no es The7 (`get_template() !== 'dt-the7'`). Texto traducible nuevo: hay que actualizar `languages/`. Sin funciones nuevas. Pedido por el usuario el 2026-12-04. Prompt entregado el 2026-12-04 14:26; también cambia el título del aviso amarillo («conflictos con otros plugins» → «avisos de configuración»). Hecho y revisado el 2026-12-04 (101 mensajes; probado con WP-CLI en woo.lan con The7 y con otro tema simulado). (2026-12-04, 4888d3a)
 
 ## [x] Cambios pendientes
 
