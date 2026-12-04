@@ -1,10 +1,10 @@
 # SJB WP Cookies
 
-Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.0.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
+Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.1.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
 
 ## Qué hace
 
-Muestra un banner de cookies propio y guarda lo que elige el visitante. Antes de cargar nada de Google envía el Consent Mode v2: la orden con la que se dice a las etiquetas de Google si pueden usar cookies de analítica y de anuncios. Google Tag Manager (el sitio donde se pegan esas etiquetas) solo se carga si el visitante acepta la analítica o el marketing. Al aceptar, rechazar o guardar, se escribe la cookie y se recarga la página: a partir de ahí cada visita obedece esa elección. No bloquea píxeles pegados fuera de Tag Manager, ni vídeos de YouTube, ni mapas de Google. Los eventos de venta de WooCommerce (añadir al carrito, compra y el resto) llegan en la fase 2; hasta entonces, en las tiendas los sigue enviando GTM4WP.
+Muestra un banner de cookies propio y guarda lo que elige el visitante. Antes de cargar nada de Google envía el Consent Mode v2: la orden con la que se dice a las etiquetas de Google si pueden usar cookies de analítica y de anuncios. Google Tag Manager (el sitio donde se pegan esas etiquetas) solo se carga si el visitante acepta la analítica o el marketing. Al aceptar, rechazar o guardar, se escribe la cookie y se recarga la página: a partir de ahí cada visita obedece esa elección. Si el visitante rechaza, se borran las cookies de Google. No bloquea píxeles pegados fuera de Tag Manager, ni vídeos de YouTube, ni mapas de Google. Los eventos de venta de WooCommerce (añadir al carrito, compra y el resto) llegan en la fase 2; hasta entonces, en las tiendas los sigue enviando GTM4WP.
 
 Sin un ID de contenedor válido el plugin no pinta el banner ni carga nada en la parte pública. El contenedor es el recipiente de Tag Manager de esa web; su ID empieza por `GTM-`.
 
@@ -16,7 +16,7 @@ Sin un ID de contenedor válido el plugin no pinta el banner ni carga nada en la
 
 ## Instalación
 
-1. Sube por SFTP la carpeta entera del plugin, con `vendor/` incluido. En el servidor no hace falta ejecutar Composer: esa carpeta ya trae el cargador de clases.
+1. Sube por SFTP la carpeta entera del plugin, con `vendor/` incluido. En el servidor no hace falta ejecutar Composer: esa carpeta ya trae el cargador de clases. Si actualizas desde la 1.0.0, borra además el fichero pais.php de la carpeta del plugin: ya no se usa.
 2. Este plugin sustituye a GDPR Cookie Compliance (Moove) y a sjb-rgpd-gtm, y no migra nada de ellos: desactívalos antes de activarlo. No hace falta borrarlos; así puedes volver atrás si algo falla.
 3. En una web sin tienda que use GTM4WP, desactívalo también: allí solo cargaba el contenedor, y eso lo hace ahora este plugin. Si el código de Tag Manager está pegado a mano (en las opciones del tema, en un plugin de insertar código en la cabecera o en header.php), quítalo: si no, Tag Manager se carga dos veces, una de ellas sin pedir permiso.
 4. En una tienda, **no** desactives GTM4WP: sus eventos de venta se mantienen hasta la fase 2. Sí hay que dejar de cargar su contenedor, porque el contenedor lo carga este plugin:
@@ -63,7 +63,7 @@ Necesarias y analítica no se pueden quitar. Marketing y preferencias son interr
 Textos de ejemplo, en español (en una página en inglés salen los de la traducción incluida):
 
 - Necesarias: «Permiten que el sitio funcione y no se pueden desactivar.»
-- Analítica: «Miden las visitas para saber cómo se usa el sitio.»
+- Analítica: «Google Analytics mide las visitas para saber cómo se usa el sitio.»
 - Marketing: «Sirven para mostrar anuncios y medir campañas.»
 - Preferencias: «Recuerdan opciones del sitio, como el idioma.»
 
@@ -139,6 +139,7 @@ Hay que escribirlo dentro del mensaje del banner. Fuera del banner se puede usar
 - **Qué guarda:** un JSON (un texto con los datos nombrados) con tres datos. `v` es la versión de la política en el momento de elegir. `f` es la fecha y la hora de la elección. `c` es la elección: `analitica`, `marketing` y `preferencias`, con `1` (aceptada) o `0` (rechazada). Las necesarias no van en la cookie: van siempre aceptadas. Una categoría apagada en los ajustes se guarda como `0`.
 - **Cuánto dura:** los meses de la pestaña General, a 30 días por mes. Con el valor por defecto, 360 días. Vale para todo el sitio (`path=/`). `SameSite=Lax`: el navegador la envía al entrar pinchando un enlace normal, y no la envía en cargas ocultas hechas desde otra web. Si la web va por https, lleva además `Secure`: solo viaja por una conexión cifrada.
 - **La versión de la política la invalida.** Si `v` no coincide con la versión actual, la cookie se ignora y vuelve a salir el banner. También vuelve a salir cuando caduca.
+- **Al rechazar.** Al rechazar se avisa antes a Google de que retira el permiso (para que no vuelva a escribir sus cookies). Si se rechaza la analítica se borran las cookies de Google Analytics (`_ga`, `_ga_…` y similares) y, si se rechaza el marketing, las de anuncios (`_gcl_…`). En cada carga de página, las cookies de Google de una categoría no aceptada se borran si quedan.
 
 PHP no lee esta cookie. Así la página se puede cachear: la decisión se toma en el navegador.
 
@@ -210,6 +211,7 @@ Pruebas mínimas, con la etiqueta de Google publicada. El resultado es el de la 
 - **Rechazar.** En una sesión de incógnito nueva, pulsa Rechazar. La página se recarga, no hay banner y la consola da `['undefined', false]`.
 - **Configurar.** En el banner, pulsa Configurar, deja la analítica marcada y pulsa Guardar. La página se recarga y la consola da `['object', true]`. Si desmarcas la analítica y guardas (y el marketing sigue apagado, que es lo normal), da `['undefined', false]`.
 - **Cambiar de opinión.** Hace falta una de las tres formas de [volver a abrir la configuración](#volver-a-abrir-la-configuración). Ábrela y rechaza. La página se recarga y la consola da `['undefined', false]`.
+- **Cambiar de opinión y rechazar.** En la consola, `document.cookie.includes('_ga')` da `false`.
 
 ## Lista de comprobación para migrar una web
 
@@ -221,6 +223,7 @@ Pruebas mínimas, con la etiqueta de Google publicada. El resultado es el de la 
   - [ ] Sin elegir: sale el banner y no se carga Tag Manager.
   - [ ] Aceptar: la página se recarga y se carga.
   - [ ] Rechazar: se recarga, no hay banner y no se carga.
+  - [ ] Cambiar de opinión y rechazar: las cookies `_ga` desaparecen.
 
 ## Desinstalar
 

@@ -10,6 +10,12 @@
 
     const ANCLA = '#sjb-cookies-ajustes';
 
+    // Nombres de las cookies de Google. Se comparan con document.cookie.
+    // Analítica: _ga, las que empiezan por _ga_, _gid y las que empiezan por _gat.
+    const PATRON_ANALITICA = /^(?:_ga|_gid)$|^_ga_|^_gat/;
+    // Anuncios: las que empiezan por _gcl_.
+    const PATRON_ANUNCIOS = /^_gcl_/;
+
     /**
      * Primera capa y diálogo de configuración.
      */
@@ -70,6 +76,10 @@
                     flotante.hidden = false;
                 }
             }
+
+            // Cada carga borra las cookies de Google que queden si la categoría no está aceptada.
+            // Sin elección, {} cuenta como analítica y marketing rechazados.
+            this.borrarCookiesGoogle(this.consentimiento.decision || {});
 
             // Si además hay ancla, la configuración se abre después y se queda con el foco.
             if (this.consentimiento.decision === null) {
@@ -134,13 +144,94 @@
         }
 
         /**
-         * Escribe la cookie y recarga. escribirCookie() pone a 0 las categorías inactivas.
+         * Avisa a Google de las señales que esta elección retira, para que no
+         * vuelva a escribir sus cookies al recargar.
+         *
+         * @param {Object} eleccion analitica, marketing y preferencias, con 1 o 0.
+         */
+        denegarSenalesGoogle(eleccion) {
+            if (typeof window.gtag !== 'function') {
+                return;
+            }
+
+            const denegadas = {};
+            const categorias = this.consentimiento.cfg.categorias || {};
+
+            Object.keys(categorias).forEach((clave) => {
+                const categoria = categorias[clave] || {};
+                if (categoria.obligatoria || eleccion[clave] === 1) {
+                    return;
+                }
+
+                const senales = Array.isArray(categoria.senales) ? categoria.senales : [];
+                senales.forEach((senal) => {
+                    denegadas[senal] = 'denied';
+                });
+            });
+
+            if (Object.keys(denegadas).length > 0) {
+                window.gtag('consent', 'update', denegadas);
+            }
+        }
+
+        /**
+         * Avisa a Google del rechazo, borra sus cookies, escribe la de consentimiento y recarga.
+         * escribirCookie() pone a 0 las categorías inactivas.
          *
          * @param {Object} eleccion analitica, marketing y preferencias, con 1 o 0.
          */
         guardar(eleccion) {
+            this.denegarSenalesGoogle(eleccion);
+            this.borrarCookiesGoogle(eleccion);
             this.consentimiento.escribirCookie(eleccion);
             window.location.reload();
+        }
+
+        /**
+         * Caduca las cookies de Google rechazadas.
+         *
+         * Google las escribe en el dominio principal (ejemplo.es aunque la
+         * página esté en www.ejemplo.es). Sin domain el borrado solo alcanza
+         * al servidor exacto, así que cada cookie se caduca sin domain y
+         * también con cada sufijo del nombre del servidor. El navegador
+         * ignora los domain que no valen.
+         *
+         * @param {Object} eleccion analitica, marketing y preferencias, con 1 o 0.
+         */
+        borrarCookiesGoogle(eleccion) {
+            const reglas = [];
+            if (eleccion.analitica !== 1) {
+                reglas.push(PATRON_ANALITICA);
+            }
+            if (eleccion.marketing !== 1) {
+                reglas.push(PATRON_ANUNCIOS);
+            }
+            if (reglas.length === 0) {
+                return;
+            }
+
+            const nombres = document.cookie
+                .split(';')
+                .map((trozo) => trozo.split('=')[0].trim())
+                .filter((nombre) => nombre !== '' && reglas.some((regla) => regla.test(nombre)));
+
+            const partes = window.location.hostname.split('.');
+            const sufijos = [];
+            while (partes.length > 0) {
+                const sufijo = partes.join('.');
+                if (sufijo !== '') {
+                    sufijos.push(sufijo);
+                }
+                partes.shift();
+            }
+
+            nombres.forEach((nombre) => {
+                const caducada = `${nombre}=; max-age=0; path=/`;
+                document.cookie = caducada;
+                sufijos.forEach((sufijo) => {
+                    document.cookie = `${caducada}; domain=${sufijo}`;
+                });
+            });
         }
 
         /**

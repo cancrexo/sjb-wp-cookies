@@ -5,6 +5,20 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
+## [1.1.0] - 2026-12-04
+
+### Cambiado
+
+- Tag Manager no se carga hasta que el visitante acepta, esté donde esté (antes se cargaba sin permiso a los visitantes que parecían de fuera de Europa). La descripción por defecto de la analítica nombra Google Analytics.
+
+### Añadido
+
+- Al rechazar, se avisa a Google (Consent Mode) y se borran las cookies de Google Analytics (si se rechaza la analítica) y las de anuncios (si se rechaza el marketing). Además, en cada carga de página se borran las que queden mientras no esté aceptada la categoría.
+
+### Eliminado
+
+- La detección del país (Cloudflare, pais.php y zona horaria), los filtros sjb_wp_cookies_fuente y sjb_wp_cookies_regiones y la fila «Fuente de país» de Estado. Al actualizar desde la 1.0.0 hay que borrar a mano el fichero pais.php de la carpeta del plugin.
+
 ## [1.0.0] - 2026-12-03
 
 ### Añadido

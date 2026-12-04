@@ -3,7 +3,7 @@
 # Plantilla de traducción. Idioma de origen: español.
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 1.0.0\n"
+"Project-Id-Version: SJB WP Cookies 1.1.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
 "Last-Translator: Daniel \"Cancrexo\" Prol <cancrexo@gmail.com>\n"
 "Language-Team: Español\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"POT-Creation-Date: 2026-12-03T16:32:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T10:33:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sjb-wp-cookies\n"
@@ -57,7 +57,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr ""
 
 #: src/Admin.php:142
-#: src/Admin.php:933
+#: src/Admin.php:929
 msgid "Página de la política de cookies"
 msgstr ""
 
@@ -298,31 +298,27 @@ msgstr ""
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr ""
 
-#: src/Admin.php:926
-msgid "Fuente de país en esta petición"
-msgstr ""
-
-#: src/Admin.php:936
+#: src/Admin.php:932
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr ""
 
-#: src/Admin.php:959
+#: src/Admin.php:955
 msgid "Sin traducción: se enlaza la página original."
 msgstr ""
 
-#: src/Admin.php:967
+#: src/Admin.php:963
 msgid "Conflictos"
 msgstr ""
 
-#: src/Admin.php:969
+#: src/Admin.php:965
 msgid "Sin conflictos detectados."
 msgstr ""
 
-#: src/Admin.php:979
+#: src/Admin.php:975
 msgid "Recordatorio"
 msgstr ""
 
-#: src/Admin.php:980
+#: src/Admin.php:976
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr ""
 
@@ -336,18 +332,6 @@ msgstr ""
 
 #: src/Api.php:148
 msgid "Ajustes guardados con avisos."
-msgstr ""
-
-#: src/Enums/FuentePais.php:28
-msgid "Cloudflare"
-msgstr ""
-
-#: src/Enums/FuentePais.php:29
-msgid "Variables del servidor"
-msgstr ""
-
-#: src/Enums/FuentePais.php:30
-msgid "Zona horaria del navegador"
 msgstr ""
 
 #: src/Enums/Pestana.php:29
@@ -424,7 +408,7 @@ msgid "Permiten que el sitio funcione y no se pueden desactivar."
 msgstr ""
 
 #: src/Textos.php:122
-msgid "Miden las visitas para saber cómo se usa el sitio."
+msgid "Google Analytics mide las visitas para saber cómo se usa el sitio."
 msgstr ""
 
 #: src/Textos.php:123

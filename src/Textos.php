@@ -119,7 +119,7 @@ class Textos {
                 'boton_configurar' => __('Configurar', 'sjb-wp-cookies'),
                 'boton_guardar' => __('Guardar', 'sjb-wp-cookies'),
                 'desc_necesarias' => __('Permiten que el sitio funcione y no se pueden desactivar.', 'sjb-wp-cookies'),
-                'desc_analitica' => __('Miden las visitas para saber cómo se usa el sitio.', 'sjb-wp-cookies'),
+                'desc_analitica' => __('Google Analytics mide las visitas para saber cómo se usa el sitio.', 'sjb-wp-cookies'),
                 'desc_marketing' => __('Sirven para mostrar anuncios y medir campañas.', 'sjb-wp-cookies'),
                 'desc_preferencias' => __('Recuerdan opciones del sitio, como el idioma.', 'sjb-wp-cookies'),
                 'titulo_configuracion' => __('Configuración de cookies', 'sjb-wp-cookies'),

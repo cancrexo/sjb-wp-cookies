@@ -3,10 +3,10 @@
 # Este fichero se distribuye con la misma licencia que el plugin (GPL v2 o posterior).
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 1.0.0\n"
+"Project-Id-Version: SJB WP Cookies 1.1.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
-"POT-Creation-Date: 2026-12-03T16:32:51+00:00\n"
-"PO-Revision-Date: 2026-12-03 17:33+0100\n"
+"POT-Creation-Date: 2026-12-04T10:33:44+00:00\n"
+"PO-Revision-Date: 2026-12-04 11:34+0100\n"
 "Last-Translator: Daniel \"Cancrexo\" Prol <cancrexo@gmail.com>\n"
 "Language-Team: English (United States)\n"
 "Language: en_US\n"
@@ -57,7 +57,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Format: GTM-XXXXXXX. Without a valid ID, Tag Manager is not loaded."
 
 #: src/Admin.php:142
-#: src/Admin.php:933
+#: src/Admin.php:929
 msgid "Página de la política de cookies"
 msgstr "Cookie policy page"
 
@@ -282,31 +282,27 @@ msgstr "Container"
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr "There is no valid container. Tag Manager is not loaded until there is an ID in the format GTM-XXXXXXX."
 
-#: src/Admin.php:926
-msgid "Fuente de país en esta petición"
-msgstr "Country source for this request"
-
-#: src/Admin.php:936
+#: src/Admin.php:932
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr "There is no cookie policy page. The banner will not link to the policy: choose it on the General tab."
 
-#: src/Admin.php:959
+#: src/Admin.php:955
 msgid "Sin traducción: se enlaza la página original."
 msgstr "No translation: the original page is linked."
 
-#: src/Admin.php:967
+#: src/Admin.php:963
 msgid "Conflictos"
 msgstr "Conflicts"
 
-#: src/Admin.php:969
+#: src/Admin.php:965
 msgid "Sin conflictos detectados."
 msgstr "No conflicts detected."
 
-#: src/Admin.php:979
+#: src/Admin.php:975
 msgid "Recordatorio"
 msgstr "Reminder"
 
-#: src/Admin.php:980
+#: src/Admin.php:976
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr "The Tag Manager container must not contain Consent Mode or cookie banner tags: this plugin manages consent."
 
@@ -321,18 +317,6 @@ msgstr "Settings saved."
 #: src/Api.php:148
 msgid "Ajustes guardados con avisos."
 msgstr "Settings saved with warnings."
-
-#: src/Enums/FuentePais.php:28
-msgid "Cloudflare"
-msgstr "Cloudflare"
-
-#: src/Enums/FuentePais.php:29
-msgid "Variables del servidor"
-msgstr "Server variables"
-
-#: src/Enums/FuentePais.php:30
-msgid "Zona horaria del navegador"
-msgstr "Browser time zone"
 
 #: src/Enums/Pestana.php:29
 msgid "General"
@@ -399,10 +383,6 @@ msgstr "Save"
 msgid "Permiten que el sitio funcione y no se pueden desactivar."
 msgstr "They allow the site to work and cannot be turned off."
 
-#: src/Textos.php:122
-msgid "Miden las visitas para saber cómo se usa el sitio."
-msgstr "They measure visits to understand how the site is used."
-
 #: src/Textos.php:123
 msgid "Sirven para mostrar anuncios y medir campañas."
 msgstr "They are used to show ads and measure campaigns."
@@ -454,3 +434,7 @@ msgstr "Left"
 #: src/Enums/PosicionBoton.php:30
 msgid "Derecha"
 msgstr "Right"
+
+#: src/Textos.php:122
+msgid "Google Analytics mide las visitas para saber cómo se usa el sitio."
+msgstr "Google Analytics measures visits to understand how the site is used."
