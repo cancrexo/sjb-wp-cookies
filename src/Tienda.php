@@ -91,7 +91,8 @@ class Tienda {
      * se guarda en la sesión y lo escribe el pie de esta página o de la siguiente.
      * remove_from_cart lo decide el navegador: los datos van en el enlace de quitar.
      * view_cart y begin_checkout se escriben en el pie, con el carrito ya cargado
-     * en el servidor.
+     * en el servidor. En begin_checkout esos datos pasan al script para
+     * add_shipping_info y add_payment_info.
      */
     protected function inicializar(): void {
         add_action('woocommerce_after_shop_loop_item', [$this, 'acumularItemListado']);
@@ -194,6 +195,30 @@ class Tienda {
     }
 
     /**
+     * Pasa un array al script de la tienda como variable global.
+     *
+     * Los indicadores HEX son los de imprimir(): un nombre con <, > o comillas
+     * no puede cerrar el script. Si la codificación falla, no escribe nada.
+     *
+     * @param array<string, mixed> $datos
+     */
+    private function pasarAlScript(string $variable, array $datos): void {
+        $json = wp_json_encode(
+            $datos,
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        );
+        if (!is_string($json)) {
+            return;
+        }
+
+        wp_add_inline_script(
+            Plugin::SLUG . '-tienda',
+            'window.' . $variable . ' = ' . $json . ';',
+            'before'
+        );
+    }
+
+    /**
      * Un view_item_list por cada nombre de lista.
      *
      * Con productos, añade el mapa de enlaces al script ya encolado. Sin productos,
@@ -201,17 +226,7 @@ class Tienda {
      */
     public function emitirListado(): void {
         if ($this->listados !== []) {
-            $json = wp_json_encode(
-                $this->enlaces,
-                JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-            );
-            if (is_string($json)) {
-                wp_add_inline_script(
-                    Plugin::SLUG . '-tienda',
-                    'window.sjbTiendaEnlaces = ' . $json . ';',
-                    'before'
-                );
-            }
+            $this->pasarAlScript('sjbTiendaEnlaces', $this->enlaces);
         }
 
         foreach ($this->listados as $nombre => $items) {
@@ -249,6 +264,7 @@ class Tienda {
      *
      * Hace falta aunque no haya listados: el botón de añadir y el mini-carrito
      * pueden estar en cualquier página. El mapa de enlaces lo añade emitirListado().
+     * El carrito de la caja lo añade emitirCarrito().
      */
     public function encolarScript(): void {
         wp_enqueue_script(
@@ -411,7 +427,9 @@ class Tienda {
      *
      * El carrito ya está cargado en el servidor, así que no depende del HTML
      * del tema. No escribe en pedido recibido, al pagar un pedido, ni si el
-     * carrito no tiene productos.
+     * carrito no tiene productos. En begin_checkout, antes de imprimir, pasa
+     * los mismos datos al script (window.sjbTiendaCarrito) para add_shipping_info
+     * y add_payment_info. En view_cart no pasa nada.
      */
     public function emitirCarrito(): void {
         if (!function_exists('WC') || !WC()->cart) {
@@ -429,6 +447,10 @@ class Tienda {
         $ecommerce = $this->eventoDelCarrito();
         if ($ecommerce === []) {
             return;
+        }
+
+        if ($evento === 'begin_checkout') {
+            $this->pasarAlScript('sjbTiendaCarrito', $ecommerce);
         }
 
         $this->imprimir($evento, $ecommerce);

@@ -1,6 +1,7 @@
 /**
- * Eventos de tienda en el navegador: select_item, add_to_cart por AJAX
- * y remove_from_cart al quitar del carrito clásico o del mini-carrito.
+ * Eventos de tienda en el navegador: select_item, add_to_cart por AJAX,
+ * remove_from_cart al quitar del carrito clásico o del mini-carrito,
+ * y add_shipping_info y add_payment_info en la página de finalizar compra.
  *
  * @package sjb-wp-cookies
  * @author  Daniel "Cancrexo" Prol <cancrexo@gmail.com>
@@ -12,16 +13,32 @@
     // Debe coincidir con Tienda::CLAVE_FRAGMENTO.
     const CLAVE_FRAGMENTO = 'div.sjb-wp-cookies-eventos';
 
+    // Un evento por paso de la caja. El selector es el del formulario clásico.
+    const PASOS_CAJA = {
+        envio: {
+            selector: 'input[name^="shipping_method"]',
+            evento: 'add_shipping_info',
+            clave: 'shipping_tier',
+        },
+        pago: {
+            selector: 'input[name="payment_method"]',
+            evento: 'add_payment_info',
+            clave: 'payment_type',
+        },
+    };
+
     /**
      * Mira el enlace pulsado y, si está en el mapa, escribe select_item.
-     * Recoge el add_to_cart que WooCommerce devuelve por AJAX y el
-     * remove_from_cart que viaja en el enlace de quitar.
+     * Recoge el add_to_cart que WooCommerce devuelve por AJAX, el
+     * remove_from_cart que viaja en el enlace de quitar, y los pasos de
+     * envío y pago de la caja.
      */
     class EventosTiendaSjb {
         /**
          * @param {Object} enlaces Dirección tal como la da PHP → { lista, indice }.
+         * @param {Object|null} carrito Datos de begin_checkout, o null fuera de la caja.
          */
-        constructor(enlaces) {
+        constructor(enlaces, carrito) {
             /** @type {Map<string, {lista: string, indice: number}>} */
             this.mapa = new Map();
 
@@ -43,6 +60,24 @@
                 window.jQuery(document.body).on('added_to_cart', (evento, fragmentos) => {
                     this.alAnadirPorAjax(fragmentos);
                 });
+            }
+
+            /** @type {Set<string>} */
+            this.pasosCaja = new Set();
+            // null y los arrays son object en JS; el carrito es un objeto plano.
+            this.carrito = carrito && typeof carrito === 'object' && !Array.isArray(carrito) ? carrito : null;
+
+            if (this.carrito !== null) {
+                document.addEventListener('change', (evento) => {
+                    this.alCambiarCampo(evento);
+                });
+
+                // checkout_place_order no sube por el DOM: hay que engancharlo al formulario.
+                if (window.jQuery) {
+                    window.jQuery('form.checkout').on('checkout_place_order', () => {
+                        this.alEnviarPedido();
+                    });
+                }
             }
         }
 
@@ -226,7 +261,71 @@
                 }
             });
         }
+
+        /**
+         * Si el cambio es de envío o de pago, escribe ese paso de la caja.
+         *
+         * @param {Event} evento
+         */
+        alCambiarCampo(evento) {
+            let nodo = evento.target;
+            if (!nodo) {
+                return;
+            }
+
+            // Un nodo de texto no tiene closest(); el elemento que lo contiene sí.
+            if (typeof nodo.closest !== 'function') {
+                nodo = nodo.parentElement || null;
+            }
+            if (!nodo || typeof nodo.closest !== 'function') {
+                return;
+            }
+
+            if (nodo.closest('input[name^="shipping_method"]')) {
+                this.enviarPasoCaja('envio');
+            }
+            if (nodo.closest('input[name="payment_method"]')) {
+                this.enviarPasoCaja('pago');
+            }
+        }
+
+        /**
+         * Escribe add_shipping_info o add_payment_info una sola vez.
+         *
+         * No escribe mientras la página carga, ni si el paso ya salió, ni si
+         * no hay un campo con valor. En ese caso tampoco lo marca como enviado.
+         *
+         * @param {string} paso envio o pago.
+         */
+        enviarPasoCaja(paso) {
+            const definicion = PASOS_CAJA[paso];
+            if (!definicion || !this.carrito || this.pasosCaja.has(paso) || document.readyState !== 'complete') {
+                return;
+            }
+
+            let campo = document.querySelector(definicion.selector + ':checked');
+            if (!campo) {
+                campo = document.querySelector(definicion.selector);
+            }
+            if (!campo || typeof campo.value !== 'string' || campo.value === '') {
+                return;
+            }
+
+            this.pasosCaja.add(paso);
+            this.empujar(definicion.evento, Object.assign({}, this.carrito, {
+                [definicion.clave]: campo.value,
+            }));
+        }
+
+        /**
+         * Al pulsar «Realizar pedido», escribe los pasos que aún no han salido.
+         * No devuelve nada: false frenaría el pedido.
+         */
+        alEnviarPedido() {
+            this.enviarPasoCaja('envio');
+            this.enviarPasoCaja('pago');
+        }
     }
 
-    new EventosTiendaSjb(window.sjbTiendaEnlaces || {});
+    new EventosTiendaSjb(window.sjbTiendaEnlaces || {}, window.sjbTiendaCarrito || null);
 })();
