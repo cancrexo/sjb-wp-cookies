@@ -89,6 +89,7 @@ class Tienda {
      * El pie llega cuando ya se han pintado todos los listados de la página.
      * add_to_cart lo decide WooCommerce: en AJAX viaja en los fragmentos y, si no,
      * se guarda en la sesión y lo escribe el pie de esta página o de la siguiente.
+     * remove_from_cart lo decide el navegador: los datos van en el enlace de quitar.
      */
     protected function inicializar(): void {
         add_action('woocommerce_after_shop_loop_item', [$this, 'acumularItemListado']);
@@ -99,6 +100,7 @@ class Tienda {
         add_action('woocommerce_add_to_cart', [$this, 'registrarAnadido'], 20, 6);
         add_filter('woocommerce_add_to_cart_fragments', [$this, 'anadirEventosAFragmentos']);
         add_action('wp_footer', [$this, 'emitirPendientes']);
+        add_filter('woocommerce_cart_item_remove_link', [$this, 'anadirDatosAlEnlaceQuitar'], 10, 2);
     }
 
     /**
@@ -278,19 +280,7 @@ class Tienda {
             return;
         }
 
-        $extra = [
-            'quantity' => $cantidad,
-        ];
-        if ($variacion !== []) {
-            $extra['item_variant'] = implode(',', array_values($variacion));
-        }
-
-        $datos = $this->datosProducto($producto, $extra);
-        $evento = [
-            'currency' => get_woocommerce_currency(),
-            'value' => round($datos['price'] * $cantidad, 2),
-            'items' => [$datos],
-        ];
+        $evento = $this->eventoCarrito($producto, $cantidad, $variacion);
 
         if (wp_doing_ajax()) {
             $this->pendientes[] = $evento;
@@ -310,6 +300,78 @@ class Tienda {
         }
         $guardados[] = $evento;
         WC()->session->set(self::CLAVE_SESION, $guardados);
+    }
+
+    /**
+     * Arma el evento de carrito: currency, value e items.
+     *
+     * Si $variacion no está vacía, item_variant es la lista de sus valores.
+     * value es el precio que ve el cliente multiplicado por la cantidad.
+     *
+     * @param array<string, mixed> $variacion
+     * @return array<string, mixed>
+     */
+    private function eventoCarrito(\WC_Product $producto, int|float $cantidad, array $variacion): array {
+        $extra = [
+            'quantity' => $cantidad,
+        ];
+        if ($variacion !== []) {
+            $extra['item_variant'] = implode(',', array_values($variacion));
+        }
+
+        $datos = $this->datosProducto($producto, $extra);
+
+        return [
+            'currency' => get_woocommerce_currency(),
+            'value' => round($datos['price'] * $cantidad, 2),
+            'items' => [$datos],
+        ];
+    }
+
+    /**
+     * Añade al enlace de quitar el JSON del remove_from_cart.
+     *
+     * El carrito clásico y el mini-carrito quitan por AJAX o por redirección,
+     * sin página donde el servidor pueda escribir el evento. El navegador lo
+     * lee del atributo data-sjb-item al hacer clic.
+     */
+    public function anadirDatosAlEnlaceQuitar(string $enlace, string $claveCarrito): string {
+        $carrito = function_exists('WC') ? WC()->cart : null;
+        if (!$carrito) {
+            return $enlace;
+        }
+
+        $linea = $carrito->get_cart_item($claveCarrito);
+        if (!is_array($linea) || $linea === [] || !isset($linea['data']) || !$linea['data'] instanceof \WC_Product) {
+            return $enlace;
+        }
+
+        $cantidad = $linea['quantity'] ?? null;
+        if (is_string($cantidad) && is_numeric($cantidad)) {
+            $cantidad = str_contains($cantidad, '.') ? (float) $cantidad : (int) $cantidad;
+        }
+        if (!is_int($cantidad) && !is_float($cantidad)) {
+            return $enlace;
+        }
+
+        $variacion = $linea['variation'] ?? [];
+        if (!is_array($variacion)) {
+            $variacion = [];
+        }
+
+        $json = wp_json_encode($this->eventoCarrito($linea['data'], $cantidad, $variacion));
+        if (!is_string($json)) {
+            return $enlace;
+        }
+
+        $posicion = strpos($enlace, 'href="');
+        if ($posicion === false) {
+            return $enlace;
+        }
+
+        $atributo = 'data-sjb-item="' . esc_attr($json) . '" ';
+
+        return substr_replace($enlace, $atributo, $posicion, 0);
     }
 
     /**

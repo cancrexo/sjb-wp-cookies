@@ -1,5 +1,6 @@
 /**
- * Eventos de tienda en el navegador: select_item y add_to_cart por AJAX.
+ * Eventos de tienda en el navegador: select_item, add_to_cart por AJAX
+ * y remove_from_cart al quitar del carrito clásico o del mini-carrito.
  *
  * @package sjb-wp-cookies
  * @author  Daniel "Cancrexo" Prol <cancrexo@gmail.com>
@@ -13,7 +14,8 @@
 
     /**
      * Mira el enlace pulsado y, si está en el mapa, escribe select_item.
-     * También recoge el add_to_cart que WooCommerce devuelve por AJAX.
+     * Recoge el add_to_cart que WooCommerce devuelve por AJAX y el
+     * remove_from_cart que viaja en el enlace de quitar.
      */
     class EventosTiendaSjb {
         /**
@@ -45,6 +47,7 @@
         }
 
         /**
+         * Si el enlace trae data-sjb-item, escribe remove_from_cart y no sigue.
          * Si el clic cae en un enlace del mapa, escribe select_item.
          * No frena la navegación.
          *
@@ -66,6 +69,12 @@
 
             const enlace = nodo.closest('a[href]');
             if (!enlace) {
+                return;
+            }
+
+            // El enlace de quitar trae el evento. No se confunde con uno de producto.
+            if (typeof enlace.dataset.sjbItem === 'string' && enlace.dataset.sjbItem !== '') {
+                this.alQuitarDelCarrito(enlace.dataset.sjbItem);
                 return;
             }
 
@@ -166,6 +175,28 @@
                 item_list_name: lista,
                 items: [item],
             });
+        }
+
+        /**
+         * Escribe remove_from_cart con el JSON que trae el enlace de quitar.
+         * No frena el clic: WooCommerce sigue quitando el producto.
+         *
+         * @param {string} texto
+         */
+        alQuitarDelCarrito(texto) {
+            let datos;
+            try {
+                datos = JSON.parse(texto);
+            } catch (error) {
+                return;
+            }
+
+            // null y los arrays son object en JS; un objeto vacío no es un evento.
+            if (!datos || typeof datos !== 'object' || Array.isArray(datos) || Object.keys(datos).length === 0) {
+                return;
+            }
+
+            this.empujar('remove_from_cart', datos);
         }
 
         /**
