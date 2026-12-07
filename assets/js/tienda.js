@@ -1,5 +1,5 @@
 /**
- * Clic en un producto de un listado: evento select_item para GA4.
+ * Eventos de tienda en el navegador: select_item y add_to_cart por AJAX.
  *
  * @package sjb-wp-cookies
  * @author  Daniel "Cancrexo" Prol <cancrexo@gmail.com>
@@ -8,8 +8,12 @@
 (() => {
     'use strict';
 
+    // Debe coincidir con Tienda::CLAVE_FRAGMENTO.
+    const CLAVE_FRAGMENTO = 'div.sjb-wp-cookies-eventos';
+
     /**
      * Mira el enlace pulsado y, si está en el mapa, escribe select_item.
+     * También recoge el add_to_cart que WooCommerce devuelve por AJAX.
      */
     class EventosTiendaSjb {
         /**
@@ -31,6 +35,13 @@
             document.addEventListener('click', (evento) => {
                 this.alHacerClic(evento);
             }, true);
+
+            // added_to_cart lo dispara WooCommerce con jQuery: un addEventListener no lo ve.
+            if (window.jQuery) {
+                window.jQuery(document.body).on('added_to_cart', (evento, fragmentos) => {
+                    this.alAnadirPorAjax(fragmentos);
+                });
+            }
         }
 
         /**
@@ -130,25 +141,61 @@
         }
 
         /**
+         * Vacía ecommerce y escribe el evento en el dataLayer.
+         *
+         * @param {string} evento
+         * @param {Object} ecommerce
+         */
+        empujar(evento, ecommerce) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ ecommerce: null });
+            window.dataLayer.push({
+                event: evento,
+                ecommerce: ecommerce,
+            });
+        }
+
+        /**
          * Vacía ecommerce y escribe select_item con un solo item.
          *
          * @param {string} lista
          * @param {Object} item
          */
         enviar(lista, item) {
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ ecommerce: null });
-            window.dataLayer.push({
-                event: 'select_item',
-                ecommerce: {
-                    item_list_name: lista,
-                    items: [item],
-                },
+            this.empujar('select_item', {
+                item_list_name: lista,
+                items: [item],
+            });
+        }
+
+        /**
+         * Lee los add_to_cart que el servidor metió en los fragmentos.
+         *
+         * @param {Object} fragmentos
+         */
+        alAnadirPorAjax(fragmentos) {
+            if (!fragmentos || typeof fragmentos !== 'object' || typeof fragmentos[CLAVE_FRAGMENTO] !== 'string') {
+                return;
+            }
+
+            let eventos;
+            try {
+                eventos = JSON.parse(fragmentos[CLAVE_FRAGMENTO]);
+            } catch (error) {
+                return;
+            }
+
+            if (!Array.isArray(eventos)) {
+                return;
+            }
+
+            eventos.forEach((elemento) => {
+                if (elemento && typeof elemento === 'object') {
+                    this.empujar('add_to_cart', elemento);
+                }
             });
         }
     }
 
-    if (window.sjbTiendaEnlaces) {
-        new EventosTiendaSjb(window.sjbTiendaEnlaces);
-    }
+    new EventosTiendaSjb(window.sjbTiendaEnlaces || {});
 })();

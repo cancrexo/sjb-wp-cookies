@@ -62,15 +62,43 @@ class Tienda {
     private array $enlaces = [];
 
     /**
-     * Acumula los listados y escribe los eventos en el pie.
+     * Lista de add_to_cart guardada en la sesión de WooCommerce.
+     *
+     * La usa el pie cuando la petición no es AJAX.
+     */
+    public const string CLAVE_SESION = 'sjb_wp_cookies_eventos';
+
+    /**
+     * Selector del fragmento AJAX.
+     *
+     * WooCommerce hace $(clave) con cada fragmento, así que tiene que ser un
+     * selector CSS válido. Debe coincidir con CLAVE_FRAGMENTO en tienda.js.
+     */
+    public const string CLAVE_FRAGMENTO = 'div.sjb-wp-cookies-eventos';
+
+    /**
+     * add_to_cart de la petición AJAX en curso, a la espera de los fragmentos.
+     *
+     * @var list<array<string, mixed>>
+     */
+    private array $pendientes = [];
+
+    /**
+     * Acumula los listados, recoge los añadidos al carrito y escribe los eventos.
      *
      * El pie llega cuando ya se han pintado todos los listados de la página.
+     * add_to_cart lo decide WooCommerce: en AJAX viaja en los fragmentos y, si no,
+     * se guarda en la sesión y lo escribe el pie de esta página o de la siguiente.
      */
     protected function inicializar(): void {
         add_action('woocommerce_after_shop_loop_item', [$this, 'acumularItemListado']);
         add_action('woocommerce_before_template_part', [$this, 'acumularDesdePlantilla'], 10, 4);
         add_action('wp_footer', [$this, 'emitirListado']);
         add_action('wp_footer', [$this, 'emitirProducto']);
+        add_action('wp_enqueue_scripts', [$this, 'encolarScript']);
+        add_action('woocommerce_add_to_cart', [$this, 'registrarAnadido'], 20, 6);
+        add_filter('woocommerce_add_to_cart_fragments', [$this, 'anadirEventosAFragmentos']);
+        add_action('wp_footer', [$this, 'emitirPendientes']);
     }
 
     /**
@@ -163,30 +191,21 @@ class Tienda {
     /**
      * Un view_item_list por cada nombre de lista.
      *
-     * Con productos, antes encola tienda.js y el mapa de enlaces. Sin productos,
+     * Con productos, añade el mapa de enlaces al script ya encolado. Sin productos,
      * no escribe nada. El script se imprime en el pie, en la prioridad 20.
      */
     public function emitirListado(): void {
         if ($this->listados !== []) {
-            $manejador = Plugin::SLUG . '-tienda';
-
-            wp_enqueue_script(
-                $manejador,
-                plugins_url('assets/js/tienda.js', Plugin::ruta()),
-                [],
-                Plugin::VERSION,
-                [
-                    'strategy' => 'defer',
-                    'in_footer' => true,
-                ]
-            );
-
             $json = wp_json_encode(
                 $this->enlaces,
                 JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
             );
             if (is_string($json)) {
-                wp_add_inline_script($manejador, 'window.sjbTiendaEnlaces = ' . $json . ';', 'before');
+                wp_add_inline_script(
+                    Plugin::SLUG . '-tienda',
+                    'window.sjbTiendaEnlaces = ' . $json . ';',
+                    'before'
+                );
             }
         }
 
@@ -218,6 +237,129 @@ class Tienda {
             'value' => $datos['price'],
             'items' => [$datos],
         ]);
+    }
+
+    /**
+     * Carga tienda.js en todas las páginas públicas.
+     *
+     * Hace falta aunque no haya listados: el botón de añadir y el mini-carrito
+     * pueden estar en cualquier página. El mapa de enlaces lo añade emitirListado().
+     */
+    public function encolarScript(): void {
+        wp_enqueue_script(
+            Plugin::SLUG . '-tienda',
+            plugins_url('assets/js/tienda.js', Plugin::ruta()),
+            [],
+            Plugin::VERSION,
+            [
+                'strategy' => 'defer',
+                'in_footer' => true,
+            ]
+        );
+    }
+
+    /**
+     * Guarda un add_to_cart cuando WooCommerce añade el producto de verdad.
+     *
+     * $claveCarrito es la del ítem en el carrito. $datosCarrito lo pasa el hook
+     * y no se usa: el evento sale del producto y de la cantidad añadida.
+     * Las peticiones REST (Store API y bloques) se ignoran.
+     *
+     * @param array<string, mixed> $variacion
+     * @param array<string, mixed> $datosCarrito
+     */
+    public function registrarAnadido(string $claveCarrito, int $idProducto, int|float $cantidad, int $idVariacion, array $variacion, array $datosCarrito): void {
+        if (defined('REST_REQUEST') && REST_REQUEST) {
+            return;
+        }
+
+        $producto = wc_get_product($idVariacion > 0 ? $idVariacion : $idProducto);
+        if (!$producto instanceof \WC_Product) {
+            return;
+        }
+
+        $extra = [
+            'quantity' => $cantidad,
+        ];
+        if ($variacion !== []) {
+            $extra['item_variant'] = implode(',', array_values($variacion));
+        }
+
+        $datos = $this->datosProducto($producto, $extra);
+        $evento = [
+            'currency' => get_woocommerce_currency(),
+            'value' => round($datos['price'] * $cantidad, 2),
+            'items' => [$datos],
+        ];
+
+        if (wp_doing_ajax()) {
+            $this->pendientes[] = $evento;
+            return;
+        }
+
+        // La cookie del invitado la pone WooCommerce en este mismo hook, en la
+        // prioridad 10, antes de llegar aquí. save_data (shutdown, prioridad 20)
+        // ya ve la sesión y guarda esta lista junto con el carrito.
+        if (!WC()->session) {
+            return;
+        }
+
+        $guardados = WC()->session->get(self::CLAVE_SESION, []);
+        if (!is_array($guardados)) {
+            $guardados = [];
+        }
+        $guardados[] = $evento;
+        WC()->session->set(self::CLAVE_SESION, $guardados);
+    }
+
+    /**
+     * Mete los add_to_cart de esta petición AJAX en los fragmentos de WooCommerce.
+     *
+     * La clave es un selector: si no hay ningún nodo, jQuery no pinta nada.
+     * tienda.js lee el JSON en el evento added_to_cart.
+     *
+     * @param array<string, mixed> $fragmentos
+     * @return array<string, mixed>
+     */
+    public function anadirEventosAFragmentos(array $fragmentos): array {
+        if ($this->pendientes === []) {
+            return $fragmentos;
+        }
+
+        $json = wp_json_encode($this->pendientes);
+        if (!is_string($json)) {
+            return $fragmentos;
+        }
+
+        $this->pendientes = [];
+        $fragmentos[self::CLAVE_FRAGMENTO] = $json;
+
+        return $fragmentos;
+    }
+
+    /**
+     * Escribe los add_to_cart guardados en la sesión y los borra.
+     *
+     * Solo corre en el pie, así que no actúa en las peticiones AJAX.
+     */
+    public function emitirPendientes(): void {
+        if (!WC()->session) {
+            return;
+        }
+
+        $lista = WC()->session->get(self::CLAVE_SESION);
+        if (!is_array($lista) || $lista === []) {
+            return;
+        }
+
+        foreach ($lista as $elemento) {
+            if (!is_array($elemento)) {
+                continue;
+            }
+            $this->imprimir('add_to_cart', $elemento);
+        }
+
+        WC()->session->set(self::CLAVE_SESION, null);
     }
 
     /**
