@@ -77,6 +77,13 @@ class Tienda {
     public const string CLAVE_FRAGMENTO = 'div.sjb-wp-cookies-eventos';
 
     /**
+     * Marca de que purchase ya se escribió, en los metadatos del pedido.
+     *
+     * Se guarda con save_meta_data(), así que vale con HPOS.
+     */
+    public const string META_COMPRA = '_sjb_wp_cookies_purchase';
+
+    /**
      * add_to_cart de la petición AJAX en curso, a la espera de los fragmentos.
      *
      * @var list<array<string, mixed>>
@@ -93,6 +100,7 @@ class Tienda {
      * view_cart y begin_checkout se escriben en el pie, con el carrito ya cargado
      * en el servidor. En begin_checkout esos datos pasan al script para
      * add_shipping_info y add_payment_info.
+     * purchase se escribe al mostrarse el pedido recibido, una sola vez por pedido.
      */
     protected function inicializar(): void {
         add_action('woocommerce_after_shop_loop_item', [$this, 'acumularItemListado']);
@@ -105,6 +113,7 @@ class Tienda {
         add_action('wp_footer', [$this, 'emitirPendientes']);
         add_action('wp_footer', [$this, 'emitirCarrito']);
         add_filter('woocommerce_cart_item_remove_link', [$this, 'anadirDatosAlEnlaceQuitar'], 10, 2);
+        add_action('woocommerce_thankyou', [$this, 'emitirCompra']);
     }
 
     /**
@@ -454,6 +463,99 @@ class Tienda {
         }
 
         $this->imprimir($evento, $ecommerce);
+    }
+
+    /**
+     * Escribe purchase al mostrarse la página de pedido recibido.
+     *
+     * Una sola vez por pedido: si ya hay marca, no escribe. Los pedidos
+     * fallidos o cancelados tampoco. La marca se guarda después de imprimir.
+     */
+    public function emitirCompra(int|string $idPedido): void {
+        $pedido = wc_get_order((int) $idPedido);
+        if (!$pedido instanceof \WC_Order) {
+            return;
+        }
+
+        $estado = $pedido->get_status();
+        if ($estado === 'failed' || $estado === 'cancelled') {
+            return;
+        }
+
+        if ($pedido->get_meta(self::META_COMPRA) !== '') {
+            return;
+        }
+
+        $evento = $this->eventoDelPedido($pedido);
+        if ($evento === []) {
+            return;
+        }
+
+        $this->imprimir('purchase', $evento);
+
+        $pedido->update_meta_data(self::META_COMPRA, (string) time());
+        $pedido->save_meta_data();
+    }
+
+    /**
+     * Arma el evento purchase de un pedido.
+     *
+     * value es el total (productos, envío e impuestos). shipping es el envío
+     * más su IVA. coupon solo aparece si hay cupones. El precio de cada línea
+     * es el vendido, con IVA si la tienda muestra los precios con IVA.
+     * Sin líneas de producto devuelve un array vacío.
+     *
+     * @return array<string, mixed>
+     */
+    private function eventoDelPedido(\WC_Order $pedido): array {
+        $conIva = get_option('woocommerce_tax_display_shop') === 'incl';
+        $items = [];
+
+        foreach ($pedido->get_items() as $linea) {
+            if (!$linea instanceof \WC_Order_Item_Product) {
+                continue;
+            }
+
+            $cantidad = $linea->get_quantity();
+            $precio = round((float) $pedido->get_item_subtotal($linea, $conIva), 2);
+            $producto = $linea->get_product();
+
+            if ($producto instanceof \WC_Product) {
+                $items[] = $this->datosProducto($producto, [
+                    'price' => $precio,
+                    'quantity' => $cantidad,
+                ]);
+                continue;
+            }
+
+            $items[] = [
+                'item_id' => $linea->get_product_id(),
+                'item_name' => $linea->get_name(),
+                'price' => $precio,
+                'quantity' => $cantidad,
+            ];
+        }
+
+        if ($items === []) {
+            return [];
+        }
+
+        $evento = [
+            'currency' => $pedido->get_currency(),
+            'transaction_id' => $pedido->get_order_number(),
+            'value' => round((float) $pedido->get_total(), 2),
+            'tax' => round((float) $pedido->get_total_tax(), 2),
+            'shipping' => round((float) $pedido->get_shipping_total() + (float) $pedido->get_shipping_tax(), 2),
+        ];
+
+        $cupones = $pedido->get_coupon_codes();
+        if ($cupones !== []) {
+            $evento['coupon'] = implode(',', $cupones);
+        }
+
+        $evento['items'] = $items;
+
+        return $evento;
     }
 
     /**
