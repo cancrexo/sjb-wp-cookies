@@ -90,6 +90,8 @@ class Tienda {
      * add_to_cart lo decide WooCommerce: en AJAX viaja en los fragmentos y, si no,
      * se guarda en la sesión y lo escribe el pie de esta página o de la siguiente.
      * remove_from_cart lo decide el navegador: los datos van en el enlace de quitar.
+     * view_cart y begin_checkout se escriben en el pie, con el carrito ya cargado
+     * en el servidor.
      */
     protected function inicializar(): void {
         add_action('woocommerce_after_shop_loop_item', [$this, 'acumularItemListado']);
@@ -100,6 +102,7 @@ class Tienda {
         add_action('woocommerce_add_to_cart', [$this, 'registrarAnadido'], 20, 6);
         add_filter('woocommerce_add_to_cart_fragments', [$this, 'anadirEventosAFragmentos']);
         add_action('wp_footer', [$this, 'emitirPendientes']);
+        add_action('wp_footer', [$this, 'emitirCarrito']);
         add_filter('woocommerce_cart_item_remove_link', [$this, 'anadirDatosAlEnlaceQuitar'], 10, 2);
     }
 
@@ -305,13 +308,31 @@ class Tienda {
     /**
      * Arma el evento de carrito: currency, value e items.
      *
-     * Si $variacion no está vacía, item_variant es la lista de sus valores.
-     * value es el precio que ve el cliente multiplicado por la cantidad.
+     * El producto lo arma itemCarrito(). value es el precio que ve el cliente
+     * multiplicado por la cantidad.
      *
      * @param array<string, mixed> $variacion
      * @return array<string, mixed>
      */
     private function eventoCarrito(\WC_Product $producto, int|float $cantidad, array $variacion): array {
+        $datos = $this->itemCarrito($producto, $cantidad, $variacion);
+
+        return [
+            'currency' => get_woocommerce_currency(),
+            'value' => round($datos['price'] * $cantidad, 2),
+            'items' => [$datos],
+        ];
+    }
+
+    /**
+     * Un producto del carrito, con su cantidad y la variación si la hay.
+     *
+     * Lo comparten add_to_cart, remove_from_cart y el carrito completo.
+     *
+     * @param array<string, mixed> $variacion
+     * @return array<string, mixed>
+     */
+    private function itemCarrito(\WC_Product $producto, int|float $cantidad, array $variacion): array {
         $extra = [
             'quantity' => $cantidad,
         ];
@@ -319,13 +340,98 @@ class Tienda {
             $extra['item_variant'] = implode(',', array_values($variacion));
         }
 
-        $datos = $this->datosProducto($producto, $extra);
+        return $this->datosProducto($producto, $extra);
+    }
 
-        return [
+    /**
+     * Evento del carrito completo.
+     *
+     * value es la suma, línea a línea, del precio que ve el cliente por la
+     * cantidad, redondeada al final y sin envío ni impuestos. coupon solo
+     * aparece si hay cupones aplicados. Sin carrito o sin productos válidos
+     * devuelve un array vacío.
+     *
+     * @return array<string, mixed>
+     */
+    private function eventoDelCarrito(): array {
+        if (!function_exists('WC') || !WC()->cart) {
+            return [];
+        }
+
+        $carrito = WC()->cart;
+        $items = [];
+        $total = 0;
+
+        foreach ($carrito->get_cart() as $linea) {
+            if (!is_array($linea)) {
+                continue;
+            }
+
+            $producto = $linea['data'] ?? null;
+            if (!$producto instanceof \WC_Product) {
+                continue;
+            }
+
+            $cantidad = $linea['quantity'] ?? null;
+            if (!is_int($cantidad) && !is_float($cantidad)) {
+                continue;
+            }
+
+            $variacion = $linea['variation'] ?? [];
+            if (!is_array($variacion)) {
+                $variacion = [];
+            }
+
+            $item = $this->itemCarrito($producto, $cantidad, $variacion);
+            $items[] = $item;
+            $total += $item['price'] * $linea['quantity'];
+        }
+
+        if ($items === []) {
+            return [];
+        }
+
+        $evento = [
             'currency' => get_woocommerce_currency(),
-            'value' => round($datos['price'] * $cantidad, 2),
-            'items' => [$datos],
+            'value' => round($total, 2),
         ];
+
+        $cupones = $carrito->get_applied_coupons();
+        if ($cupones !== []) {
+            $evento['coupon'] = implode(',', $cupones);
+        }
+
+        $evento['items'] = $items;
+
+        return $evento;
+    }
+
+    /**
+     * Escribe view_cart en el carrito y begin_checkout en la caja.
+     *
+     * El carrito ya está cargado en el servidor, así que no depende del HTML
+     * del tema. No escribe en pedido recibido, al pagar un pedido, ni si el
+     * carrito no tiene productos.
+     */
+    public function emitirCarrito(): void {
+        if (!function_exists('WC') || !WC()->cart) {
+            return;
+        }
+
+        if (is_cart()) {
+            $evento = 'view_cart';
+        } elseif (is_checkout() && !is_wc_endpoint_url('order-received') && !is_wc_endpoint_url('order-pay')) {
+            $evento = 'begin_checkout';
+        } else {
+            return;
+        }
+
+        $ecommerce = $this->eventoDelCarrito();
+        if ($ecommerce === []) {
+            return;
+        }
+
+        $this->imprimir($evento, $ecommerce);
     }
 
     /**
