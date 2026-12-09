@@ -27,6 +27,43 @@ class Admin {
     private const string GANCHO = 'settings_page_' . Plugin::SLUG;
 
     /**
+     * Valor de ejemplo de la variable «ID Analytics» en los JSON de gtm/.
+     */
+    private const string ID_ANALYTICS_EJEMPLO = 'G-XXXXXXXXXX';
+
+    /**
+     * Formato de un ID de medición de GA4: exactamente 10 caracteres alfanuméricos después de G-.
+     */
+    private const string PATRON_ID_ANALYTICS = '/^G-[A-Z0-9]{10}$/';
+
+    /**
+     * Equivalente para el atributo pattern del navegador: exactamente 10 caracteres alfanuméricos después de G-.
+     * Debe mantenerse alineado con PATRON_ID_ANALYTICS, que sigue siendo el que manda.
+     */
+    private const string PATRON_ID_ANALYTICS_HTML = '\s*[Gg]-[A-Za-z0-9]{10}\s*';
+
+    /**
+     * Acción de admin-post.php para descargar el contenedor.
+     */
+    private const string ACCION_DESCARGAR_GTM = 'sjb_wp_cookies_descargar_gtm';
+
+    /**
+     * Fichero de origen en gtm/ y nombre de la descarga, por variante.
+     *
+     * @var array<string, array{fichero: string, descarga: string}>
+     */
+    private const array CONTENEDORES_GTM = [
+        'tienda' => [
+            'fichero' => 'tienda.json',
+            'descarga' => 'sjb-wp-cookies-tienda.json',
+        ],
+        'wordpress' => [
+            'fichero' => 'base.json',
+            'descarga' => 'sjb-wp-cookies-wordpress.json',
+        ],
+    ];
+
+    /**
      * Último array ya saneado en esta petición.
      *
      * Si la opción aún no está en la base de datos, o sigue igual que los
@@ -65,13 +102,14 @@ class Admin {
     ];
 
     /**
-     * Registra el menú, los ajustes, los avisos y el selector de color.
+     * Registra el menú, los ajustes, los avisos, el selector de color y la descarga del contenedor.
      */
     protected function inicializar(): void {
         add_action('admin_menu', [$this, 'anadirMenu']);
         add_action('admin_init', [$this, 'registrarAjustes']);
         add_action('admin_notices', [$this, 'avisosConflicto']);
         add_action('admin_enqueue_scripts', [$this, 'encolar']);
+        add_action('admin_post_' . self::ACCION_DESCARGAR_GTM, [$this, 'descargarContenedor']);
         add_filter(
             'plugin_action_links_' . plugin_basename(Plugin::ruta()),
             [$this, 'enlaceAjustes']
@@ -133,6 +171,7 @@ class Admin {
                 [
                     'clave' => 'contenedor',
                     'tipo' => 'texto',
+                    'clase' => 'sjb-wp-cookies-id-mayusculas',
                     'etiqueta' => __('ID del contenedor', 'sjb-wp-cookies'),
                     'descripcion' => __('Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager.', 'sjb-wp-cookies'),
                 ],
@@ -643,12 +682,13 @@ class Admin {
 
         $html = match ($tipo) {
             'texto' => sprintf(
-                '<input type="text" class="regular-text" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s>',
+                '<input type="text" class="regular-text%6$s" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s>',
                 esc_attr($id),
                 esc_attr($nombre),
                 esc_attr(is_string($valor) ? $valor : ''),
                 $placeholder,
-                $desactivado
+                $desactivado,
+                is_string($campo['clase'] ?? null) && $campo['clase'] !== '' ? ' ' . esc_attr($campo['clase']) : ''
             ),
             'area', 'html' => sprintf(
                 '<textarea class="large-text" rows="%1$d" id="%2$s" name="%3$s"%5$s%6$s>%4$s</textarea>',
@@ -931,6 +971,10 @@ class Admin {
         }
         echo '</td></tr>';
 
+        echo '<tr><th scope="row">' . esc_html__('Contenedor de Tag Manager para importar', 'sjb-wp-cookies') . '</th><td>';
+        $this->pintarTagManager();
+        echo '</td></tr>';
+
         $pagina = $ajustes->paginaPolitica();
         $url = $pagina === 0 ? '' : get_permalink($pagina);
 
@@ -985,5 +1029,145 @@ class Admin {
         echo '</p></td></tr>';
 
         echo '</tbody></table>';
+    }
+
+    /**
+     * Formulario de descarga del contenedor, dentro de la fila de Estado.
+     *
+     * Estado no va dentro del formulario de options.php: este formulario es el suyo.
+     */
+    private function pintarTagManager(): void {
+        $variante = class_exists('WooCommerce') ? 'tienda' : 'wordpress';
+        $idCampo = Plugin::SLUG . '-id-analytics';
+
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        wp_nonce_field(self::ACCION_DESCARGAR_GTM);
+        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACCION_DESCARGAR_GTM) . '">';
+
+        echo '<p>' . esc_html__('¿Qué tipo de web es?', 'sjb-wp-cookies') . '</p>';
+        echo '<p><label><input type="radio" name="variante" value="tienda"'
+            . checked($variante, 'tienda', false) . '> '
+            . esc_html__('Tienda', 'sjb-wp-cookies') . '</label><br>';
+        echo '<label><input type="radio" name="variante" value="wordpress"'
+            . checked($variante, 'wordpress', false) . '> '
+            . esc_html__('WordPress (sin tienda)', 'sjb-wp-cookies') . '</label></p>';
+
+        echo '<p><label for="' . esc_attr($idCampo) . '">'
+            . esc_html__('ID de Analytics (opcional)', 'sjb-wp-cookies') . '</label><br>';
+        echo '<input type="text" class="regular-text sjb-wp-cookies-id-mayusculas" id="' . esc_attr($idCampo)
+            . '" name="id_analytics" value="" pattern="' . esc_attr(self::PATRON_ID_ANALYTICS_HTML)
+            . '" title="' . esc_attr(sprintf(
+                /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
+                __('El ID de Analytics no es válido. Usa el formato %s.', 'sjb-wp-cookies'),
+                self::ID_ANALYTICS_EJEMPLO
+            )) . '"></p>';
+        echo '<p class="description">' . esc_html(sprintf(
+            /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
+            __('Formato %1$s. Si lo dejas vacío, el JSON se descarga con %1$s y se escribe después en la variable «ID Analytics» de Tag Manager. El ID no se guarda en el plugin.', 'sjb-wp-cookies'),
+            self::ID_ANALYTICS_EJEMPLO
+        )) . '</p>';
+
+        submit_button(__('Descargar JSON', 'sjb-wp-cookies'), 'secondary', 'submit', false);
+
+        echo '<p class="description">' . esc_html__(
+            'En Tag Manager, Administrador → Importar contenedor → elige el fichero → «Sobrescribir».',
+            'sjb-wp-cookies'
+        ) . '</p>';
+        echo '</form>';
+    }
+
+    /**
+     * Descarga el JSON del contenedor de Tag Manager.
+     *
+     * Comprueba el permiso y el nonce, la variante y el formato del ID antes de
+     * enviar cabeceras. El ID no se guarda. Si el nonce falla, check_admin_referer()
+     * termina la petición con wp_die y 403.
+     */
+    public function descargarContenedor(): void {
+        if (!current_user_can('manage_options')) {
+            wp_die(
+                esc_html__('No tienes permiso para descargar el contenedor.', 'sjb-wp-cookies'),
+                '',
+                ['response' => 403]
+            );
+        }
+
+        check_admin_referer(self::ACCION_DESCARGAR_GTM);
+
+        $varianteBruta = $_POST['variante'] ?? '';
+        $variante = is_string($varianteBruta) ? wp_unslash($varianteBruta) : '';
+        if (!array_key_exists($variante, self::CONTENEDORES_GTM)) {
+            wp_die(
+                esc_html__('El tipo de web no es válido.', 'sjb-wp-cookies'),
+                '',
+                ['response' => 400]
+            );
+        }
+
+        $idBruto = $_POST['id_analytics'] ?? '';
+        $idAnalytics = strtoupper(trim(sanitize_text_field(wp_unslash(is_string($idBruto) ? $idBruto : ''))));
+        if ($idAnalytics !== '' && preg_match(self::PATRON_ID_ANALYTICS, $idAnalytics) !== 1) {
+            $url = add_query_arg(
+                [
+                    'page' => Plugin::SLUG,
+                    'tab' => Pestana::ESTADO->value,
+                ],
+                admin_url('options-general.php')
+            );
+            wp_die(
+                esc_html(sprintf(
+                    /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
+                    __('El ID de Analytics no es válido. Usa el formato %s.', 'sjb-wp-cookies'),
+                    self::ID_ANALYTICS_EJEMPLO
+                )) . ' <a href="' . esc_url($url) . '">'
+                    . esc_html__('Volver a la pestaña Estado', 'sjb-wp-cookies')
+                    . '</a>',
+                '',
+                ['response' => 400]
+            );
+        }
+
+        $json = $this->contenedorConId($variante, $idAnalytics);
+        if ($json === '') {
+            wp_die(
+                esc_html__('No se ha podido leer el contenedor de Tag Manager.', 'sjb-wp-cookies'),
+                '',
+                ['response' => 400]
+            );
+        }
+
+        nocache_headers();
+        header('Content-Type: application/json; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . self::CONTENEDORES_GTM[$variante]['descarga'] . '"');
+        echo $json;
+        exit;
+    }
+
+    /**
+     * Lee el JSON de la variante y, si hay ID, sustituye el valor de ejemplo.
+     *
+     * Es un reemplazo de texto: no se recodifica el JSON. Cadena vacía si la
+     * variante no existe o el fichero no se puede leer.
+     */
+    public function contenedorConId(string $variante, string $idAnalytics): string {
+        if (!array_key_exists($variante, self::CONTENEDORES_GTM)) {
+            return '';
+        }
+
+        $ruta = dirname(Plugin::ruta()) . '/gtm/' . self::CONTENEDORES_GTM[$variante]['fichero'];
+        if (!is_readable($ruta)) {
+            return '';
+        }
+
+        $contenido = file_get_contents($ruta);
+        if (!is_string($contenido) || $contenido === '') {
+            return '';
+        }
+
+        if ($idAnalytics === '') {
+            return $contenido;
+        }
+
+        return str_replace(self::ID_ANALYTICS_EJEMPLO, $idAnalytics, $contenido);
     }
 }

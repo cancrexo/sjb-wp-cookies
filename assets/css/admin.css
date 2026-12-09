@@ -242,3 +242,8 @@ input[type="checkbox"].sjb-switch:checked:disabled {
 .sjb-wp-cookies-form {
     --sjb-switch-acento: var(--wp-admin-theme-color, #2271b1);
 }
+
+/* Solo visual: el servidor es quien pasa el ID a mayúsculas. */
+.sjb-wp-cookies-id-mayusculas {
+    text-transform: uppercase;
+}
