@@ -1,29 +1,26 @@
 # SJB WP Cookies
 
-Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.1.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
+Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.2.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
 
 ## Qué hace
 
-Muestra un banner de cookies propio y guarda lo que elige el visitante. Antes de cargar nada de Google envía el Consent Mode v2: la orden con la que se dice a las etiquetas de Google si pueden usar cookies de analítica y de anuncios. Google Tag Manager (el sitio donde se pegan esas etiquetas) solo se carga si el visitante acepta la analítica o el marketing. Al aceptar, rechazar o guardar, se escribe la cookie y se recarga la página: a partir de ahí cada visita obedece esa elección. Si el visitante rechaza, se borran las cookies de Google. No bloquea píxeles pegados fuera de Tag Manager, ni vídeos de YouTube, ni mapas de Google. Los eventos de venta de WooCommerce (añadir al carrito, compra y el resto) llegan en la fase 2; hasta entonces, en las tiendas los sigue enviando GTM4WP.
+Muestra un banner de cookies propio y guarda lo que elige el visitante. Antes de cargar nada de Google envía el Consent Mode v2: la orden con la que se dice a las etiquetas de Google si pueden usar cookies de analítica y de anuncios. Google Tag Manager (el sitio donde se pegan esas etiquetas) solo se carga si el visitante acepta la analítica o el marketing. Al aceptar, rechazar o guardar, se escribe la cookie y se recarga la página: a partir de ahí cada visita obedece esa elección. Si el visitante rechaza, se borran las cookies de Google. No bloquea píxeles pegados fuera de Tag Manager, ni vídeos de YouTube, ni mapas de Google. Si WooCommerce está activo, escribe además los eventos de tienda para Analytics 4 (listados, ficha, carrito y compra). Están pensados para el tema The7: con otro tema el plugin los escribe igual y el administrador avisa. El detalle está en [Google Tag Manager en una tienda](#google-tag-manager-en-una-tienda).
 
-Sin un ID de contenedor válido el plugin no pinta el banner ni carga nada en la parte pública. El contenedor es el recipiente de Tag Manager de esa web; su ID empieza por `GTM-`.
+Sin un ID de contenedor válido el plugin no pinta el banner ni carga Tag Manager. Si WooCommerce está activo, los eventos de tienda sí se anotan en la página, pero sin Tag Manager no salen hacia Analytics. El contenedor es el recipiente de Tag Manager de esa web; su ID empieza por `GTM-`.
 
 ## Requisitos
 
 - WordPress 6.0 o superior.
 - PHP 8.3 o superior.
 - Polylang es opcional. Sin él hay un solo texto por campo. Con él, los textos se editan por idioma.
+- WooCommerce es opcional. Si está activo, el plugin envía los eventos de tienda para Analytics 4, pensados para el tema The7. Ver [Qué hace](#qué-hace).
 
 ## Instalación
 
 1. Sube por SFTP la carpeta entera del plugin, con `vendor/` incluido. En el servidor no hace falta ejecutar Composer: esa carpeta ya trae el cargador de clases. Si actualizas desde la 1.0.0, borra además el fichero pais.php de la carpeta del plugin: ya no se usa.
 2. Este plugin sustituye a GDPR Cookie Compliance (Moove) y a sjb-rgpd-gtm, y no migra nada de ellos: desactívalos antes de activarlo. No hace falta borrarlos; así puedes volver atrás si algo falla.
 3. En una web sin tienda que use GTM4WP, desactívalo también: allí solo cargaba el contenedor, y eso lo hace ahora este plugin. Si el código de Tag Manager está pegado a mano (en las opciones del tema, en un plugin de insertar código en la cabecera o en header.php), quítalo: si no, Tag Manager se carga dos veces, una de ellas sin pedir permiso.
-4. En una tienda, **no** desactives GTM4WP: sus eventos de venta se mantienen hasta la fase 2. Sí hay que dejar de cargar su contenedor, porque el contenedor lo carga este plugin:
-   - En los ajustes de GTM4WP, sección **Google Tag Manager container**, pon **Container code placement** en **Off**. En la versión 1.x del plugin esa opción está en la pestaña General. Off quita el código del contenedor y deja la capa de datos (el sitio donde GTM4WP anota los eventos de la tienda).
-   - En la sección **Consent mode & consent tools**, grupo **Google Consent Mode**, deja desmarcada la casilla **Google Consent Mode**. En la versión 1.x esas casillas están en la pestaña Integration. Si sigue marcada, GTM4WP envía su propia orden de consentimiento y choca con la de este plugin.
-
-   Los nombres de esas pantallas están en inglés, como en GTM4WP. La ruta sale de su documentación (gtm4wp.com). La pestaña Estado de este plugin avisa si el contenedor de GTM4WP no está en Off o si su Consent Mode sigue activo.
+4. En una tienda, desinstala GTM4WP antes de activar este plugin. Los eventos de tienda los envía ahora este plugin; si GTM4WP siguiera enviando los suyos, se duplicarían. El contenedor se importa como se explica en [Google Tag Manager en una tienda](#google-tag-manager-en-una-tienda). Si GTM4WP se queda instalado, la pestaña Estado avisa cuando su contenedor no está en Off o cuando su Consent Mode sigue activo.
 5. Activa **SJB WP Cookies** y abre **Ajustes → SJB WP Cookies**. También hay un enlace **Ajustes** en la fila del plugin, en la lista de plugins.
 
 Si Site Kit está activo, la pestaña Estado avisa de que compruebes que no inserta él las etiquetas de Analytics ni de Tag Manager. No hace falta desactivarlo si no las inserta.
@@ -38,7 +35,7 @@ Un campo de texto vacío no se rellena solo: en gris se ve el texto de ejemplo, 
 
 | Campo | Para qué sirve | Por defecto |
 |---|---|---|
-| **ID del contenedor** | El ID del contenedor de Tag Manager. Tiene que ser `GTM-` seguido de letras o números (`GTM-XXXXXXX`). Se guarda en mayúsculas. Si está vacío o no cumple el formato, no se carga Tag Manager y no se muestra el banner. Un ID mal escrito se rechaza, se vacía y WordPress avisa: «El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX.» | Vacío |
+| **ID del contenedor** | El ID del contenedor de Tag Manager. Tiene que ser `GTM-` seguido de letras o números (`GTM-XXXXXXX`). Al escribir se ve en mayúsculas y se guarda en mayúsculas. Si está vacío o no cumple el formato, no se carga Tag Manager y no se muestra el banner. Un ID mal escrito se rechaza, se vacía y WordPress avisa: «El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX.» | Vacío |
 | **Página de la política de cookies** | La página a la que enlaza `[sjb_cookies_politica]`. Un shortcode es un texto entre corchetes que WordPress sustituye por otra cosa; este se sustituye por el enlace a la política. El desplegable incluye **— Ninguna —**. Sin página elegida, ese shortcode no pinta nada. Con Polylang se elige una sola vez, en el idioma principal; el detalle está en [Idiomas](#idiomas). | Ninguna |
 | **Versión de la política** | Número entero, como mínimo 1. Es el número de versión de la política, no el del plugin. Si lo subes, la cookie antigua deja de valer y todos los visitantes vuelven a ver el banner. | `1` |
 | **Duración de la elección (meses)** | Cuántos meses se recuerda la elección. De 1 a 24. Cada mes cuenta como 30 días (12 meses son 360 días). | `12` |
@@ -90,14 +87,22 @@ Los tres botones de la primera capa (**Aceptar**, **Rechazar** y **Configurar**)
 
 ### Estado
 
-Solo lectura. No guarda nada. Sirve para ver si la web está lista.
+No guarda los ajustes. Sirve para ver si la web está lista y para descargar el contenedor de Tag Manager.
 
 - **Contenedor.** El ID en uso, o un aviso si no hay ninguno con el formato `GTM-XXXXXXX`.
+- **Contenedor de Tag Manager para importar.** Descarga el JSON para importarlo en Tag Manager. El ID de Analytics no se guarda.
+  - **Tipo de web.** **Tienda** o **WordPress (sin tienda)**. Viene en Tienda si WooCommerce está activo.
+  - **ID de Analytics (opcional).** Formato `G-` y 10 letras o números, como `G-XXXXXXXXXX`. Vacío: el JSON se descarga con `G-XXXXXXXXXX` y ese valor se cambia después en la variable «ID Analytics» de Tag Manager. Si el formato no vale, el navegador avisa y no se descarga. Al escribir se ve en mayúsculas.
+  - Botón **Descargar JSON**.
 - **Página de la política de cookies.** Un enlace a la página elegida, o un aviso si falta. Con Polylang, una línea por idioma (ver [Idiomas](#idiomas)).
-- **Conflictos.** «Sin conflictos detectados.», o la lista: GTM4WP con el contenedor encendido, GTM4WP con su Consent Mode activo, o Site Kit activo (hay que comprobar que no inserte las etiquetas).
+- **Conflictos.** «Sin conflictos detectados.», o uno o varios de estos avisos, con el texto del plugin:
+  - «GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin.»
+  - «GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin.» El Consent Mode es la orden a Google que se explica en [Qué hace](#qué-hace).
+  - «Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager.»
+  - «WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos.»
 - **Recordatorio.** El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin.
 
-Si hay un conflicto, el aviso también sale en el resto del escritorio, para quien pueda gestionar las opciones. En esta misma pantalla no se repite: aquí está la lista.
+Si hay un aviso, también sale en el resto del escritorio, con el texto «SJB WP Cookies ha detectado avisos de configuración.», para quien pueda gestionar las opciones. En esta misma pantalla no se repite: aquí está la lista.
 
 ## Idiomas
 
@@ -159,7 +164,7 @@ Esta lista es orientativa y no sustituye el asesoramiento legal: si la política
 
 ## Google Analytics 4
 
-El ID de medición (`G-…`) no se pone en el plugin. Se pone dentro de Tag Manager, en el paso siguiente. Aquí solo se crea la propiedad y se copia ese ID.
+El ID de medición (`G-…`) no se guarda en el plugin. Se pone dentro de Tag Manager, en el paso siguiente, o al descargar el JSON desde la pestaña Estado. Aquí solo se crea la propiedad y se copia ese ID.
 
 1. En Google Analytics, entra en **Administrar → Crear → Propiedad** y crea la propiedad de esa web.
 2. Crea un flujo de datos web (un flujo de datos es el sitio concreto del que Analytics recoge las visitas) y copia el **ID de medición**, el que empieza por `G-`.
@@ -169,27 +174,48 @@ El ID de medición (`G-…`) no se pone en el plugin. Se pone dentro de Tag Mana
 
 Una etiqueta es el trozo que mide (aquí, el de Google Analytics). El contenedor es donde vive esa etiqueta.
 
+El JSON se puede descargar ya con el ID de Analytics dentro desde **Ajustes → SJB WP Cookies → Estado**, eligiendo **WordPress (sin tienda)**. Importarlo a mano desde `gtm/base.json`, como en los pasos de abajo, sigue valiendo.
+
 1. Crea un contenedor de tipo web, o usa el que ya tenga la web. Copia su ID (`GTM-…`) y pégalo en la pestaña General del plugin. El `GTM-XXXXXXX` que viene dentro de `gtm/base.json` es un hueco de ejemplo: no lo copies al plugin.
 2. Importa el fichero `gtm/base.json` de la carpeta del plugin (bájalo al ordenador si hace falta). En Tag Manager: **Administrador → Importar contenedor** → elige el fichero → espacio de trabajo existente → **Sobrescribir**.
 
    > **Sobrescribir** deja ese espacio de trabajo exactamente como el fichero: la variable «ID Analytics» y la etiqueta «Google tag», que se dispara en todas las páginas y solo si la analítica está permitida. Las etiquetas viejas de Consent Mode, de banners o de Google desaparecen. Con **Combinar** se sumarían a lo que ya hubiera, y habría que borrar antes a mano la etiqueta de Google antigua.
 
-3. En **Variables**, abre la constante **ID Analytics** y cambia `G-XXXXXXXXXX` por el ID de medición real.
+3. En **Variables**, abre la constante **ID Analytics** y cambia `G-XXXXXXXXXX` por el ID de medición real. Si ya lo pusiste al descargar el JSON desde Estado, este paso ya está hecho.
 4. **Enviar → Publicar.**
 
 > La Vista previa de Tag Manager funciona sin publicar y engaña: enseña lo que está en edición. Una visita normal solo usa lo publicado. Si el contenedor se publicó vacío, la etiqueta de Google no se carga aunque la Vista previa diga que sí.
 
 ## Google Tag Manager en una tienda
 
-> **No importes `gtm/base.json` con Sobrescribir en una tienda.** Borraría las etiquetas que envían los eventos de venta. El fichero `gtm/tienda.json` se hará en la fase 2 y todavía no está en el plugin.
+En una tienda el contenedor es el de `gtm/tienda.json`. Lleva lo de una web sin tienda (la variable «ID Analytics» y la etiqueta «Google tag», en todas las páginas y solo si la analítica está permitida) y, además, la etiqueta «GA4 - Eventos tienda», el activador «Eventos tienda» y la variable «Event».
 
-Hasta entonces se deja el contenedor como está:
+Los eventos se anotan en el dataLayer: la lista de la página que Tag Manager lee. Solo se envían a Analytics si la analítica está permitida. Si el visitante no la ha aceptado, se quedan en la página y no salen hacia Google.
 
-1. Comprueba que tiene la etiqueta de Google (el ID `G-…` de la propiedad) y que se dispara en todas las páginas.
-2. Quita las etiquetas viejas de Consent Mode y de banner de cookies. El consentimiento lo pone este plugin; si el contenedor también lo pone, hay dos órdenes.
-3. Publica, si has cambiado algo.
+1. Desinstala GTM4WP antes de activar este plugin, como en la [instalación](#instalación). Los eventos de tienda los envía este plugin. Si GTM4WP se queda instalado y también los envía, se duplican: no debe enviar los suyos. La pestaña Estado avisa si su contenedor no está en Off o si su Consent Mode sigue activo.
+2. Descarga el JSON de tienda desde **Ajustes → SJB WP Cookies → Estado** (opción **Tienda**), o usa el fichero `gtm/tienda.json` de la carpeta del plugin. En Tag Manager: **Administrador → Importar contenedor** → elige el fichero → espacio de trabajo existente → **Sobrescribir**.
 
-GTM4WP sigue activo, con el contenedor en Off y su Consent Mode apagado, como en la [instalación](#instalación).
+   > **Sobrescribir** deja ese espacio de trabajo exactamente como el fichero y borra todo lo que no esté en él: etiquetas de Google Ads, de Meta y cualquier otra. Antes, exporta el contenedor actual como copia de seguridad. Si tiene otras etiquetas que haya que conservar, recréalas después de importar, o usa **Combinar** en lugar de Sobrescribir. No importes `gtm/base.json` con Sobrescribir en una tienda: ese fichero no trae los eventos de venta.
+
+3. Si no pusiste el `G-…` al descargar, en **Variables** abre la constante **ID Analytics** y cambia `G-XXXXXXXXXX` por el ID de medición real.
+4. **Enviar → Publicar.** La Vista previa sin publicar engaña, igual que en [una web sin tienda](#google-tag-manager-en-una-web-sin-tienda).
+
+| Evento | Cuándo sale |
+|---|---|
+| `view_item_list` | Al ver un listado de productos: la tienda, una categoría, relacionados, «También te recomendamos» o ventas cruzadas. |
+| `select_item` | Al hacer clic en un producto de un listado. |
+| `view_item` | Al abrir la ficha de un producto. |
+| `add_to_cart` | Al añadir un producto al carrito. |
+| `remove_from_cart` | Al quitar un producto del carrito clásico o del mini-carrito. |
+| `view_cart` | Al abrir la página del carrito, si tiene productos. |
+| `begin_checkout` | Al abrir la página de finalizar compra, si el carrito tiene productos. No sale en la página de pedido recibido ni al pagar un pedido ya hecho. |
+| `add_shipping_info` | En finalizar compra, al elegir el envío, o al pulsar «Realizar pedido» si no se había cambiado. Una vez en cada carga de esa página. |
+| `add_payment_info` | En finalizar compra, al elegir el pago, o al pulsar «Realizar pedido» si no se había cambiado. Una vez en cada carga de esa página. |
+| `purchase` | En la página de pedido recibido, una sola vez por pedido. No se repite al recargar. No sale si el pedido ha fallado o está cancelado; un pedido por transferencia, en espera, sí. |
+
+Esos eventos solo se envían a Analytics si la analítica está permitida.
+
+> El carrito de bloques de WooCommerce solo envía `view_cart`. Quitar productos y cambiar cantidades en ese carrito no se mide. Se recomienda el carrito clásico.
 
 ## Cómo comprobar que funciona
 
@@ -227,13 +253,24 @@ Pruebas mínimas, con la etiqueta de Google publicada. El resultado es el de la 
 - **Cambiar de opinión.** Hace falta una de las tres formas de [volver a abrir la configuración](#volver-a-abrir-la-configuración). Ábrela y rechaza. La página se recarga y la consola da `['undefined', false]`.
 - **Cambiar de opinión y rechazar.** En la consola, `document.cookie.includes('_ga')` da `false`.
 
+### Comprobar los eventos de una tienda
+
+Hazlo con la analítica aceptada y con el contenedor de tienda ya importado. Sirve la Vista previa de Tag Manager; una visita normal solo usa lo publicado, como en [una web sin tienda](#google-tag-manager-en-una-web-sin-tienda).
+
+1. En Tag Manager, abre la **Vista previa** del contenedor. Se abre Tag Assistant.
+2. En la tienda, recorre un listado, un clic en un producto, la ficha, añadir al carrito, el carrito, finalizar compra (cambiar el envío y el pago, o pulsar «Realizar pedido») y una compra de prueba.
+3. En Tag Assistant, cada uno de los diez eventos debe mostrar la etiqueta **GA4 - Eventos tienda** en **Tags Fired** (la lista de etiquetas que se han disparado).
+4. En Analytics, abre **DebugView** (la pantalla que enseña al momento los eventos de una visita de prueba). Deben llegar los mismos eventos. `purchase` sale una vez: recarga la página de pedido recibido y no debe repetirse.
+
+En las pruebas, el clic en un producto (`select_item`) y quitar del mini-carrito (`remove_from_cart`) llegaron a Analytics aunque la página se recargara al momento. DebugView puede mostrar el precio de los productos multiplicado por un millón: el valor que envía el plugin es el precio normal, y en las pruebas se vio así en Tag Assistant.
+
 ## Lista de comprobación para migrar una web
 
-- [ ] Desactivar (sin borrar) el plugin de cookies anterior y, en una web sin tienda, GTM4WP si lo usa. Quitar el código de Tag Manager si está pegado a mano. En las tiendas, no desactivar todavía GTM4WP: mantener sus eventos hasta la fase 2, con la colocación del contenedor en Off y su Consent Mode apagado.
+- [ ] Desactivar (sin borrar) el plugin de cookies anterior. Quitar el código de Tag Manager si está pegado a mano. En una web sin tienda, desactivar GTM4WP si lo usa. En una tienda, desinstalar GTM4WP antes de activar este plugin.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
 - [ ] Revisar el texto de la política de cookies con la lista de [Texto de la política de cookies](#texto-de-la-política-de-cookies).
-- [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, poner el `G-…` en la variable «ID Analytics» y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
-- [ ] Tienda: no importar `gtm/base.json`. Dejar el contenedor como está, comprobar que tiene la etiqueta de Google y quitar las etiquetas viejas de Consent Mode y de banner. `gtm/tienda.json` llegará en la fase 2.
+- [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, o el JSON descargado desde Estado con la opción «WordPress (sin tienda)». Poner el `G-…` en la variable «ID Analytics» si el fichero aún trae `G-XXXXXXXXXX`, y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
+- [ ] Tienda: desinstalar GTM4WP, activar el plugin con el `GTM-…`, descargar el JSON de tienda desde Estado (o usar `gtm/tienda.json`) e importarlo con Sobrescribir después de exportar una copia de seguridad, poner el `G-…` en «ID Analytics» si no se puso al descargar, publicar, y pasar las pruebas de [Comprobar los eventos de una tienda](#comprobar-los-eventos-de-una-tienda), incluida una compra de prueba con DebugView.
 - [ ] Pasar estas pruebas:
   - [ ] Sin elegir: sale el banner y no se carga Tag Manager.
   - [ ] Aceptar: la página se recarga y se carga.

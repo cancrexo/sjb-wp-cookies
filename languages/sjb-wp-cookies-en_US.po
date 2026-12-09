@@ -3,7 +3,7 @@
 # Este fichero se distribuye con la misma licencia que el plugin (GPL v2 o posterior).
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 1.1.0\n"
+"Project-Id-Version: SJB WP Cookies 1.2.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
 "POT-Creation-Date: 2026-12-04T10:33:44+00:00\n"
 "PO-Revision-Date: 2026-12-04 11:34+0100\n"

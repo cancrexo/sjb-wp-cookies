@@ -5,6 +5,24 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-12-09
+
+### Añadido
+
+- Eventos de tienda para Analytics 4, cuando WooCommerce está activo: ver un listado (`view_item_list`), hacer clic en un producto (`select_item`), ver la ficha (`view_item`), añadir al carrito (`add_to_cart`), quitar del carrito (`remove_from_cart`), ver el carrito (`view_cart`), empezar a finalizar la compra (`begin_checkout`), indicar el envío (`add_shipping_info`), indicar el pago (`add_payment_info`) y pedido recibido (`purchase`). Se escriben en el dataLayer (la lista de la página que lee Tag Manager) y Tag Manager los envía a Analytics solo si la analítica está permitida. `purchase` sale una sola vez por pedido y no se repite al recargar.
+- Fichero `gtm/tienda.json`, el contenedor de Tag Manager para tiendas. Lleva lo mismo que `gtm/base.json` (la etiqueta de Google en todas las páginas y la variable «ID Analytics») y, además, la etiqueta «GA4 - Eventos tienda», el activador «Eventos tienda» y la variable «Event».
+- En la pestaña Estado, la descarga del JSON del contenedor para importarlo en Tag Manager. Se elige Tienda o WordPress (sin tienda). El ID de Analytics es opcional, se comprueba el formato (`G-` y 10 caracteres) y no se guarda.
+- Los campos «ID del contenedor» y «ID de Analytics» muestran las mayúsculas al escribir.
+- Aviso en el administrador cuando WooCommerce está activo y el tema no es The7.
+
+### Cambiado
+
+- El aviso amarillo del escritorio pasa a decir «SJB WP Cookies ha detectado avisos de configuración.» (antes hablaba de conflictos con otros plugins).
+
+### Nota
+
+- El carrito de bloques de WooCommerce solo envía `view_cart`. Quitar productos y cambiar cantidades en ese carrito no se mide. Se recomienda el carrito clásico.
+
 ## [1.1.0] - 2026-12-04
 
 ### Cambiado
