@@ -150,6 +150,9 @@ class Admin {
      * Definición única de los campos de una pestaña.
      *
      * Estado no tiene campos. Necesarias y analítica son fijas: no se guardan.
+     * Banner y Categorías indican en cada campo la sección (id y título).
+     * General no lleva esa clave: sigue en una sola sección sin título.
+     * La clave opcional «depende» es el interruptor que muestra ese campo.
      *
      * @return list<array<string, mixed>>
      */
@@ -165,6 +168,34 @@ class Admin {
 
         $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
         $vacio = __('Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada página.', 'sjb-wp-cookies');
+        $secTextos = [
+            'id' => 'textos',
+            'titulo' => __('Textos del aviso', 'sjb-wp-cookies'),
+        ];
+        $secAspecto = [
+            'id' => 'aspecto',
+            'titulo' => __('Aspecto del aviso', 'sjb-wp-cookies'),
+        ];
+        $secFlotante = [
+            'id' => 'flotante',
+            'titulo' => __('Botón flotante', 'sjb-wp-cookies'),
+        ];
+        $secNecesarias = [
+            'id' => 'necesarias',
+            'titulo' => __('Necesarias', 'sjb-wp-cookies'),
+        ];
+        $secAnalitica = [
+            'id' => 'analitica',
+            'titulo' => __('Analítica', 'sjb-wp-cookies'),
+        ];
+        $secMarketing = [
+            'id' => 'marketing',
+            'titulo' => __('Marketing', 'sjb-wp-cookies'),
+        ];
+        $secPreferencias = [
+            'id' => 'preferencias',
+            'titulo' => __('Preferencias', 'sjb-wp-cookies'),
+        ];
 
         return match ($pestana) {
             Pestana::GENERAL => [
@@ -223,48 +254,58 @@ class Admin {
                     'tipo' => 'fijo',
                     'etiqueta' => __('Necesarias', 'sjb-wp-cookies'),
                     'texto' => __('Siempre activa: el visitante no puede desactivarla.', 'sjb-wp-cookies'),
-                ],
-                [
-                    'clave' => 'analitica',
-                    'tipo' => 'fijo',
-                    'etiqueta' => __('Analítica', 'sjb-wp-cookies'),
-                    'texto' => __('Siempre se muestra en el banner: el visitante decide si la acepta.', 'sjb-wp-cookies'),
-                ],
-                [
-                    'clave' => 'marketing',
-                    'tipo' => 'interruptor',
-                    'etiqueta' => __('Marketing', 'sjb-wp-cookies'),
-                    'descripcion' => __('Desactivada: las señales de anuncios quedan siempre denegadas.', 'sjb-wp-cookies'),
-                ],
-                [
-                    'clave' => 'preferencias',
-                    'tipo' => 'interruptor',
-                    'etiqueta' => __('Preferencias', 'sjb-wp-cookies'),
-                    'descripcion' => __('Desactivada: la señal de personalización queda siempre denegada.', 'sjb-wp-cookies'),
+                    'seccion' => $secNecesarias,
                 ],
                 [
                     'clave' => 'desc_necesarias',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción de las necesarias', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secNecesarias,
+                ],
+                [
+                    'clave' => 'analitica',
+                    'tipo' => 'fijo',
+                    'etiqueta' => __('Analítica', 'sjb-wp-cookies'),
+                    'texto' => __('Siempre se muestra en el banner: el visitante decide si la acepta.', 'sjb-wp-cookies'),
+                    'seccion' => $secAnalitica,
                 ],
                 [
                     'clave' => 'desc_analitica',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción de la analítica', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secAnalitica,
+                ],
+                [
+                    'clave' => 'marketing',
+                    'tipo' => 'interruptor',
+                    'etiqueta' => __('Marketing', 'sjb-wp-cookies'),
+                    'descripcion' => __('Desactivada: las señales de anuncios quedan siempre denegadas.', 'sjb-wp-cookies'),
+                    'seccion' => $secMarketing,
                 ],
                 [
                     'clave' => 'desc_marketing',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción del marketing', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secMarketing,
+                    'depende' => 'marketing',
+                ],
+                [
+                    'clave' => 'preferencias',
+                    'tipo' => 'interruptor',
+                    'etiqueta' => __('Preferencias', 'sjb-wp-cookies'),
+                    'descripcion' => __('Desactivada: la señal de personalización queda siempre denegada.', 'sjb-wp-cookies'),
+                    'seccion' => $secPreferencias,
                 ],
                 [
                     'clave' => 'desc_preferencias',
                     'tipo' => 'area',
                     'etiqueta' => __('Descripción de las preferencias', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secPreferencias,
+                    'depende' => 'preferencias',
                 ],
             ],
             Pestana::BANNER => [
@@ -273,6 +314,7 @@ class Admin {
                     'tipo' => 'texto',
                     'etiqueta' => __('Título', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secTextos,
                 ],
                 [
                     'clave' => 'mensaje',
@@ -284,58 +326,68 @@ class Admin {
                         $shortcode,
                         $vacio
                     ),
+                    'seccion' => $secTextos,
                 ],
                 [
                     'clave' => 'boton_aceptar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Aceptar', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secTextos,
                 ],
                 [
                     'clave' => 'boton_rechazar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Rechazar', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secTextos,
                 ],
                 [
                     'clave' => 'boton_configurar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Configurar', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secTextos,
                 ],
                 [
                     'clave' => 'boton_guardar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Guardar', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
+                    'seccion' => $secTextos,
                 ],
                 [
                     'clave' => 'color',
                     'tipo' => 'color',
                     'etiqueta' => __('Color de acento', 'sjb-wp-cookies'),
                     'descripcion' => __('Vacío: color por defecto.', 'sjb-wp-cookies'),
+                    'seccion' => $secAspecto,
                 ],
                 [
                     'clave' => 'posicion',
                     'tipo' => 'selector',
-                    'etiqueta' => __('Posición', 'sjb-wp-cookies'),
-                    'descripcion' => __('Arriba y abajo son una barra. Centro es una ventana con un fondo semitransparente.', 'sjb-wp-cookies'),
+                    'etiqueta' => __('Posición del aviso', 'sjb-wp-cookies'),
+                    'descripcion' => __('Barra arriba o abajo: la página sigue visible. Ventana en el centro: con un fondo semitransparente.', 'sjb-wp-cookies'),
                     'opciones' => $etiquetas(Posicion::cases()),
                     'enum' => Posicion::class,
+                    'seccion' => $secAspecto,
                 ],
                 [
                     'clave' => 'boton_flotante',
                     'tipo' => 'interruptor',
                     'etiqueta' => __('Botón flotante', 'sjb-wp-cookies'),
                     'descripcion' => __('Muestra abajo un botón redondo con un icono de cookie para que el visitante pueda cambiar su elección. Solo sale cuando ya ha elegido. Si ya tienes el enlace «Configurar cookies» en el pie o en el menú, no hace falta.', 'sjb-wp-cookies'),
+                    'seccion' => $secFlotante,
                 ],
                 [
                     'clave' => 'posicion_boton',
                     'tipo' => 'selector',
                     'etiqueta' => __('Posición del botón flotante', 'sjb-wp-cookies'),
-                    'descripcion' => __('Izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat.', 'sjb-wp-cookies'),
+                    'descripcion' => __('Abajo a la izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat.', 'sjb-wp-cookies'),
                     'opciones' => $etiquetas(PosicionBoton::cases()),
                     'enum' => PosicionBoton::class,
+                    'seccion' => $secFlotante,
+                    'depende' => 'boton_flotante',
                 ],
             ],
             Pestana::ESTADO => [],
@@ -343,7 +395,11 @@ class Admin {
     }
 
     /**
-     * Registra la opción, una sección por pestaña y sus campos.
+     * Registra la opción y, en cada pestaña, sus secciones y campos.
+     *
+     * La sección sale de la clave opcional «seccion» del campo. Si no la trae,
+     * como en General, todos los campos van a una sola sección con título vacío.
+     * Se crea una sección nueva solo cuando cambia el id, en el orden de campos().
      */
     public function registrarAjustes(): void {
         register_setting(Plugin::SLUG, Plugin::OPCION, [
@@ -359,22 +415,36 @@ class Admin {
             }
 
             $pagina = Plugin::SLUG . '-' . $pestana->value;
-            add_settings_section(
-                $pestana->value,
-                '',
-                static function (): void {
-                },
-                $pagina
-            );
+            $seccionRegistrada = '';
 
             foreach ($this->campos($pestana) as $campo) {
+                $seccion = $campo['seccion'] ?? null;
+                if (is_array($seccion) && is_string($seccion['id'] ?? null) && $seccion['id'] !== '') {
+                    $idSeccion = $seccion['id'];
+                    $tituloSeccion = is_string($seccion['titulo'] ?? null) ? $seccion['titulo'] : '';
+                } else {
+                    $idSeccion = $pestana->value;
+                    $tituloSeccion = '';
+                }
+
+                if ($idSeccion !== $seccionRegistrada) {
+                    add_settings_section(
+                        $idSeccion,
+                        esc_html($tituloSeccion),
+                        static function (): void {
+                        },
+                        $pagina
+                    );
+                    $seccionRegistrada = $idSeccion;
+                }
+
                 $campo['label_for'] = Plugin::SLUG . '-' . $campo['clave'];
                 add_settings_field(
                     $campo['clave'],
                     esc_html($campo['etiqueta']),
                     [$this, 'pintarCampo'],
                     $pagina,
-                    $pestana->value,
+                    $idSeccion,
                     $campo
                 );
             }
@@ -865,11 +935,30 @@ class Admin {
 
         $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
 
+        // El mapa sale de la clave «depende» de campos(): no se escribe a mano.
+        $dependencias = [];
+        foreach (Pestana::cases() as $pestana) {
+            foreach ($this->campos($pestana) as $campo) {
+                $de = $campo['depende'] ?? '';
+                $clave = (string) ($campo['clave'] ?? '');
+                if (!is_string($de) || $de === '' || $clave === '') {
+                    continue;
+                }
+
+                if (!isset($dependencias[$de])) {
+                    $dependencias[$de] = [];
+                }
+
+                $dependencias[$de][] = $clave;
+            }
+        }
+
         $config = [
             'raiz' => rest_url(Api::ESPACIO . '/'),
             'nonce' => wp_create_nonce('wp_rest'),
             'tiempo' => 15000,
             'shortcodePolitica' => Frontend::SHORTCODE_POLITICA,
+            'dependencias' => $dependencias,
             'textos' => [
                 'guardando' => __('Guardando…', 'sjb-wp-cookies'),
                 'errorRed' => __('No se ha podido conectar con el servidor.', 'sjb-wp-cookies'),

@@ -5,6 +5,12 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Cambiado
+
+- La pantalla de ajustes del banner y de las categorías se ordena en secciones. «Posición» pasa a «Posición del aviso», con opciones más claras (barra arriba, ventana en el centro y barra abajo). Las descripciones de las categorías van junto a cada categoría y las de Marketing y Preferencias, igual que la posición del botón flotante, solo se ven cuando su interruptor está activado. Las posiciones del botón flotante se llaman «Abajo a la izquierda», «Abajo en el centro» y «Abajo a la derecha» (no cambia dónde sale ni lo ya guardado).
+
 ## [1.2.0] - 2026-12-09
 
 ### Añadido

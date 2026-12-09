@@ -25,9 +25,9 @@ enum PosicionBoton: string {
      */
     public function etiqueta(): string {
         return match ($this) {
-            self::IZQUIERDA => __('Izquierda', 'sjb-wp-cookies'),
-            self::CENTRO => __('Centro', 'sjb-wp-cookies'),
-            self::DERECHA => __('Derecha', 'sjb-wp-cookies'),
+            self::IZQUIERDA => __('Abajo a la izquierda', 'sjb-wp-cookies'),
+            self::CENTRO => __('Abajo en el centro', 'sjb-wp-cookies'),
+            self::DERECHA => __('Abajo a la derecha', 'sjb-wp-cookies'),
         };
     }
 }

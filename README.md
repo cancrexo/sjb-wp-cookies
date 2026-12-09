@@ -44,18 +44,18 @@ Un campo de texto vacío no se rellena solo: en gris se ve el texto de ejemplo, 
 
 ### Categorías
 
-Necesarias y analítica no se pueden quitar. Marketing y preferencias son interruptores: apagados, esa categoría no sale en el banner.
+Cada categoría va en su propia sección, con el nombre de la categoría como título, y su descripción justo debajo. Necesarias y analítica no se pueden quitar. Marketing y preferencias son interruptores: apagados, esa categoría no sale en el banner.
 
 | Campo | Para qué sirve | Por defecto |
 |---|---|---|
 | **Necesarias** | Siempre activa: el visitante no puede desactivarla. No se guarda; es un texto fijo. | Siempre aceptada |
-| **Analítica** | Siempre se muestra en el banner: el visitante decide si la acepta. No se guarda; es un texto fijo. | Visible, la decide el visitante |
-| **Marketing** | Si se activa, el visitante puede aceptar o rechazar las señales de anuncios (`ad_storage`, `ad_user_data` y `ad_personalization`). Apagado: esas señales quedan siempre denegadas. | Apagado |
-| **Preferencias** | Si se activa, el visitante puede aceptar o rechazar la señal de personalización (`personalization_storage`). Apagado: esa señal queda siempre denegada. | Apagado |
 | **Descripción de las necesarias** | Texto que ve el visitante bajo esa categoría. | Vacío (sale el texto de ejemplo) |
+| **Analítica** | Siempre se muestra en el banner: el visitante decide si la acepta. No se guarda; es un texto fijo. | Visible, la decide el visitante |
 | **Descripción de la analítica** | Igual, para la analítica. | Vacío |
-| **Descripción del marketing** | Igual, para el marketing. Solo se ve en el banner si el interruptor está encendido. | Vacío |
-| **Descripción de las preferencias** | Igual, para las preferencias. Solo se ve si el interruptor está encendido. | Vacío |
+| **Marketing** | Si se activa, el visitante puede aceptar o rechazar las señales de anuncios (`ad_storage`, `ad_user_data` y `ad_personalization`). Apagado: esas señales quedan siempre denegadas. | Apagado |
+| **Descripción del marketing** | Igual, para el marketing. Solo se ve en el banner si el interruptor está encendido. En esta pantalla, el campo solo se muestra cuando el interruptor de Marketing está activado. | Vacío |
+| **Preferencias** | Si se activa, el visitante puede aceptar o rechazar la señal de personalización (`personalization_storage`). Apagado: esas señales quedan siempre denegadas. | Apagado |
+| **Descripción de las preferencias** | Igual, para las preferencias. Solo se ve en el banner si el interruptor está encendido. En esta pantalla, el campo solo se muestra cuando el interruptor de Preferencias está activado. | Vacío |
 
 Textos de ejemplo, en español (en una página en inglés salen los de la traducción incluida):
 
@@ -77,9 +77,9 @@ Tag Manager se carga si está aceptada la analítica **o** el marketing. Con los
 | **Botón Configurar** | Texto del botón que abre la ventana de categorías. | Vacío. Ejemplo: «Configurar» |
 | **Botón Guardar** | Texto del botón que guarda lo marcado en esa ventana. | Vacío. Ejemplo: «Guardar» |
 | **Color de acento** | Color de los enlaces, el foco y el botón flotante, en hexadecimal (`#2271b1` o `#abc`). Vacío: se usa el color del propio estilo, `#2271b1`. | Vacío |
-| **Posición** | **Arriba**: barra en lo alto, la página sigue visible. **Centro**: ventana en el centro, con un fondo semitransparente. **Abajo**: barra al pie, la página sigue visible. | Abajo |
+| **Posición del aviso** | **Barra arriba**: la página sigue visible. **Ventana en el centro**: con un fondo semitransparente. **Barra abajo**: la página sigue visible. | Barra abajo |
 | **Botón flotante** | Muestra abajo un botón redondo, con un icono de cookie, para volver a abrir la configuración. Al pasar el ratón por encima muestra «Configurar cookies». Solo aparece cuando el visitante ya ha elegido. No sale al imprimir. Si ya hay un enlace «Configurar cookies» en el pie o en el menú, no hace falta. En una web donde ya se guardaron los ajustes antes de la versión que lo enciende por defecto, se queda como estaba: actívalo a mano. | Encendido |
-| **Posición del botón flotante** | **Izquierda**, **Centro** o **Derecha**. Solo importa si el interruptor anterior está encendido. Izquierda por defecto, porque a la derecha suele estar el botón de WhatsApp o del chat. | Izquierda |
+| **Posición del botón flotante** | **Abajo a la izquierda**, **Abajo en el centro** o **Abajo a la derecha**. Solo importa si el interruptor anterior está encendido, y en esta pantalla el campo solo se muestra cuando ese interruptor está activado. Abajo a la izquierda por defecto, porque a la derecha suele estar el botón de WhatsApp o del chat. | Abajo a la izquierda |
 
 La ventana de configuración tiene además tres textos que no se editan en esta pantalla y salen de la traducción: el título «Configuración de cookies», el botón «Aceptar todo» y el botón «Rechazar todo». Junto a las necesarias, el banner muestra «Siempre activa».
 
@@ -114,7 +114,7 @@ Con Polylang:
 
 1. Elige el idioma en la barra superior del administrador. Un aviso indica «Textos del idioma: …». Los textos que guardes se guardan para ese idioma.
 2. El idioma principal usa los campos normales. Cada idioma extra se guarda aparte, dentro de los ajustes, y no en **Idiomas → Traducciones de cadenas**.
-3. Con **Todos los idiomas** los campos de texto salen desactivados y aparece el aviso «Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos.». Guardar en esa vista no borra los textos. El resto de campos (el contenedor, los números, los interruptores, el color, la posición) sí se pueden guardar.
+3. Con **Todos los idiomas** los campos de texto salen desactivados y aparece el aviso «Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos.». Guardar en esa vista no borra los textos. El resto de campos (el contenedor, los números, los interruptores, el color, la posición del aviso y la del botón flotante) sí se pueden guardar.
 4. La página de la política se elige una vez, en el idioma principal. El desplegable muestra las páginas de ese idioma aunque estés editando otro. En cada idioma el enlace usa la traducción de esa página. Si un idioma no tiene traducción, se enlaza la página original.
 5. La pestaña Estado lista la página de cada idioma: el código del idioma y el enlace, o el texto «Sin traducción: se enlaza la página original.»
 

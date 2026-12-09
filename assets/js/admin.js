@@ -252,6 +252,67 @@
         }
     }
 
+    /**
+     * Muestra u oculta la fila de un campo según el interruptor del que depende.
+     *
+     * El atributo hidden no saca el campo del formulario: se sigue enviando.
+     */
+    class DependenciasSjb {
+        /**
+         * @param {Object<string, string[]>} dependencias Interruptor y campos que dependen de él.
+         */
+        constructor(dependencias) {
+            this.dependencias = dependencias && typeof dependencias === 'object' ? dependencias : {};
+            this.aplicar();
+
+            Object.keys(this.dependencias).forEach((clave) => {
+                const interruptor = document.getElementById('sjb-wp-cookies-' + clave);
+                if (!interruptor || interruptor.type !== 'checkbox') {
+                    return;
+                }
+
+                interruptor.addEventListener('change', () => {
+                    this.aplicar();
+                });
+            });
+        }
+
+        /**
+         * Pone o quita hidden en la fila de cada campo dependiente.
+         */
+        aplicar() {
+            Object.keys(this.dependencias).forEach((clave) => {
+                const interruptor = document.getElementById('sjb-wp-cookies-' + clave);
+                if (!interruptor || interruptor.type !== 'checkbox') {
+                    return;
+                }
+
+                const campos = this.dependencias[clave];
+                if (!Array.isArray(campos)) {
+                    return;
+                }
+
+                campos.forEach((claveCampo) => {
+                    if (typeof claveCampo !== 'string' || claveCampo === '') {
+                        return;
+                    }
+
+                    const campo = document.getElementById('sjb-wp-cookies-' + claveCampo);
+                    const fila = campo && typeof campo.closest === 'function' ? campo.closest('tr') : null;
+                    if (!fila) {
+                        return;
+                    }
+
+                    if (interruptor.checked) {
+                        fila.removeAttribute('hidden');
+                    } else {
+                        fila.setAttribute('hidden', '');
+                    }
+                });
+            });
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         if (typeof window.jQuery === 'function') {
             // wp-color-picker sigue siendo un plugin de jQuery.
@@ -267,6 +328,7 @@
 
         const avisos = new AvisosSjb(config.textos);
         const peticiones = new PeticionesSjb(config, avisos);
+        new DependenciasSjb(config.dependencias);
         const prefijo = 'sjb_wp_cookies[';
 
         /**

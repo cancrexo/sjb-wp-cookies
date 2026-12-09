@@ -25,9 +25,9 @@ enum Posicion: string {
      */
     public function etiqueta(): string {
         return match ($this) {
-            self::ARRIBA => __('Arriba', 'sjb-wp-cookies'),
-            self::CENTRO => __('Centro', 'sjb-wp-cookies'),
-            self::ABAJO => __('Abajo', 'sjb-wp-cookies'),
+            self::ARRIBA => __('Barra arriba', 'sjb-wp-cookies'),
+            self::CENTRO => __('Ventana en el centro', 'sjb-wp-cookies'),
+            self::ABAJO => __('Barra abajo', 'sjb-wp-cookies'),
         };
     }
 }

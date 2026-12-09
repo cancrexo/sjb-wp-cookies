@@ -44,261 +44,257 @@ msgstr "Daniel \"Cancrexo\" Prol"
 msgid "Ajustes"
 msgstr "Settings"
 
-#: src/Admin.php:167
+#: src/Admin.php:170
 msgid "Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada página."
 msgstr "Empty: the example text shown in gray is used, in the language of each page."
 
-#: src/Admin.php:175
+#: src/Admin.php:206
 msgid "ID del contenedor"
 msgstr "Container ID"
 
-#: src/Admin.php:176
+#: src/Admin.php:207
 msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Format: GTM-XXXXXXX. Without a valid ID, Tag Manager is not loaded."
 
-#: src/Admin.php:181
-#: src/Admin.php:981
+#: src/Admin.php:212
+#: src/Admin.php:1070
 msgid "Página de la política de cookies"
 msgstr "Cookie policy page"
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:184
+#: src/Admin.php:215
 #, php-format
 msgid "El shortcode %s enlaza a esta página. Úsalo en el mensaje del banner."
 msgstr "The %s shortcode links to this page. Use it in the banner message."
 
-#: src/Admin.php:186
+#: src/Admin.php:217
 msgid "Con Polylang, elige la página en el idioma principal: en los demás idiomas se enlaza su traducción y, si no la tiene, esta."
 msgstr "With Polylang, choose the page in the default language: other languages link to its translation, or to this page if it has none."
 
-#: src/Admin.php:194
+#: src/Admin.php:225
 msgid "Versión de la política"
 msgstr "Policy version"
 
-#: src/Admin.php:195
+#: src/Admin.php:226
 msgid "Sube este número para volver a pedir el consentimiento a todos los visitantes."
 msgstr "Increase this number to ask all visitors for consent again."
 
-#: src/Admin.php:201
+#: src/Admin.php:232
 msgid "Duración de la elección (meses)"
 msgstr "Choice duration (months)"
 
-#: src/Admin.php:202
+#: src/Admin.php:233
 msgid "De 1 a 24 meses."
 msgstr "From 1 to 24 months."
 
-#: src/Admin.php:209
+#: src/Admin.php:240
 msgid "Carga diferida"
 msgstr "Deferred loading"
 
-#: src/Admin.php:216
+#: src/Admin.php:247
 msgid "Borrar los datos al desinstalar"
 msgstr "Delete data on uninstall"
 
-#: src/Admin.php:217
+#: src/Admin.php:248
 msgid "Si lo activas, al desinstalar el plugin se borran todos sus ajustes y textos, de todos los idiomas. Si no, se conservan por si lo vuelves a instalar. Las cookies que ya tienen los visitantes en su navegador no se pueden borrar: caducan solas."
 msgstr "If you turn this on, uninstalling the plugin deletes all of its settings and texts, for every language. If you leave it off, they are kept in case you install it again. Cookies already stored in visitors' browsers cannot be deleted: they expire on their own."
 
-#: src/Admin.php:224
+#: src/Admin.php:185
+#: src/Admin.php:255
 #: src/Enums/Categoria.php:29
 msgid "Necesarias"
 msgstr "Necessary"
 
-#: src/Admin.php:225
+#: src/Admin.php:256
 msgid "Siempre activa: el visitante no puede desactivarla."
 msgstr "Always active: the visitor cannot turn it off."
 
-#: src/Admin.php:230
+#: src/Admin.php:189
+#: src/Admin.php:269
 #: src/Enums/Categoria.php:30
 msgid "Analítica"
 msgstr "Analytics"
 
-#: src/Admin.php:231
+#: src/Admin.php:270
 msgid "Siempre se muestra en el banner: el visitante decide si la acepta."
 msgstr "Always shown in the banner: the visitor decides whether to accept it."
 
-#: src/Admin.php:236
+#: src/Admin.php:193
+#: src/Admin.php:283
 #: src/Enums/Categoria.php:31
 msgid "Marketing"
 msgstr "Marketing"
 
-#: src/Admin.php:237
+#: src/Admin.php:284
 msgid "Desactivada: las señales de anuncios quedan siempre denegadas."
 msgstr "Disabled: ad signals are always denied."
 
-#: src/Admin.php:242
+#: src/Admin.php:197
+#: src/Admin.php:298
 #: src/Enums/Categoria.php:32
 msgid "Preferencias"
 msgstr "Preferences"
 
-#: src/Admin.php:243
+#: src/Admin.php:299
 msgid "Desactivada: la señal de personalización queda siempre denegada."
 msgstr "Disabled: the personalization signal is always denied."
 
-#: src/Admin.php:248
+#: src/Admin.php:262
 msgid "Descripción de las necesarias"
 msgstr "Description of necessary cookies"
 
-#: src/Admin.php:254
+#: src/Admin.php:276
 msgid "Descripción de la analítica"
 msgstr "Description of analytics"
 
-#: src/Admin.php:260
+#: src/Admin.php:290
 msgid "Descripción del marketing"
 msgstr "Description of marketing"
 
-#: src/Admin.php:266
+#: src/Admin.php:305
 msgid "Descripción de las preferencias"
 msgstr "Description of preferences"
 
-#: src/Admin.php:274
+#: src/Admin.php:315
 msgid "Título"
 msgstr "Title"
 
-#: src/Admin.php:280
+#: src/Admin.php:322
 msgid "Mensaje"
 msgstr "Message"
 
 #. translators: 1: shortcode de la política de cookies, entre corchetes. 2: aviso de texto vacío.
-#: src/Admin.php:283
+#: src/Admin.php:325
 #, php-format
 msgid "Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD (Agencia Española de Protección de Datos) lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s"
 msgstr "Required: enter %1$s where you want the cookie policy link to appear. Without it, the banner does not link to the policy, and the AEPD (Spanish Data Protection Agency) requires it. Links, bold, italic, and line breaks are allowed. %2$s"
 
-#: src/Admin.php:291
+#: src/Admin.php:334
 msgid "Botón Aceptar"
 msgstr "Accept button"
 
-#: src/Admin.php:297
+#: src/Admin.php:341
 msgid "Botón Rechazar"
 msgstr "Reject button"
 
-#: src/Admin.php:303
+#: src/Admin.php:348
 msgid "Botón Configurar"
 msgstr "Customize button"
 
-#: src/Admin.php:309
+#: src/Admin.php:355
 msgid "Botón Guardar"
 msgstr "Save button"
 
-#: src/Admin.php:315
+#: src/Admin.php:362
 msgid "Color de acento"
 msgstr "Accent color"
 
-#: src/Admin.php:316
+#: src/Admin.php:363
 msgid "Vacío: color por defecto."
 msgstr "Empty: default color."
 
-#: src/Admin.php:321
-msgid "Posición"
-msgstr "Position"
-
-#: src/Admin.php:322
-msgid "Arriba y abajo son una barra. Centro es una ventana con un fondo semitransparente."
-msgstr "Top and bottom are a bar. Center is a window with a semi-transparent background."
-
-#: src/Admin.php:513
+#: src/Admin.php:583
 msgid "No tienes permiso para ver estos ajustes."
 msgstr "You do not have permission to view these settings."
 
-#: src/Admin.php:561
+#: src/Admin.php:631
 msgid "Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos."
 msgstr "You are viewing all languages. Choose a language in the top bar to edit the texts."
 
 #. translators: %s: nombre del idioma.
-#: src/Admin.php:575
+#: src/Admin.php:645
 #, php-format
 msgid "Textos del idioma: %s."
 msgstr "Texts for language: %s."
 
-#: src/Admin.php:672
+#: src/Admin.php:742
 msgid "— Ninguna —"
 msgstr "— None —"
 
-#: src/Admin.php:732
+#: src/Admin.php:802
 #: src/Textos.php:130
 msgid "Siempre activa"
 msgstr "Always active"
 
-#: src/Admin.php:763
+#: src/Admin.php:833
 msgid "GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin."
 msgstr "GTM4WP has the container enabled. Set the code placement to Off: this plugin loads the container."
 
-#: src/Admin.php:775
+#: src/Admin.php:845
 msgid "GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin."
 msgstr "GTM4WP has Consent Mode enabled. Turn it off: this plugin manages consent."
 
-#: src/Admin.php:783
+#: src/Admin.php:853
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr "Site Kit is active: check that it does not insert the Analytics or Tag Manager tags."
 
-#: src/Admin.php:833
+#: src/Admin.php:903
 msgid "Ver la pestaña Estado"
 msgstr "View the Status tab"
 
-#: src/Admin.php:874
+#: src/Admin.php:963
 msgid "Guardando…"
 msgstr "Saving…"
 
-#: src/Admin.php:875
+#: src/Admin.php:964
 msgid "No se ha podido conectar con el servidor."
 msgstr "Could not connect to the server."
 
-#: src/Admin.php:876
+#: src/Admin.php:965
 msgid "El servidor ha tardado demasiado en responder."
 msgstr "The server took too long to respond."
 
-#: src/Admin.php:877
+#: src/Admin.php:966
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr "You do not have permission to do this, or the session has expired. Reload the page."
 
-#: src/Admin.php:878
+#: src/Admin.php:967
 msgid "Se ha producido un error inesperado."
 msgstr "An unexpected error occurred."
 
-#: src/Admin.php:879
+#: src/Admin.php:968
 msgid "Cerrar"
 msgstr "Close"
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:882
+#: src/Admin.php:971
 #, php-format
 msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
 msgstr "The message does not include %s, so the banner will not link to the cookie policy, and the AEPD (Spanish Data Protection Agency) requires it. Save anyway?"
 
-#: src/Admin.php:917
+#: src/Admin.php:1006
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr "The container ID is not valid. Use the GTM-XXXXXXX format."
 
-#: src/Admin.php:964
+#: src/Admin.php:1053
 msgid "Contenedor"
 msgstr "Container"
 
-#: src/Admin.php:967
+#: src/Admin.php:1056
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr "There is no valid container. Tag Manager is not loaded until there is an ID in the format GTM-XXXXXXX."
 
-#: src/Admin.php:984
+#: src/Admin.php:1073
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr "There is no cookie policy page. The banner will not link to the policy: choose it on the General tab."
 
-#: src/Admin.php:1007
+#: src/Admin.php:1096
 msgid "Sin traducción: se enlaza la página original."
 msgstr "No translation: the original page is linked."
 
-#: src/Admin.php:1015
+#: src/Admin.php:1104
 msgid "Conflictos"
 msgstr "Conflicts"
 
-#: src/Admin.php:1017
+#: src/Admin.php:1106
 msgid "Sin conflictos detectados."
 msgstr "No conflicts detected."
 
-#: src/Admin.php:1027
+#: src/Admin.php:1116
 msgid "Recordatorio"
 msgstr "Reminder"
 
-#: src/Admin.php:1028
+#: src/Admin.php:1117
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr "The Tag Manager container must not contain Consent Mode or cookie banner tags: this plugin manages consent."
 
@@ -329,19 +325,6 @@ msgstr "Banner"
 #: src/Enums/Pestana.php:32
 msgid "Estado"
 msgstr "Status"
-
-#: src/Enums/Posicion.php:28
-msgid "Arriba"
-msgstr "Top"
-
-#: src/Enums/Posicion.php:29
-#: src/Enums/PosicionBoton.php:29
-msgid "Centro"
-msgstr "Center"
-
-#: src/Enums/Posicion.php:30
-msgid "Abajo"
-msgstr "Bottom"
 
 #: src/Enums/Retardo.php:27
 msgid "Cuando el navegador queda libre, tras cargar la página"
@@ -407,95 +390,128 @@ msgstr "Cookie policy"
 msgid "Configurar cookies"
 msgstr "Cookie settings"
 
-#: src/Admin.php:329
+#: src/Admin.php:181
+#: src/Admin.php:378
 msgid "Botón flotante"
 msgstr "Floating button"
 
-#: src/Admin.php:330
-msgid "Muestra abajo un botón redondo con un icono de cookie para que el visitante pueda cambiar su elección. Solo sale cuando ya ha elegido. Si ya tienes el enlace «Configurar cookies» en el pie o en el menú, no hace falta."
-msgstr "Shows a round button with a cookie icon at the bottom so the visitor can change their choice. It only appears after they have already chosen. If you already have the \"Cookie settings\" link in the footer or the menu, you do not need it."
-
-#: src/Admin.php:335
+#: src/Admin.php:385
 msgid "Posición del botón flotante"
 msgstr "Floating button position"
-
-#: src/Admin.php:336
-msgid "Izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat."
-msgstr "Left by default: the WhatsApp or chat button is usually on the right."
-
-#: src/Enums/PosicionBoton.php:28
-msgid "Izquierda"
-msgstr "Left"
-
-#: src/Enums/PosicionBoton.php:30
-msgid "Derecha"
-msgstr "Right"
 
 #: src/Textos.php:122
 msgid "Google Analytics mide las visitas para saber cómo se usa el sitio."
 msgstr "Google Analytics measures visits to understand how the site is used."
 
-#: src/Admin.php:791
+#: src/Admin.php:861
 msgid "WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos."
 msgstr "WooCommerce is active and the theme is not The7. The store events of this plugin are designed for The7 templates: check that product lists, the product page, the cart and the checkout send the events correctly."
 
-#: src/Admin.php:827
+#: src/Admin.php:897
 msgid "SJB WP Cookies ha detectado avisos de configuración."
 msgstr "SJB WP Cookies has detected configuration warnings."
 
-#: src/Admin.php:974
+#: src/Admin.php:1063
 msgid "Contenedor de Tag Manager para importar"
 msgstr "Tag Manager container to import"
 
-#: src/Admin.php:1047
+#: src/Admin.php:1136
 msgid "¿Qué tipo de web es?"
 msgstr "What kind of site is this?"
 
-#: src/Admin.php:1050
+#: src/Admin.php:1139
 msgid "Tienda"
 msgstr "Store"
 
-#: src/Admin.php:1053
+#: src/Admin.php:1142
 msgid "WordPress (sin tienda)"
 msgstr "WordPress (without a store)"
 
-#: src/Admin.php:1056
+#: src/Admin.php:1145
 msgid "ID de Analytics (opcional)"
 msgstr "Analytics ID (optional)"
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1066
+#: src/Admin.php:1155
 #, php-format
 msgid "Formato %1$s. Si lo dejas vacío, el JSON se descarga con %1$s y se escribe después en la variable «ID Analytics» de Tag Manager. El ID no se guarda en el plugin."
 msgstr "Format %1$s. If you leave it empty, the JSON is downloaded with %1$s and you enter it later in the Tag Manager variable \"ID Analytics\". The ID is not saved in the plugin."
 
-#: src/Admin.php:1070
+#: src/Admin.php:1159
 msgid "Descargar JSON"
 msgstr "Download JSON"
 
-#: src/Admin.php:1072
+#: src/Admin.php:1161
 msgid "En Tag Manager, Administrador → Importar contenedor → elige el fichero → «Sobrescribir»."
 msgstr "In Tag Manager, Admin → Import Container → choose the file → \"Overwrite\"."
 
-#: src/Admin.php:1089
+#: src/Admin.php:1178
 msgid "No tienes permiso para descargar el contenedor."
 msgstr "You do not have permission to download the container."
 
-#: src/Admin.php:1101
+#: src/Admin.php:1190
 msgid "El tipo de web no es válido."
 msgstr "The site type is not valid."
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1061
-#: src/Admin.php:1120
+#: src/Admin.php:1150
+#: src/Admin.php:1209
 #, php-format
 msgid "El ID de Analytics no es válido. Usa el formato %s."
 msgstr "The Analytics ID is not valid. Use the %s format."
 
-#: src/Admin.php:1123
+#: src/Admin.php:1212
 msgid "Volver a la pestaña Estado"
 msgstr "Back to the Status tab"
 
-#: src/Admin.php:1133
+#: src/Admin.php:1222
 msgid "No se ha podido leer el contenedor de Tag Manager."
 msgstr "Could not read the Tag Manager container."
+
+#: src/Admin.php:173
+msgid "Textos del aviso"
+msgstr "Banner texts"
+
+#: src/Admin.php:177
+msgid "Aspecto del aviso"
+msgstr "Banner appearance"
+
+#: src/Admin.php:369
+msgid "Posición del aviso"
+msgstr "Banner position"
+
+#: src/Admin.php:370
+msgid "Barra arriba o abajo: la página sigue visible. Ventana en el centro: con un fondo semitransparente."
+msgstr "Top or bottom bar: the page stays visible. Window in the center: with a semi-transparent background."
+
+#: src/Admin.php:386
+msgid "Abajo a la izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat."
+msgstr "Bottom left by default: the WhatsApp or chat button is usually on the right."
+
+#: src/Enums/Posicion.php:28
+msgid "Barra arriba"
+msgstr "Top bar"
+
+#: src/Enums/Posicion.php:29
+msgid "Ventana en el centro"
+msgstr "Window in the center"
+
+#: src/Enums/Posicion.php:30
+msgid "Barra abajo"
+msgstr "Bottom bar"
+
+#: src/Enums/PosicionBoton.php:28
+msgid "Abajo a la izquierda"
+msgstr "Bottom left"
+
+#: src/Enums/PosicionBoton.php:29
+msgid "Abajo en el centro"
+msgstr "Bottom center"
+
+#: src/Enums/PosicionBoton.php:30
+msgid "Abajo a la derecha"
+msgstr "Bottom right"
+
+#: src/Admin.php:379
+msgid "Muestra abajo un botón redondo con un icono de cookie para que el visitante pueda cambiar su elección. Solo sale cuando ya ha elegido. Si ya tienes el enlace «Configurar cookies» en el pie o en el menú, no hace falta."
+msgstr "Shows a round button with a cookie icon at the bottom so the visitor can change their choice. It only appears after they have already chosen. If you already have the \"Cookie settings\" link in the footer or the menu, you do not need it."
