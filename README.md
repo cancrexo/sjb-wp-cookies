@@ -153,7 +153,8 @@ PHP no lee esta cookie. Así la página se puede cachear: la decisión se toma e
 Este plugin no redacta la política de cookies: cada web tiene la suya, en la página que se elige en la pestaña General. Antes de dar una web por migrada, comprueba que su texto cumple esta lista.
 
 - [ ] **Google Analytics, nombrado.** Dice que las cookies de analítica las pone Google Analytics (Google), no solo «cookies de analítica». El banner también lo dice.
-- [ ] **Cookies de Analytics y su duración.** Aparecen `_ga` y `_ga_…` (2 años), `_gid` (24 horas) y `_gat…` (1 minuto). Son datos de Google: comprueba en su documentación que siguen siendo esos antes de publicar. Las de anuncios (`_gcl_…`) solo se mencionan si en esa web está activado «Marketing».
+- [ ] **Cookies de Analytics y su duración.** Aparecen `_ga` y `_ga_…` (2 años), y `_gid` solo si aparece en la lista de cookies del navegador. Son datos de Google: comprueba en su documentación que siguen siendo esos antes de publicar. Las de anuncios (`_gcl_…`) solo se mencionan si en esa web está activado «Marketing».
+- [ ] **Tabla sacada del navegador.** La tabla de cookies de la política debe salir de la lista real del navegador, como se explica en [Tabla de cookies de la política, con ayuda de una IA](#tabla-de-cookies-de-la-política-con-ayuda-de-una-ia).
 - [ ] **La cookie del propio plugin.** Aparece `sjb_wp_cookies`: guarda lo que ha elegido el visitante, es técnica y dura, por defecto, 12 meses (360 días, porque cada mes cuenta como 30).
 - [ ] **Cómo cambiar de opinión.** Explica que se hace con el botón flotante o con el enlace «Configurar cookies», y que al rechazar se borran las cookies de Google que ya tuviera el visitante.
 - [ ] **Nada del plugin anterior.** Sin menciones a su banner ni a sus cookies (por ejemplo `moove_gdpr_popup`).
@@ -161,6 +162,95 @@ Este plugin no redacta la política de cookies: cada web tiene la suya, en la p�
 - [ ] **Fecha de última actualización,** al día.
 
 Esta lista es orientativa y no sustituye el asesoramiento legal: si la política la redacta un abogado, pásale estos puntos.
+
+## Tabla de cookies de la política, con ayuda de una IA
+
+La tabla de cookies de la política no la genera este plugin: solo conoce sus cookies, las de Google, las de WooCommerce y las de Polylang; no las del tema ni las de otros plugins, así que cada web la pide a una IA. Una IA a la que solo se le da la dirección de la web no ve las cookies reales (las pone el navegador al aceptar el banner y al navegar), así que hay que darle la lista de cookies del navegador y pedirle que no invente ninguna. El resultado hay que revisarlo, y no sustituye el asesoramiento legal.
+
+Para sacar la lista de cookies del navegador:
+
+1. Abre una ventana de incógnito nueva y entra en la web.
+2. En el banner, pulsa **Aceptar**, para que se instalen todas.
+3. Navega como un visitante: la portada, un listado, una ficha y, si hay tienda, añade un producto al carrito, abre el carrito y la página de finalizar compra.
+4. Pulsa F12. En Chrome, la pestaña **Aplicación** (en inglés, **Application**), **Almacenamiento → Cookies** y la web. En Firefox, la pestaña **Almacenamiento** (en inglés, **Storage**) y **Cookies**.
+5. Selecciona todas las filas de la tabla, cópialas (Ctrl+C) y guárdalas en un texto. Las columnas que interesan son el nombre, el dominio, la caducidad y el valor.
+6. Repite con otras páginas si la web tiene más funciones, por ejemplo un mapa o un vídeo.
+
+Pega este texto en la IA. Los huecos entre corchetes se sustituyen por la dirección de la web, por la lista que acabas de guardar y por el ejemplo de tabla de abajo.
+
+```text
+Eres un asistente que ayuda a redactar la tabla de cookies de la política de cookies de una web española.
+
+Datos:
+- Dirección de la web: [PEGAR AQUÍ LA URL]
+- La web usa el plugin de cookies SJB WP Cookies, con estas categorías: Necesarias, Preferencias, Analítica y Marketing.
+- Lista de cookies que he sacado del navegador (nombre, dominio, caducidad y valor): [PEGAR AQUÍ LA LISTA]
+
+Tarea: clasifica cada cookie de mi lista y devuélveme una tabla HTML con el mismo formato y estilo de texto que este ejemplo: [PEGAR AQUÍ EL EJEMPLO DE TABLA]
+
+Reglas:
+1. Usa solo las cookies de mi lista. No inventes ni añadas ninguna. Si no reconoces una cookie, ponla en un grupo «Sin clasificar» y dímelo al final.
+2. Agrupa por categoría, en este orden: Necesarias, Preferencias, Analítica y Marketing. Cada grupo lleva una fila de cabecera con el nombre de la categoría y una frase sobre el consentimiento: Necesarias, «No necesitan tu consentimiento»; Preferencias, «Según el caso, pueden no necesitar tu consentimiento»; Analítica y Marketing, «Necesitan tu consentimiento». No pongas grupos vacíos.
+3. Columnas: Cookie, Proveedor y gestión, Finalidad y Duración.
+4. Proveedor y gestión: empieza por «Propia» o «De terceros», dice qué plugin, tema o servicio la pone y en qué dominio se almacena.
+5. Finalidad: empieza por el tipo (Técnica, Preferencias, Analítica o Publicidad), explica en lenguaje claro qué hace y termina diciendo cuándo se instala.
+6. Duración: la que figura en mi lista, escrita en español (sesión, días, meses o años).
+7. Si dudas de la finalidad o de la duración de alguna cookie, no la inventes: dímelo en una lista aparte, después de la tabla.
+8. Entrégame solo el código HTML de la tabla y, después, la lista de dudas.
+```
+
+Este es el ejemplo de tabla. Se pega tal cual en el hueco del prompt: la IA lo usa como modelo de formato y de estilo.
+
+```html
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Cookie</th>
+      <th scope="col">Proveedor y gestión</th>
+      <th scope="col">Finalidad</th>
+      <th scope="col">Duración</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th colspan="4" scope="colgroup">Necesarias · No necesitan tu consentimiento</th>
+    </tr>
+    <tr>
+      <td><code>sjb_wp_cookies</code></td>
+      <td>Propia. Banner de cookies de esta web. Se almacena bajo el dominio ejemplo.com.</td>
+      <td>Técnica: guarda lo que has elegido en el banner para no volver a preguntarte. Se instala al elegir una opción en el banner.</td>
+      <td>12 meses</td>
+    </tr>
+    <tr>
+      <td><code>woocommerce_items_in_cart</code></td>
+      <td>Propia. Tienda de esta web (WooCommerce). Se almacena bajo el dominio ejemplo.com.</td>
+      <td>Técnica: indica si hay productos en el carrito (valor 1) para mostrar el contador y mantener su contenido. Se instala al añadir un producto al carrito.</td>
+      <td>Sesión</td>
+    </tr>
+    <tr>
+      <th colspan="4" scope="colgroup">Analítica · Necesitan tu consentimiento</th>
+    </tr>
+    <tr>
+      <td><code>_ga</code></td>
+      <td>De terceros. Google Analytics (Google). Se almacena bajo el dominio ejemplo.com, pero la gestiona Google.</td>
+      <td>Analítica: distingue a los visitantes para contar las visitas y saber cómo se usa la web. Solo se instala si aceptas la analítica.</td>
+      <td>2 años</td>
+    </tr>
+    <tr>
+      <td><code>_ga_…</code></td>
+      <td>De terceros. Google Analytics (Google). Se almacena bajo el dominio ejemplo.com, pero la gestiona Google.</td>
+      <td>Analítica: mantiene el estado de la sesión de visita en Google Analytics. Solo se instala si aceptas la analítica.</td>
+      <td>2 años</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+Antes de publicar la tabla:
+
+- La IA puede equivocarse o confundir cookies parecidas: revisa cada fila contra la lista del navegador.
+- Las cookies de terceros cambian con el tiempo, y las de Google conviene contrastarlas con su documentación antes de publicar.
+- La lista del navegador también sirve para la lista de comprobación de [Texto de la política de cookies](#texto-de-la-política-de-cookies): nada del plugin anterior ni de servicios que ya no se usen.
 
 ## Google Analytics 4
 
@@ -268,7 +358,7 @@ En las pruebas, el clic en un producto (`select_item`) y quitar del mini-carrito
 
 - [ ] Desactivar (sin borrar) el plugin de cookies anterior. Quitar el código de Tag Manager si está pegado a mano. En una web sin tienda, desactivar GTM4WP si lo usa. En una tienda, desinstalar GTM4WP antes de activar este plugin.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
-- [ ] Revisar el texto de la política de cookies con la lista de [Texto de la política de cookies](#texto-de-la-política-de-cookies).
+- [ ] Revisar el texto de la política de cookies con la lista de [Texto de la política de cookies](#texto-de-la-política-de-cookies). La tabla de cookies se genera con [Tabla de cookies de la política, con ayuda de una IA](#tabla-de-cookies-de-la-política-con-ayuda-de-una-ia).
 - [ ] Web sin tienda: en Tag Manager, importar `gtm/base.json` con Sobrescribir, o el JSON descargado desde Estado con la opción «WordPress (sin tienda)». Poner el `G-…` en la variable «ID Analytics» si el fichero aún trae `G-XXXXXXXXXX`, y publicar. El contenedor queda sin etiquetas de Consent Mode ni de banner.
 - [ ] Tienda: desinstalar GTM4WP, activar el plugin con el `GTM-…`, descargar el JSON de tienda desde Estado (o usar `gtm/tienda.json`) e importarlo con Sobrescribir después de exportar una copia de seguridad, poner el `G-…` en «ID Analytics» si no se puso al descargar, publicar, y pasar las pruebas de [Comprobar los eventos de una tienda](#comprobar-los-eventos-de-una-tienda), incluida una compra de prueba con DebugView.
 - [ ] Pasar estas pruebas:
