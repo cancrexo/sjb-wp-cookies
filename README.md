@@ -295,8 +295,8 @@ Los eventos se anotan en el dataLayer: la lista de la página que Tag Manager le
 | `view_item_list` | Al ver un listado de productos: la tienda, una categoría, relacionados, «También te recomendamos» o ventas cruzadas. |
 | `select_item` | Al hacer clic en un producto de un listado. |
 | `view_item` | Al abrir la ficha de un producto. |
-| `add_to_cart` | Al añadir un producto al carrito. |
-| `remove_from_cart` | Al quitar un producto del carrito clásico o del mini-carrito. |
+| `add_to_cart` | Al añadir un producto al carrito. En el carrito de bloques, también al subir la cantidad. |
+| `remove_from_cart` | Al quitar un producto del carrito clásico, del mini-carrito o del carrito de bloques. En el de bloques, también al bajar la cantidad. |
 | `view_cart` | Al abrir la página del carrito, si tiene productos. |
 | `begin_checkout` | Al abrir la página de finalizar compra, si el carrito tiene productos. No sale en la página de pedido recibido ni al pagar un pedido ya hecho. |
 | `add_shipping_info` | En finalizar compra, al elegir el envío, o al pulsar «Realizar pedido» si no se había cambiado. Una vez en cada carga de esa página. |
@@ -305,7 +305,7 @@ Los eventos se anotan en el dataLayer: la lista de la página que Tag Manager le
 
 Esos eventos solo se envían a Analytics si la analítica está permitida.
 
-> El carrito de bloques de WooCommerce solo envía `view_cart`. Quitar productos y cambiar cantidades en ese carrito no se mide. Se recomienda el carrito clásico.
+> En el carrito de bloques, quitar un producto o bajar su cantidad envía `remove_from_cart`, y subirla envía `add_to_cart`. En los dos casos la cantidad del evento es la diferencia. Se detecta solo, sin ningún ajuste. No cubre el mini-carrito de bloques ni la página de finalizar compra de bloques. Un cambio que no haya hecho el visitante en esta página (otra pestaña, o un producto agotado que WooCommerce quita solo) puede enviar un evento igual.
 
 ## Cómo comprobar que funciona
 

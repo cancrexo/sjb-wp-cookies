@@ -1,6 +1,7 @@
 /**
  * Eventos de tienda en el navegador: select_item, add_to_cart por AJAX,
  * remove_from_cart al quitar del carrito clásico o del mini-carrito,
+ * remove_from_cart y add_to_cart al cambiar cantidades en el carrito de bloques,
  * y add_shipping_info y add_payment_info en la página de finalizar compra.
  *
  * @package sjb-wp-cookies
@@ -30,8 +31,8 @@
     /**
      * Mira el enlace pulsado y, si está en el mapa, escribe select_item.
      * Recoge el add_to_cart que WooCommerce devuelve por AJAX, el
-     * remove_from_cart que viaja en el enlace de quitar, y los pasos de
-     * envío y pago de la caja.
+     * remove_from_cart que viaja en el enlace de quitar, los cambios de
+     * cantidad del carrito de bloques y los pasos de envío y pago de la caja.
      */
     class EventosTiendaSjb {
         /**
@@ -79,6 +80,10 @@
                     });
                 }
             }
+
+            /** @type {Map<string, number>|null} Cantidad de cada línea al terminar de cargar. */
+            this.cantidadesBloques = null;
+            this.vigilarCarritoDeBloques();
         }
 
         /**
@@ -324,6 +329,198 @@
         alEnviarPedido() {
             this.enviarPasoCaja('envio');
             this.enviarPasoCaja('pago');
+        }
+
+        /**
+         * Vigila el carrito de bloques (almacén wc/store/cart).
+         *
+         * Solo si el servidor pasó el mapa, el bloque está en la página y
+         * existe el almacén. Si wp.data aún no está, reintenta unas pocas
+         * veces y desiste en silencio. La línea de partida se toma cuando el
+         * carrito termina de cargar: abrir la página no escribe ningún evento.
+         */
+        vigilarCarritoDeBloques() {
+            try {
+                const mapa = window.sjbTiendaCarritoBloques;
+                if (!mapa || typeof mapa !== 'object' || Array.isArray(mapa)) {
+                    return;
+                }
+                if (!document.querySelector('.wp-block-woocommerce-cart')) {
+                    return;
+                }
+
+                // Primer intento al momento y hasta 8 reintentos, cada 100 ms.
+                let quedan = 8;
+
+                const partir = (tienda) => {
+                    if (typeof tienda.isResolving === 'function' && tienda.isResolving('getCartData')) {
+                        return false;
+                    }
+                    if (typeof tienda.hasFinishedResolution !== 'function' || !tienda.hasFinishedResolution('getCartData')) {
+                        return false;
+                    }
+                    const datos = tienda.getCartData();
+                    if (!datos || !Array.isArray(datos.items)) {
+                        return false;
+                    }
+
+                    const cantidades = new Map();
+                    datos.items.forEach((linea) => {
+                        if (!linea || typeof linea.key !== 'string' || linea.key === '') {
+                            return;
+                        }
+                        const cantidad = Number(linea.quantity);
+                        cantidades.set(linea.key, Number.isFinite(cantidad) ? cantidad : 0);
+                    });
+                    this.cantidadesBloques = cantidades;
+                    return true;
+                };
+
+                let vigilando = false;
+                const vigilar = () => {
+                    if (vigilando || typeof window.wp?.data?.subscribe !== 'function') {
+                        return;
+                    }
+                    vigilando = true;
+                    window.wp.data.subscribe(() => {
+                        this.compararCarrito();
+                    });
+                };
+
+                const buscar = () => {
+                    try {
+                        const tienda = window.wp?.data?.select?.('wc/store/cart');
+                        const sirve = Boolean(
+                            tienda
+                            && typeof tienda.getCartData === 'function'
+                            && typeof tienda.hasFinishedResolution === 'function'
+                            && typeof window.wp?.data?.subscribe === 'function'
+                        );
+                        if (!sirve) {
+                            if (quedan > 0) {
+                                quedan -= 1;
+                                window.setTimeout(buscar, 100);
+                            }
+                            return;
+                        }
+
+                        if (partir(tienda)) {
+                            vigilar();
+                            return;
+                        }
+
+                        // Sigue en escucha hasta el primer carrito ya cargado.
+                        // Después no vuelve a tomar la línea de partida.
+                        let enEspera = true;
+                        window.wp.data.subscribe(() => {
+                            try {
+                                if (!enEspera) {
+                                    return;
+                                }
+                                const actual = window.wp?.data?.select?.('wc/store/cart');
+                                if (!actual || typeof actual.getCartData !== 'function' || !partir(actual)) {
+                                    return;
+                                }
+                                enEspera = false;
+                                vigilar();
+                            } catch (error) {
+                                // Un fallo del almacén no debe romper la página ni escribir en la consola.
+                            }
+                        });
+                    } catch (error) {
+                        // Un fallo del almacén no debe romper la página ni escribir en la consola.
+                    }
+                };
+
+                buscar();
+            } catch (error) {
+                // Un fallo del almacén no debe romper la página ni escribir en la consola.
+            }
+        }
+
+        /**
+         * Compara el carrito de bloques con la línea de partida.
+         *
+         * Una línea que desaparece o baja de cantidad es remove_from_cart por
+         * la diferencia; una que sube es add_to_cart por la diferencia. Las
+         * claves que no estén en el mapa del servidor se ignoran. Si el
+         * almacén está cargando, no compara y no mueve la línea de partida.
+         */
+        compararCarrito() {
+            try {
+                if (!(this.cantidadesBloques instanceof Map)) {
+                    return;
+                }
+
+                const tienda = window.wp?.data?.select?.('wc/store/cart');
+                if (!tienda || typeof tienda.getCartData !== 'function') {
+                    return;
+                }
+                if (typeof tienda.isResolving === 'function' && tienda.isResolving('getCartData')) {
+                    return;
+                }
+                if (typeof tienda.hasFinishedResolution === 'function' && !tienda.hasFinishedResolution('getCartData')) {
+                    return;
+                }
+
+                const datos = tienda.getCartData();
+                if (!datos || !Array.isArray(datos.items)) {
+                    return;
+                }
+
+                const actual = new Map();
+                datos.items.forEach((linea) => {
+                    if (!linea || typeof linea.key !== 'string' || linea.key === '') {
+                        return;
+                    }
+                    const cantidad = Number(linea.quantity);
+                    actual.set(linea.key, Number.isFinite(cantidad) ? cantidad : 0);
+                });
+
+                const mapa = window.sjbTiendaCarritoBloques;
+                const items = mapa && typeof mapa === 'object' && mapa.items && typeof mapa.items === 'object'
+                    ? mapa.items
+                    : null;
+                const moneda = mapa && typeof mapa.currency === 'string' ? mapa.currency : '';
+
+                const emitir = (evento, clave, diferencia) => {
+                    if (!items) {
+                        return;
+                    }
+                    const item = items[clave];
+                    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+                        return;
+                    }
+                    const precio = Number(item.price);
+                    if (!Number.isFinite(precio)) {
+                        return;
+                    }
+                    // El mismo redondeo a 2 decimales que eventoCarrito() en PHP.
+                    this.empujar(evento, {
+                        currency: moneda,
+                        value: Math.round(precio * diferencia * 100) / 100,
+                        items: [Object.assign({}, item, { quantity: diferencia })],
+                    });
+                };
+
+                this.cantidadesBloques.forEach((cantidadAntes, clave) => {
+                    const cantidadAhora = actual.has(clave) ? actual.get(clave) : 0;
+                    if (cantidadAhora < cantidadAntes) {
+                        emitir('remove_from_cart', clave, cantidadAntes - cantidadAhora);
+                    }
+                });
+
+                actual.forEach((cantidadAhora, clave) => {
+                    const cantidadAntes = this.cantidadesBloques.has(clave) ? this.cantidadesBloques.get(clave) : 0;
+                    if (cantidadAhora > cantidadAntes) {
+                        emitir('add_to_cart', clave, cantidadAhora - cantidadAntes);
+                    }
+                });
+
+                this.cantidadesBloques = actual;
+            } catch (error) {
+                // Un fallo del almacén no debe romper la página ni escribir en la consola.
+            }
         }
     }
 

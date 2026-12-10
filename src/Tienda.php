@@ -96,10 +96,12 @@ class Tienda {
      * El pie llega cuando ya se han pintado todos los listados de la página.
      * add_to_cart lo decide WooCommerce: en AJAX viaja en los fragmentos y, si no,
      * se guarda en la sesión y lo escribe el pie de esta página o de la siguiente.
-     * remove_from_cart lo decide el navegador: los datos van en el enlace de quitar.
+     * remove_from_cart lo decide el navegador: en el carrito clásico los datos van
+     * en el enlace de quitar; en el de bloques, el script compara el almacén.
      * view_cart y begin_checkout se escriben en el pie, con el carrito ya cargado
      * en el servidor. En begin_checkout esos datos pasan al script para
-     * add_shipping_info y add_payment_info.
+     * add_shipping_info y add_payment_info. En el carrito de bloques, el mapa
+     * por clave de línea pasa al script para quitar y cambiar cantidades.
      * purchase se escribe al mostrarse el pedido recibido, una sola vez por pedido.
      */
     protected function inicializar(): void {
@@ -376,9 +378,14 @@ class Tienda {
      * aparece si hay cupones aplicados. Sin carrito o sin productos válidos
      * devuelve un array vacío.
      *
+     * Con $conClaves, items queda indexado por la clave de cada línea (la misma
+     * de WC()->cart->get_cart()). Sin él, items es la lista de siempre, en el
+     * mismo orden y con los mismos valores.
+     *
+     * @param bool $conClaves Indexar items por la clave de la línea del carrito.
      * @return array<string, mixed>
      */
-    private function eventoDelCarrito(): array {
+    private function eventoDelCarrito(bool $conClaves = false): array {
         if (!function_exists('WC') || !WC()->cart) {
             return [];
         }
@@ -387,7 +394,7 @@ class Tienda {
         $items = [];
         $total = 0;
 
-        foreach ($carrito->get_cart() as $linea) {
+        foreach ($carrito->get_cart() as $clave => $linea) {
             if (!is_array($linea)) {
                 continue;
             }
@@ -408,7 +415,11 @@ class Tienda {
             }
 
             $item = $this->itemCarrito($producto, $cantidad, $variacion);
-            $items[] = $item;
+            if ($conClaves) {
+                $items[$clave] = $item;
+            } else {
+                $items[] = $item;
+            }
             $total += $item['price'] * $linea['quantity'];
         }
 
@@ -438,7 +449,9 @@ class Tienda {
      * del tema. No escribe en pedido recibido, al pagar un pedido, ni si el
      * carrito no tiene productos. En begin_checkout, antes de imprimir, pasa
      * los mismos datos al script (window.sjbTiendaCarrito) para add_shipping_info
-     * y add_payment_info. En view_cart no pasa nada.
+     * y add_payment_info. En el carrito de bloques pasa el mapa por clave de
+     * línea (window.sjbTiendaCarritoBloques). El view_cart impreso sigue siendo
+     * la lista sin claves.
      */
     public function emitirCarrito(): void {
         if (!function_exists('WC') || !WC()->cart) {
@@ -460,6 +473,29 @@ class Tienda {
 
         if ($evento === 'begin_checkout') {
             $this->pasarAlScript('sjbTiendaCarrito', $ecommerce);
+        }
+
+        // Solo la página del carrito cuando esa página usa el bloque. El evento
+        // impreso sale de la llamada de arriba, sin claves.
+        if ($evento === 'view_cart') {
+            $esBloques = false;
+            if (class_exists(\Automattic\WooCommerce\Blocks\Utils\CartCheckoutUtils::class)) {
+                $esBloques = \Automattic\WooCommerce\Blocks\Utils\CartCheckoutUtils::is_cart_block_default();
+            } elseif (function_exists('has_block') && function_exists('wc_get_page_id')) {
+                $idPagina = (int) wc_get_page_id('cart');
+                $esBloques = $idPagina > 0 && has_block('woocommerce/cart', $idPagina);
+            }
+
+            if ($esBloques) {
+                $mapa = $this->eventoDelCarrito(true);
+                $items = $mapa['items'] ?? null;
+                if (is_array($items) && $items !== []) {
+                    $this->pasarAlScript('sjbTiendaCarritoBloques', [
+                        'currency' => $mapa['currency'],
+                        'items' => $items,
+                    ]);
+                }
+            }
         }
 
         $this->imprimir($evento, $ecommerce);

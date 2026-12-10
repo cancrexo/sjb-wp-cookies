@@ -7,6 +7,10 @@ y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Añadido
+
+- En el carrito de bloques de WooCommerce, al quitar un producto o cambiar su cantidad se envían `remove_from_cart` y `add_to_cart` (por la diferencia de cantidad). Se detecta solo, sin ningún ajuste.
+
 ### Cambiado
 
 - La pantalla de ajustes del banner y de las categorías se ordena en secciones. «Posición» pasa a «Posición del aviso», con opciones más claras (barra arriba, ventana en el centro y barra abajo). Las descripciones de las categorías van junto a cada categoría y las de Marketing y Preferencias, igual que la posición del botón flotante, solo se ven cuando su interruptor está activado. Las posiciones del botón flotante se llaman «Abajo a la izquierda», «Abajo en el centro» y «Abajo a la derecha» (no cambia dónde sale ni lo ya guardado).
