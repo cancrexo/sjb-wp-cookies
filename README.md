@@ -1,6 +1,6 @@
 # SJB WP Cookies
 
-Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.2.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
+Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.3.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
 
 ## Qué hace
 

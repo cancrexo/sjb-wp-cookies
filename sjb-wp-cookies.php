@@ -3,7 +3,7 @@
  * Plugin Name: SJB WP Cookies
  * Plugin URI: https://www.sjbdixital.es
  * Description: Banner de cookies propio, Consent Mode v2 y carga condicional de Google Tag Manager.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: Daniel "Cancrexo" Prol
  * Author URI: https://www.sjbdixital.es
  * Requires at least: 6.0

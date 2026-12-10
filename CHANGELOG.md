@@ -5,11 +5,12 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.3.0] - 2026-12-10
 
 ### Añadido
 
 - En el carrito de bloques de WooCommerce, al quitar un producto o cambiar su cantidad se envían `remove_from_cart` y `add_to_cart` (por la diferencia de cantidad). Se detecta solo, sin ningún ajuste.
+- En el README, la sección «Tabla de cookies de la política, con ayuda de una IA» explica cómo sacar la tabla de cookies de la política: copiar la lista real de cookies del navegador, un prompt modelo y una tabla de ejemplo con las columnas Cookie, Proveedor y gestión, Finalidad y Duración.
 
 ### Cambiado
 
