@@ -9,8 +9,9 @@ y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
-- La barra de arriba y de abajo tiene el aspecto del aviso de la referencia: fondo oscuro, texto blanco de 14px en negrita, botones Aceptar y Rechazar azules en forma de píldora y Configurar con contorno; en ordenador, texto y botones en una fila centrada; en móvil, uno debajo de otro y centrados; el título queda oculto a la vista (sigue para lectores de pantalla).
+- La barra de arriba y de abajo cambia de aspecto: fondo oscuro, texto blanco de 14px en negrita, botones Aceptar y Rechazar azules en forma de píldora y Configurar con contorno; en ordenador, texto y botones en una fila centrada; en móvil, uno debajo de otro y centrados; el título queda oculto a la vista (sigue para lectores de pantalla).
 - El color de acento por defecto pasa de #2271b1 a #0c4da2.
+- El fondo que oscurece la página detrás de la ventana de configuración es más oscuro.
 
 ### Eliminado
 

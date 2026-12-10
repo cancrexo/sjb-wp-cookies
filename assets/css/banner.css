@@ -361,7 +361,7 @@ a.sjb-cookies-ajustes:focus-visible,
 }
 
 .sjb-cookies-configuracion::backdrop {
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.7);
 }
 
 .sjb-cookies-configuracion .sjb-cookies-categoria {
