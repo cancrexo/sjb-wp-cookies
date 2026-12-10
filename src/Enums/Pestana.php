@@ -17,8 +17,8 @@ defined('ABSPATH') || exit;
  */
 enum Pestana: string {
     case GENERAL = 'general';
-    case CATEGORIAS = 'categorias';
     case BANNER = 'banner';
+    case CATEGORIAS = 'categorias';
     case ESTADO = 'estado';
 
     /**
@@ -27,8 +27,8 @@ enum Pestana: string {
     public function etiqueta(): string {
         return match ($this) {
             self::GENERAL => __('General', 'sjb-wp-cookies'),
-            self::CATEGORIAS => __('Categorías', 'sjb-wp-cookies'),
             self::BANNER => __('Banner', 'sjb-wp-cookies'),
+            self::CATEGORIAS => __('Categorías', 'sjb-wp-cookies'),
             self::ESTADO => __('Estado', 'sjb-wp-cookies'),
         };
     }

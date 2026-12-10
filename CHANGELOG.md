@@ -7,8 +7,13 @@ y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
 ## [1.4.0] - 2026-12-10
 
+### Añadido
+
+- En la pestaña Banner, sección nueva «Textos de la ventana de configuración», para cambiar el título de la ventana y los textos «Aceptar todo», «Rechazar todo» y «Siempre activa»; «Guardar» se mueve a esa sección.
+
 ### Cambiado
 
+- La pestaña Banner va delante de Categorías.
 - La barra de arriba y de abajo cambia de aspecto: fondo oscuro, texto blanco de 14px en negrita, botones Aceptar y Rechazar azules en forma de píldora y Configurar con contorno; en ordenador, texto y botones en una fila centrada; en móvil, uno debajo de otro y centrados; el título queda oculto a la vista (sigue para lectores de pantalla).
 - El color de acento por defecto pasa de #2271b1 a #0c4da2.
 - El fondo que oscurece la página detrás de la ventana de configuración es más oscuro.

@@ -27,7 +27,7 @@ Si Site Kit está activo, la pestaña Estado avisa de que compruebes que no inse
 
 ## Configuración del plugin
 
-La pantalla está en **Ajustes → SJB WP Cookies** (`options-general.php?page=sjb-wp-cookies`). Tiene cuatro pestañas: General, Categorías, Banner y Estado. Cada pestaña (salvo Estado) es un formulario. Al guardar, la página no se recarga; si el JavaScript fallara, el formulario se envía a la manera antigua de WordPress.
+La pantalla está en **Ajustes → SJB WP Cookies** (`options-general.php?page=sjb-wp-cookies`). Tiene cuatro pestañas: General, Banner, Categorías y Estado. Cada pestaña (salvo Estado) es un formulario. Al guardar, la página no se recarga; si el JavaScript fallara, el formulario se envía a la manera antigua de WordPress.
 
 Un campo de texto vacío no se rellena solo: en gris se ve el texto de ejemplo, y en la web sale ese texto, traducido al idioma de la página. Si escribes algo, sale lo que escribes. El gris no se guarda.
 
@@ -41,6 +41,26 @@ Un campo de texto vacío no se rellena solo: en gris se ve el texto de ejemplo, 
 | **Duración de la elección (meses)** | Cuántos meses se recuerda la elección. De 1 a 24. Cada mes cuenta como 30 días (12 meses son 360 días). | `12` |
 | **Carga diferida** | Cuándo se inserta Tag Manager, una vez decidido que toca cargarlo. **Cuando el navegador queda libre, tras cargar la página** (`idle`): después de que la página haya cargado, en un hueco libre del navegador, como mucho a los 2 segundos. **A la primera interacción** (`interaccion`): al primer desplazamiento, clic, tecla o toque, o a los 5 segundos si no hay ninguno. | Cuando el navegador queda libre, tras cargar la página |
 | **Borrar los datos al desinstalar** | Interruptor apagado: al borrar el plugin se conservan los ajustes, por si se vuelve a instalar. Encendido: se borra la opción con todos los ajustes y los textos de todos los idiomas. Las cookies que ya tienen los visitantes no se pueden borrar desde aquí: caducan solas. Desactivar el plugin no borra nada; el interruptor solo se mira al desinstalar (borrar) el plugin. | Apagado |
+
+### Banner
+
+| Campo | Para qué sirve | Por defecto |
+|---|---|---|
+| **Título** | Título de la primera capa del banner. | Vacío. Ejemplo: «Usamos cookies» |
+| **Mensaje** | Texto del banner. Admite enlaces, negrita, cursiva y saltos de línea. Tiene que incluir el shortcode `[sjb_cookies_politica]` en el punto donde debe salir el enlace a la política: no se añade solo, y la AEPD (Agencia Española de Protección de Datos) exige ese enlace. Si escribes un mensaje y no lleva el shortcode, el navegador pide confirmación antes de guardar; Cancelar no guarda. Un mensaje vacío no pide confirmación, porque el ejemplo ya lleva el shortcode. En el banner solo se ejecuta este shortcode: otro shortcode pegado en el mensaje se queda como texto. | Vacío. El ejemplo es: «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites. [sjb_cookies_politica texto="Consulta nuestra política de cookies."]» |
+| **Botón Aceptar** | Texto del botón que acepta las categorías activas. | Vacío. Ejemplo: «Aceptar» |
+| **Botón Rechazar** | Texto del botón que las rechaza. | Vacío. Ejemplo: «Rechazar» |
+| **Botón Configurar** | Texto del botón que abre la ventana de categorías. | Vacío. Ejemplo: «Configurar» |
+| **Título** | Título de la ventana de configuración. Sección «Textos de la ventana de configuración». | Vacío. Ejemplo: «Configuración de cookies» |
+| **Botón Guardar** | Texto del botón que guarda lo marcado en esa ventana. Sección «Textos de la ventana de configuración». | Vacío. Ejemplo: «Guardar» |
+| **Botón Aceptar todo** | Texto del botón que acepta las categorías activas. Sección «Textos de la ventana de configuración». | Vacío. Ejemplo: «Aceptar todo» |
+| **Botón Rechazar todo** | Texto del botón que las rechaza. Sección «Textos de la ventana de configuración». | Vacío. Ejemplo: «Rechazar todo» |
+| **Texto «Siempre activa»** | Sale junto a las cookies necesarias. Sección «Textos de la ventana de configuración». | Vacío. Ejemplo: «Siempre activa» |
+| **Posición del aviso** | **Barra arriba**: la página sigue visible. **Ventana en el centro**: con un fondo semitransparente. **Barra abajo**: la página sigue visible. | Barra abajo |
+| **Botón flotante** | Muestra abajo un botón redondo, con un icono de cookie, para volver a abrir la configuración. Al pasar el ratón por encima muestra «Configurar cookies». Solo aparece cuando el visitante ya ha elegido. No sale al imprimir. Si ya hay un enlace «Configurar cookies» en el pie o en el menú, no hace falta. En una web donde ya se guardaron los ajustes antes de la versión que lo enciende por defecto, se queda como estaba: actívalo a mano. | Encendido |
+| **Posición del botón flotante** | **Abajo a la izquierda**, **Abajo en el centro** o **Abajo a la derecha**. Solo importa si el interruptor anterior está encendido, y en esta pantalla el campo solo se muestra cuando ese interruptor está activado. Abajo a la izquierda por defecto, porque a la derecha suele estar el botón de WhatsApp o del chat. | Abajo a la izquierda |
+
+Los tres botones de la primera capa (**Aceptar**, **Rechazar** y **Configurar**) hacen lo que dicen y recargan la página, salvo **Configurar**, que solo abre la ventana. En la ventana, **Guardar** escribe lo que esté marcado, **Aceptar todo** acepta las categorías activas y **Rechazar todo** las rechaza. Los tres recargan.
 
 ### Categorías
 
@@ -65,24 +85,6 @@ Textos de ejemplo, en español (en una página en inglés salen los de la traduc
 - Preferencias: «Recuerdan opciones del sitio, como el idioma.»
 
 Tag Manager se carga si está aceptada la analítica **o** el marketing. Con los dos interruptores apagados, que es lo normal, basta con que el visitante acepte la analítica. Una categoría apagada se guarda siempre como rechazada, aunque pulse **Aceptar**.
-
-### Banner
-
-| Campo | Para qué sirve | Por defecto |
-|---|---|---|
-| **Título** | Título de la primera capa del banner. | Vacío. Ejemplo: «Usamos cookies» |
-| **Mensaje** | Texto del banner. Admite enlaces, negrita, cursiva y saltos de línea. Tiene que incluir el shortcode `[sjb_cookies_politica]` en el punto donde debe salir el enlace a la política: no se añade solo, y la AEPD (Agencia Española de Protección de Datos) exige ese enlace. Si escribes un mensaje y no lleva el shortcode, el navegador pide confirmación antes de guardar; Cancelar no guarda. Un mensaje vacío no pide confirmación, porque el ejemplo ya lleva el shortcode. En el banner solo se ejecuta este shortcode: otro shortcode pegado en el mensaje se queda como texto. | Vacío. El ejemplo es: «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites. [sjb_cookies_politica texto="Consulta nuestra política de cookies."]» |
-| **Botón Aceptar** | Texto del botón que acepta las categorías activas. | Vacío. Ejemplo: «Aceptar» |
-| **Botón Rechazar** | Texto del botón que las rechaza. | Vacío. Ejemplo: «Rechazar» |
-| **Botón Configurar** | Texto del botón que abre la ventana de categorías. | Vacío. Ejemplo: «Configurar» |
-| **Botón Guardar** | Texto del botón que guarda lo marcado en esa ventana. | Vacío. Ejemplo: «Guardar» |
-| **Posición del aviso** | **Barra arriba**: la página sigue visible. **Ventana en el centro**: con un fondo semitransparente. **Barra abajo**: la página sigue visible. | Barra abajo |
-| **Botón flotante** | Muestra abajo un botón redondo, con un icono de cookie, para volver a abrir la configuración. Al pasar el ratón por encima muestra «Configurar cookies». Solo aparece cuando el visitante ya ha elegido. No sale al imprimir. Si ya hay un enlace «Configurar cookies» en el pie o en el menú, no hace falta. En una web donde ya se guardaron los ajustes antes de la versión que lo enciende por defecto, se queda como estaba: actívalo a mano. | Encendido |
-| **Posición del botón flotante** | **Abajo a la izquierda**, **Abajo en el centro** o **Abajo a la derecha**. Solo importa si el interruptor anterior está encendido, y en esta pantalla el campo solo se muestra cuando ese interruptor está activado. Abajo a la izquierda por defecto, porque a la derecha suele estar el botón de WhatsApp o del chat. | Abajo a la izquierda |
-
-La ventana de configuración tiene además tres textos que no se editan en esta pantalla y salen de la traducción: el título «Configuración de cookies», el botón «Aceptar todo» y el botón «Rechazar todo». Junto a las necesarias, el banner muestra «Siempre activa».
-
-Los tres botones de la primera capa (**Aceptar**, **Rechazar** y **Configurar**) hacen lo que dicen y recargan la página, salvo **Configurar**, que solo abre la ventana. En la ventana, **Guardar** escribe lo que esté marcado, **Aceptar todo** acepta las categorías activas y **Rechazar todo** las rechaza. Los tres recargan.
 
 ### Estado
 

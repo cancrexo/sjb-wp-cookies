@@ -172,6 +172,10 @@ class Admin {
             'id' => 'textos',
             'titulo' => __('Textos del aviso', 'sjb-wp-cookies'),
         ];
+        $secTextosConfiguracion = [
+            'id' => 'textos_configuracion',
+            'titulo' => __('Textos de la ventana de configuración', 'sjb-wp-cookies'),
+        ];
         $secAspecto = [
             'id' => 'aspecto',
             'titulo' => __('Aspecto del aviso', 'sjb-wp-cookies'),
@@ -350,11 +354,39 @@ class Admin {
                     'seccion' => $secTextos,
                 ],
                 [
+                    'clave' => 'titulo_configuracion',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Título', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
+                    'seccion' => $secTextosConfiguracion,
+                ],
+                [
                     'clave' => 'boton_guardar',
                     'tipo' => 'texto',
                     'etiqueta' => __('Botón Guardar', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
-                    'seccion' => $secTextos,
+                    'seccion' => $secTextosConfiguracion,
+                ],
+                [
+                    'clave' => 'boton_aceptar_todo',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Botón Aceptar todo', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
+                    'seccion' => $secTextosConfiguracion,
+                ],
+                [
+                    'clave' => 'boton_rechazar_todo',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Botón Rechazar todo', 'sjb-wp-cookies'),
+                    'descripcion' => $vacio,
+                    'seccion' => $secTextosConfiguracion,
+                ],
+                [
+                    'clave' => 'siempre_activa',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Texto «Siempre activa»', 'sjb-wp-cookies'),
+                    'descripcion' => __('Sale junto a las cookies necesarias.', 'sjb-wp-cookies') . ' ' . $vacio,
+                    'seccion' => $secTextosConfiguracion,
                 ],
                 [
                     'clave' => 'posicion',
