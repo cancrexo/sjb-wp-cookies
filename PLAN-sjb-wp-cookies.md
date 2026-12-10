@@ -1,6 +1,6 @@
 # Plan: SJB WP Cookies (`sjb-wp-cookies`)
 
-Creado: 2026-12-01 · Estado: **plugin completado con la versión 1.3.0** (2026-12-10); queda la migración de cada web (tarea del usuario) y las mejoras futuras (ver «Estado del proyecto»)
+Creado: 2026-12-01 · Estado: **plugin completado con la versión 1.3.0** (2026-12-10); en curso, la 1.4.0 (barra y color de acento hechos; falta la ventana del botón flotante); queda la migración de cada web (tarea del usuario) y las mejoras futuras (ver «Estado del proyecto»)
 
 ## Estado del proyecto (actualizado 2026-12-10)
 
@@ -9,6 +9,11 @@ Creado: 2026-12-01 · Estado: **plugin completado con la versión 1.3.0** (2026-
 - [x] **Fase 1:** cerrada el 2026-12-04. F1-1 a F1-5: versión 1.0.0, CHANGELOG, `gtm/base.json` probado con Analytics real, botón flotante, README y las 11 pruebas de la tabla (2026-12-04, 64b80cb). Siguiente: fase 2.
 - [x] **Fase 2:** cerrada el 2026-12-09, versión 1.2.0 (ca92bb3). Hechas F2-1 a F2-6b y F2-8 a F2-10b: los 10 eventos de tienda, `gtm/tienda.json`, el generador del JSON de Tag Manager, el README y el CHANGELOG. Después de la 1.2.0: F2-12 y F2-13 hechas, y F2-7 (carrito de bloques, 45b5e74); las tres salen en la versión 1.3.0. F2-11 (pestaña «Política de cookies») descartada.
 - [x] **Versión 1.3.0:** cabecera del plugin, `Plugin::VERSION`, README y CHANGELOG («Sin publicar» pasa a «[1.3.0] - 2026-12-10», con una entrada nueva para la sección del README sobre la tabla de cookies con una IA; la nota de la 1.2.0 se deja), y `Project-Id-Version` en languages/ con el .mo y el .l10n.php regenerados (117 mensajes). Con ella el plugin queda completado. (2026-12-10, commit «🏷️ Versión 1.3.0»)
+- [~] **Versión 1.4.0 (decidida el 2026-12-10; en curso):** (A) la barra de arriba y de abajo, centrada: título, texto y botones en columna, texto centrado con ancho máximo de 960px, botones con su ancho natural en una fila centrada; letra de 14px (título 16px), en px porque algunos temas cambian el tamaño base; en móvil, los botones siguen uno debajo de otro a todo el ancho; la ventana del centro y la de configuración no cambian; referencia de aspecto: malumaogrove.com. (B) fuera el ajuste «Color de acento»: el color sale solo de `--sjb-cookies-acento` en `banner.css` y se cambia desde el CSS del tema; se quitan el campo, el tipo de campo color, `wp-color-picker`, `Ajustes::colorAcento()` y el estilo en línea de `Frontend`; README con sección «Cambiar el color o el aspecto» y paso de migración (copiar el color al tema antes de actualizar); 115 textos en languages/. Sin funciones nuevas. Prompt entregado el 2026-12-10 09:39. Revisado 09:50: la parte B (fuera el color de acento) está bien (115 textos, `colorAcento()` eliminada, WP-CLI sin avisos con un color guardado). La parte A cambia: el usuario quiere la barra idéntica a la de la referencia (plugin GDPR Cookie Compliance de Moove, esquema oscuro; valores sacados de su `gdpr-main-nf.css`): fondo `#202020`, texto blanco de 14px en negrita, Aceptar y Rechazar en píldora azul `#0c4da2`, Configurar con contorno; en ordenador texto y botones en una fila centrada, en móvil (≤767px) uno debajo de otro y centrados, botones a 12px; tableta (768–999px) texto a 13px; título oculto a la vista; centro y configuración siguen claros; acento por defecto `#0c4da2`; variables nuevas `--sjb-cookies-barra-fondo` y `--sjb-cookies-barra-texto`. Prompt de corrección entregado el 2026-12-10 09:50 (misma sesión).
+    - [x] **V14-A:** barra de arriba y de abajo idéntica a la de la referencia (corrección de las 09:50). Revisada y probada en wp.lan y woo.lan el 2026-12-10: el usuario da el diseño por bueno. (2026-12-10, commit «🎨 Barra de cookies oscura y fuera el color de acento»)
+    - [x] **V14-B:** fuera el ajuste «Color de acento». (2026-12-10, commit «🎨 Barra de cookies oscura y fuera el color de acento»)
+    - [ ] **V14-C:** ventana que se abre con el botón flotante (la de configuración). Decidido el 2026-12-10 que va en la misma 1.4.0, sin cambiar de versión. Pendiente de análisis.
+    - [ ] **V14-D:** CHANGELOG: cambiar «tiene el aspecto del aviso de la referencia» por una frase que no nombre una referencia que el lector no conoce.
 - [x] **Cambios pendientes:** 5 de 5 hechos (2026-12-03, 7eb489c).
 - [x] **Stub de GTM4WP para Intelephense** (`/home/tecnico/webproyects/wp.lan/project-stubs/gtm4wp-stubs.php`, fuera del repositorio): quita los avisos de las constantes de GTM4WP en `Admin.php` (2026-12-03, sin commit: la carpeta no es un repositorio).
 
@@ -341,7 +346,7 @@ sjb-wp-cookies/
 - `todos(): array`: la opción, combinada con los valores por defecto.
 - `idContenedor(): string`: el ID `GTM-` validado, o una cadena vacía.
 - `categoriasActivas(): array<Categoria>`.
-- `retardo(): Retardo`, `mesesDuracion(): int`, `versionPolitica(): int`, `paginaPolitica(): int`, `colorAcento(): string`, `posicion(): Posicion`.
+- `retardo(): Retardo`, `mesesDuracion(): int`, `versionPolitica(): int`, `paginaPolitica(): int`, `posicion(): Posicion` (`colorAcento()` se quitó en la 1.4.0).
 - `texto( string $clave ): string`: el texto guardado en los ajustes, o una cadena vacía (la regla de «vacío = por defecto» la aplica `Textos`).
 - `static valoresPorDefecto(): array`.
 

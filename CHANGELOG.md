@@ -5,6 +5,17 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
+## [1.4.0] - 2026-12-10
+
+### Cambiado
+
+- La barra de arriba y de abajo tiene el aspecto del aviso de la referencia: fondo oscuro, texto blanco de 14px en negrita, botones Aceptar y Rechazar azules en forma de píldora y Configurar con contorno; en ordenador, texto y botones en una fila centrada; en móvil, uno debajo de otro y centrados; el título queda oculto a la vista (sigue para lectores de pantalla).
+- El color de acento por defecto pasa de #2271b1 a #0c4da2.
+
+### Eliminado
+
+- El ajuste «Color de acento»; el color se cambia desde el CSS del tema con la variable `--sjb-cookies-acento` (ver README). Las webs que tenían un color puesto vuelven al azul por defecto si no se pasa al tema.
+
 ## [1.3.0] - 2026-12-10
 
 ### Añadido

@@ -314,13 +314,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        if (typeof window.jQuery === 'function') {
-            // wp-color-picker sigue siendo un plugin de jQuery.
-            document.querySelectorAll('.sjb-wp-cookies-color').forEach((campo) => {
-                window.jQuery(campo).wpColorPicker();
-            });
-        }
-
         const config = window.sjbWpCookiesAdmin;
         if (!config) {
             return;
@@ -343,30 +336,7 @@
                 return;
             }
 
-            const texto = valor === null || valor === undefined ? '' : String(valor);
-
-            if (campo.classList.contains('sjb-wp-cookies-color')) {
-                if (texto === '') {
-                    const caja = campo.closest('.wp-picker-container');
-                    const limpiar = caja ? caja.querySelector('.wp-picker-clear') : null;
-                    if (limpiar) {
-                        limpiar.click();
-                    } else {
-                        campo.value = '';
-                    }
-                    return;
-                }
-
-                if (typeof window.jQuery === 'function') {
-                    window.jQuery(campo).wpColorPicker('color', texto);
-                    return;
-                }
-
-                campo.value = texto;
-                return;
-            }
-
-            campo.value = texto;
+            campo.value = valor === null || valor === undefined ? '' : String(valor);
         };
 
         document.querySelectorAll('form.sjb-wp-cookies-form').forEach((formulario) => {

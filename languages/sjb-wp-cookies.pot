@@ -3,7 +3,7 @@
 # Plantilla de traducción. Idioma de origen: español.
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 1.3.0\n"
+"Project-Id-Version: SJB WP Cookies 1.4.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
 "Last-Translator: Daniel \"Cancrexo\" Prol <cancrexo@gmail.com>\n"
 "Language-Team: Español\n"
@@ -57,7 +57,7 @@ msgid "Aspecto del aviso"
 msgstr ""
 
 #: src/Admin.php:181
-#: src/Admin.php:378
+#: src/Admin.php:371
 msgid "Botón flotante"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr ""
 
 #: src/Admin.php:212
-#: src/Admin.php:1070
+#: src/Admin.php:1052
 msgid "Página de la política de cookies"
 msgstr ""
 
@@ -199,200 +199,192 @@ msgid "Botón Guardar"
 msgstr ""
 
 #: src/Admin.php:362
-msgid "Color de acento"
-msgstr ""
-
-#: src/Admin.php:363
-msgid "Vacío: color por defecto."
-msgstr ""
-
-#: src/Admin.php:369
 msgid "Posición del aviso"
 msgstr ""
 
-#: src/Admin.php:370
+#: src/Admin.php:363
 msgid "Barra arriba o abajo: la página sigue visible. Ventana en el centro: con un fondo semitransparente."
 msgstr ""
 
-#: src/Admin.php:379
+#: src/Admin.php:372
 msgid "Muestra abajo un botón redondo con un icono de cookie para que el visitante pueda cambiar su elección. Solo sale cuando ya ha elegido. Si ya tienes el enlace «Configurar cookies» en el pie o en el menú, no hace falta."
 msgstr ""
 
-#: src/Admin.php:385
+#: src/Admin.php:378
 msgid "Posición del botón flotante"
 msgstr ""
 
-#: src/Admin.php:386
+#: src/Admin.php:379
 msgid "Abajo a la izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat."
 msgstr ""
 
-#: src/Admin.php:583
+#: src/Admin.php:576
 msgid "No tienes permiso para ver estos ajustes."
 msgstr ""
 
-#: src/Admin.php:631
+#: src/Admin.php:624
 msgid "Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos."
 msgstr ""
 
 #. translators: %s: nombre del idioma.
-#: src/Admin.php:645
+#: src/Admin.php:638
 #, php-format
 msgid "Textos del idioma: %s."
 msgstr ""
 
-#: src/Admin.php:742
+#: src/Admin.php:735
 msgid "— Ninguna —"
 msgstr ""
 
-#: src/Admin.php:802
+#: src/Admin.php:789
 #: src/Textos.php:130
 msgid "Siempre activa"
 msgstr ""
 
-#: src/Admin.php:833
+#: src/Admin.php:820
 msgid "GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin."
 msgstr ""
 
-#: src/Admin.php:845
+#: src/Admin.php:832
 msgid "GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin."
 msgstr ""
 
-#: src/Admin.php:853
+#: src/Admin.php:840
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr ""
 
-#: src/Admin.php:861
+#: src/Admin.php:848
 msgid "WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos."
 msgstr ""
 
-#: src/Admin.php:897
+#: src/Admin.php:884
 msgid "SJB WP Cookies ha detectado avisos de configuración."
 msgstr ""
 
-#: src/Admin.php:903
+#: src/Admin.php:890
 msgid "Ver la pestaña Estado"
 msgstr ""
 
-#: src/Admin.php:963
+#: src/Admin.php:946
 msgid "Guardando…"
 msgstr ""
 
-#: src/Admin.php:964
+#: src/Admin.php:947
 msgid "No se ha podido conectar con el servidor."
 msgstr ""
 
-#: src/Admin.php:965
+#: src/Admin.php:948
 msgid "El servidor ha tardado demasiado en responder."
 msgstr ""
 
-#: src/Admin.php:966
+#: src/Admin.php:949
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr ""
 
-#: src/Admin.php:967
+#: src/Admin.php:950
 msgid "Se ha producido un error inesperado."
 msgstr ""
 
-#: src/Admin.php:968
+#: src/Admin.php:951
 msgid "Cerrar"
 msgstr ""
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:971
+#: src/Admin.php:954
 #, php-format
 msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
 msgstr ""
 
-#: src/Admin.php:1006
+#: src/Admin.php:989
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr ""
 
-#: src/Admin.php:1053
+#: src/Admin.php:1035
 msgid "Contenedor"
 msgstr ""
 
-#: src/Admin.php:1056
+#: src/Admin.php:1038
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr ""
 
-#: src/Admin.php:1063
+#: src/Admin.php:1045
 msgid "Contenedor de Tag Manager para importar"
 msgstr ""
 
-#: src/Admin.php:1073
+#: src/Admin.php:1055
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr ""
 
-#: src/Admin.php:1096
+#: src/Admin.php:1078
 msgid "Sin traducción: se enlaza la página original."
 msgstr ""
 
-#: src/Admin.php:1104
+#: src/Admin.php:1086
 msgid "Conflictos"
 msgstr ""
 
-#: src/Admin.php:1106
+#: src/Admin.php:1088
 msgid "Sin conflictos detectados."
 msgstr ""
 
-#: src/Admin.php:1116
+#: src/Admin.php:1098
 msgid "Recordatorio"
 msgstr ""
 
-#: src/Admin.php:1117
+#: src/Admin.php:1099
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr ""
 
-#: src/Admin.php:1136
+#: src/Admin.php:1118
 msgid "¿Qué tipo de web es?"
 msgstr ""
 
-#: src/Admin.php:1139
+#: src/Admin.php:1121
 msgid "Tienda"
 msgstr ""
 
-#: src/Admin.php:1142
+#: src/Admin.php:1124
 msgid "WordPress (sin tienda)"
 msgstr ""
 
-#: src/Admin.php:1145
+#: src/Admin.php:1127
 msgid "ID de Analytics (opcional)"
 msgstr ""
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1150
-#: src/Admin.php:1209
+#: src/Admin.php:1132
+#: src/Admin.php:1191
 #, php-format
 msgid "El ID de Analytics no es válido. Usa el formato %s."
 msgstr ""
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1155
+#: src/Admin.php:1137
 #, php-format
 msgid "Formato %1$s. Si lo dejas vacío, el JSON se descarga con %1$s y se escribe después en la variable «ID Analytics» de Tag Manager. El ID no se guarda en el plugin."
 msgstr ""
 
-#: src/Admin.php:1159
+#: src/Admin.php:1141
 msgid "Descargar JSON"
 msgstr ""
 
-#: src/Admin.php:1161
+#: src/Admin.php:1143
 msgid "En Tag Manager, Administrador → Importar contenedor → elige el fichero → «Sobrescribir»."
 msgstr ""
 
-#: src/Admin.php:1178
+#: src/Admin.php:1160
 msgid "No tienes permiso para descargar el contenedor."
 msgstr ""
 
-#: src/Admin.php:1190
+#: src/Admin.php:1172
 msgid "El tipo de web no es válido."
 msgstr ""
 
-#: src/Admin.php:1212
+#: src/Admin.php:1194
 msgid "Volver a la pestaña Estado"
 msgstr ""
 
-#: src/Admin.php:1222
+#: src/Admin.php:1204
 msgid "No se ha podido leer el contenedor de Tag Manager."
 msgstr ""
 

@@ -126,11 +126,6 @@ class Frontend {
                 'in_footer' => false,
             ]
         );
-
-        $color = $ajustes->colorAcento();
-        if ($color !== '') {
-            wp_add_inline_style($manejador, ':root{--sjb-cookies-acento:' . $color . ';}');
-        }
     }
 
     /**

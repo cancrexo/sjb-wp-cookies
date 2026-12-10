@@ -102,7 +102,7 @@ class Admin {
     ];
 
     /**
-     * Registra el menú, los ajustes, los avisos, el selector de color y la descarga del contenedor.
+     * Registra el menú, los ajustes, los avisos y la descarga del contenedor.
      */
     protected function inicializar(): void {
         add_action('admin_menu', [$this, 'anadirMenu']);
@@ -355,13 +355,6 @@ class Admin {
                     'etiqueta' => __('Botón Guardar', 'sjb-wp-cookies'),
                     'descripcion' => $vacio,
                     'seccion' => $secTextos,
-                ],
-                [
-                    'clave' => 'color',
-                    'tipo' => 'color',
-                    'etiqueta' => __('Color de acento', 'sjb-wp-cookies'),
-                    'descripcion' => __('Vacío: color por defecto.', 'sjb-wp-cookies'),
-                    'seccion' => $secAspecto,
                 ],
                 [
                     'clave' => 'posicion',
@@ -787,12 +780,6 @@ class Admin {
                 checked(!empty($valor), true, false)
             ),
             'pagina' => (string) (wp_dropdown_pages($argumentosPagina) ?: ''),
-            'color' => sprintf(
-                '<input type="text" class="sjb-wp-cookies-color" id="%1$s" name="%2$s" value="%3$s" data-default-color="">',
-                esc_attr($id),
-                esc_attr($nombre),
-                esc_attr(is_string($valor) ? $valor : '')
-            ),
             'fijo' => sprintf(
                 '<span id="%1$s">%2$s</span>',
                 esc_attr($id),
@@ -906,15 +893,11 @@ class Admin {
 
     /**
      * Estilos, script y configuración de esta pantalla.
-     * El selector de color se arranca en admin.js.
      */
     public function encolar(string $hook): void {
         if ($hook !== self::GANCHO) {
             return;
         }
-
-        wp_enqueue_style('wp-color-picker');
-        wp_enqueue_script('wp-color-picker');
 
         $manejador = Plugin::SLUG . '-admin';
 
@@ -928,7 +911,7 @@ class Admin {
         wp_enqueue_script(
             $manejador,
             plugins_url('assets/js/admin.js', Plugin::ruta()),
-            ['wp-color-picker'],
+            [],
             Plugin::VERSION,
             true
         );
@@ -1035,7 +1018,6 @@ class Admin {
             'texto' => sanitize_text_field(is_string($bruto) ? $bruto : ''),
             'area' => sanitize_textarea_field(is_string($bruto) ? $bruto : ''),
             'html' => wp_kses(is_string($bruto) ? $bruto : '', self::HTML_PERMITIDO),
-            'color' => is_string($color = sanitize_hex_color(is_string($bruto) ? $bruto : '')) ? $color : '',
             default => is_string($defecto) || is_int($defecto) || is_bool($defecto) ? $defecto : '',
         };
     }

@@ -1,6 +1,6 @@
 # SJB WP Cookies
 
-Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.3.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
+Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.4.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
 
 ## Qué hace
 
@@ -76,7 +76,6 @@ Tag Manager se carga si está aceptada la analítica **o** el marketing. Con los
 | **Botón Rechazar** | Texto del botón que las rechaza. | Vacío. Ejemplo: «Rechazar» |
 | **Botón Configurar** | Texto del botón que abre la ventana de categorías. | Vacío. Ejemplo: «Configurar» |
 | **Botón Guardar** | Texto del botón que guarda lo marcado en esa ventana. | Vacío. Ejemplo: «Guardar» |
-| **Color de acento** | Color de los enlaces, el foco y el botón flotante, en hexadecimal (`#2271b1` o `#abc`). Vacío: se usa el color del propio estilo, `#2271b1`. | Vacío |
 | **Posición del aviso** | **Barra arriba**: la página sigue visible. **Ventana en el centro**: con un fondo semitransparente. **Barra abajo**: la página sigue visible. | Barra abajo |
 | **Botón flotante** | Muestra abajo un botón redondo, con un icono de cookie, para volver a abrir la configuración. Al pasar el ratón por encima muestra «Configurar cookies». Solo aparece cuando el visitante ya ha elegido. No sale al imprimir. Si ya hay un enlace «Configurar cookies» en el pie o en el menú, no hace falta. En una web donde ya se guardaron los ajustes antes de la versión que lo enciende por defecto, se queda como estaba: actívalo a mano. | Encendido |
 | **Posición del botón flotante** | **Abajo a la izquierda**, **Abajo en el centro** o **Abajo a la derecha**. Solo importa si el interruptor anterior está encendido, y en esta pantalla el campo solo se muestra cuando ese interruptor está activado. Abajo a la izquierda por defecto, porque a la derecha suele estar el botón de WhatsApp o del chat. | Abajo a la izquierda |
@@ -104,6 +103,33 @@ No guarda los ajustes. Sirve para ver si la web está lista y para descargar el 
 
 Si hay un aviso, también sale en el resto del escritorio, con el texto «SJB WP Cookies ha detectado avisos de configuración.», para quien pueda gestionar las opciones. En esta misma pantalla no se repite: aquí está la lista.
 
+## Cambiar el color o el aspecto
+
+El aspecto del banner está en `assets/css/banner.css`. El color no se elige en los ajustes: sale de las variables de esa hoja.
+
+Para cambiar el color en una web, añade en el CSS del tema (o en **Apariencia → Personalizar → CSS adicional**) una línea como esta:
+
+```css
+:root { --sjb-cookies-acento: #8a1c2b; }
+```
+
+Variables de `:root` en `banner.css`:
+
+| Variable | Qué controla | Por defecto |
+|---|---|---|
+| `--sjb-cookies-acento` | Color de acento. También es el fondo de los botones Aceptar y Rechazar de la barra. | `#0c4da2` |
+| `--sjb-cookies-barra-fondo` | Fondo de la barra de arriba o de abajo y color de los botones al pasar el ratón | `#202020` |
+| `--sjb-cookies-barra-texto` | Texto, enlace, borde y botón Configurar de la barra | `#fff` |
+| `--sjb-cookies-fondo` | Fondo de la ventana del centro, de la de configuración y de los botones de la ventana del centro | `#fff` |
+| `--sjb-cookies-texto` | Texto de esas ventanas | `#1d2327` |
+| `--sjb-cookies-borde` | Borde de la ventana del centro y de la de configuración | `#c3c4c7` |
+| `--sjb-cookies-radio` | Redondeo de las esquinas | `4px` |
+| `--sjb-cookies-sombra` | Sombra de la ventana del centro, de la de configuración y del botón flotante | `0 8px 28px rgba(0, 0, 0, 0.18)` |
+
+La barra de arriba o de abajo es oscura, y la ventana del centro y la de configuración, claras. `--sjb-cookies-fondo` y `--sjb-cookies-texto` se refieren a esas ventanas y a los botones de la ventana del centro.
+
+El acento se usa en los enlaces, el borde de los botones al pasar el ratón, el contorno del foco, los interruptores encendidos, el botón flotante y el fondo de los botones Aceptar y Rechazar de la barra.
+
 ## Idiomas
 
 Los textos de origen están en español. La traducción al inglés va incluida (`languages/sjb-wp-cookies-en_US`). El idioma de la página elige qué traducción ve el visitante, con el sistema normal de traducciones de WordPress. No hay traducción al gallego.
@@ -114,7 +140,7 @@ Con Polylang:
 
 1. Elige el idioma en la barra superior del administrador. Un aviso indica «Textos del idioma: …». Los textos que guardes se guardan para ese idioma.
 2. El idioma principal usa los campos normales. Cada idioma extra se guarda aparte, dentro de los ajustes, y no en **Idiomas → Traducciones de cadenas**.
-3. Con **Todos los idiomas** los campos de texto salen desactivados y aparece el aviso «Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos.». Guardar en esa vista no borra los textos. El resto de campos (el contenedor, los números, los interruptores, el color, la posición del aviso y la del botón flotante) sí se pueden guardar.
+3. Con **Todos los idiomas** los campos de texto salen desactivados y aparece el aviso «Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos.». Guardar en esa vista no borra los textos. El resto de campos (el contenedor, los números, los interruptores, la posición del aviso y la del botón flotante) sí se pueden guardar.
 4. La página de la política se elige una vez, en el idioma principal. El desplegable muestra las páginas de ese idioma aunque estés editando otro. En cada idioma el enlace usa la traducción de esa página. Si un idioma no tiene traducción, se enlaza la página original.
 5. La pestaña Estado lista la página de cada idioma: el código del idioma y el enlace, o el texto «Sin traducción: se enlaza la página original.»
 
@@ -356,6 +382,7 @@ En las pruebas, el clic en un producto (`select_item`) y quitar del mini-carrito
 
 ## Lista de comprobación para migrar una web
 
+- [ ] Antes de actualizar a la 1.4.0, mirar en **Ajustes → SJB WP Cookies** si «Color de acento» tiene un color. Si lo tiene, copiarlo al CSS del tema con la línea de [Cambiar el color o el aspecto](#cambiar-el-color-o-el-aspecto), porque tras actualizar vuelve el azul por defecto.
 - [ ] Desactivar (sin borrar) el plugin de cookies anterior. Quitar el código de Tag Manager si está pegado a mano. En una web sin tienda, desactivar GTM4WP si lo usa. En una tienda, desinstalar GTM4WP antes de activar este plugin.
 - [ ] Activar `sjb-wp-cookies`, poner el `GTM-…` y la página de la política. Subir la versión de la política solo si más adelante cambia el texto legal y hay que volver a preguntar.
 - [ ] Revisar el texto de la política de cookies con la lista de [Texto de la política de cookies](#texto-de-la-política-de-cookies). La tabla de cookies se genera con [Tabla de cookies de la política, con ayuda de una IA](#tabla-de-cookies-de-la-política-con-ayuda-de-una-ia).

@@ -64,7 +64,6 @@ class Ajustes {
             'boton_rechazar' => '',
             'boton_configurar' => '',
             'boton_guardar' => '',
-            'color' => '',
             'posicion' => Posicion::ABAJO->value,
             'boton_flotante' => true,
             'posicion_boton' => PosicionBoton::IZQUIERDA->value,
@@ -191,18 +190,6 @@ class Ajustes {
         $id = $this->todos()['pagina_politica'] ?? 0;
 
         return is_numeric($id) ? abs((int) $id) : 0;
-    }
-
-    /**
-     * Color de acento en hexadecimal, o una cadena vacía.
-     */
-    public function colorAcento(): string {
-        $color = $this->todos()['color'] ?? '';
-        if (!is_string($color) || preg_match('/^#(?:[A-Fa-f0-9]{3}){1,2}$/', $color) !== 1) {
-            return '';
-        }
-
-        return $color;
     }
 
     /**
