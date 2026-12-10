@@ -86,7 +86,7 @@ class Admin {
     private ?array $textosPorDefecto = null;
 
     /**
-     * HTML admitido en el mensaje del banner.
+     * HTML admitido en el mensaje del aviso y en las descripciones de las categorías.
      *
      * @var array<string, array<string, bool>>
      */
@@ -168,6 +168,7 @@ class Admin {
 
         $shortcode = sprintf('[%s]', Frontend::SHORTCODE_POLITICA);
         $vacio = __('Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada página.', 'sjb-wp-cookies');
+        $ayudaHtml = __('Admite enlaces, negrita, cursiva y saltos de línea.', 'sjb-wp-cookies') . ' ' . $vacio;
         $secTextos = [
             'id' => 'textos',
             'titulo' => __('Textos del aviso', 'sjb-wp-cookies'),
@@ -262,9 +263,9 @@ class Admin {
                 ],
                 [
                     'clave' => 'desc_necesarias',
-                    'tipo' => 'area',
+                    'tipo' => 'html',
                     'etiqueta' => __('Descripción de las necesarias', 'sjb-wp-cookies'),
-                    'descripcion' => $vacio,
+                    'descripcion' => $ayudaHtml,
                     'seccion' => $secNecesarias,
                 ],
                 [
@@ -276,9 +277,9 @@ class Admin {
                 ],
                 [
                     'clave' => 'desc_analitica',
-                    'tipo' => 'area',
+                    'tipo' => 'html',
                     'etiqueta' => __('Descripción de la analítica', 'sjb-wp-cookies'),
-                    'descripcion' => $vacio,
+                    'descripcion' => $ayudaHtml,
                     'seccion' => $secAnalitica,
                 ],
                 [
@@ -290,9 +291,9 @@ class Admin {
                 ],
                 [
                     'clave' => 'desc_marketing',
-                    'tipo' => 'area',
+                    'tipo' => 'html',
                     'etiqueta' => __('Descripción del marketing', 'sjb-wp-cookies'),
-                    'descripcion' => $vacio,
+                    'descripcion' => $ayudaHtml,
                     'seccion' => $secMarketing,
                     'depende' => 'marketing',
                 ],
@@ -305,9 +306,9 @@ class Admin {
                 ],
                 [
                     'clave' => 'desc_preferencias',
-                    'tipo' => 'area',
+                    'tipo' => 'html',
                     'etiqueta' => __('Descripción de las preferencias', 'sjb-wp-cookies'),
-                    'descripcion' => $vacio,
+                    'descripcion' => $ayudaHtml,
                     'seccion' => $secPreferencias,
                     'depende' => 'preferencias',
                 ],

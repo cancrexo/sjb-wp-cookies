@@ -10,6 +10,7 @@ y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 ### Añadido
 
 - En la pestaña Banner, sección nueva «Textos de la ventana de configuración», para cambiar el título de la ventana y los textos «Aceptar todo», «Rechazar todo» y «Siempre activa»; «Guardar» se mueve a esa sección.
+- Las descripciones de las categorías admiten enlaces, negrita, cursiva y saltos de línea, como el mensaje del aviso.
 
 ### Cambiado
 

@@ -129,7 +129,8 @@
     overflow-wrap: anywhere;
 }
 
-.sjb-cookies-banner a.sjb-cookies-politica {
+.sjb-cookies-banner a.sjb-cookies-politica,
+.sjb-cookies-configuracion .sjb-cookies-categoria-desc a {
     color: var(--sjb-cookies-acento);
     font: inherit;
     text-decoration: underline;
@@ -138,7 +139,8 @@
     padding: 0;
 }
 
-.sjb-cookies-banner a.sjb-cookies-politica:hover {
+.sjb-cookies-banner a.sjb-cookies-politica:hover,
+.sjb-cookies-configuracion .sjb-cookies-categoria-desc a:hover {
     color: var(--sjb-cookies-acento);
     text-decoration: underline;
 }
@@ -192,6 +194,7 @@
 .sjb-cookies-banner button.sjb-cookies-boton:focus-visible,
 .sjb-cookies-configuracion button.sjb-cookies-boton:focus-visible,
 .sjb-cookies-banner a.sjb-cookies-politica:focus-visible,
+.sjb-cookies-configuracion .sjb-cookies-categoria-desc a:focus-visible,
 a.sjb-cookies-ajustes:focus-visible,
 .sjb-cookies-flotante:focus-visible {
     outline: 2px solid var(--sjb-cookies-acento);

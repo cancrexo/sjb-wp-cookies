@@ -69,7 +69,7 @@ Cada categoría va en su propia sección, con el nombre de la categoría como t�
 | Campo | Para qué sirve | Por defecto |
 |---|---|---|
 | **Necesarias** | Siempre activa: el visitante no puede desactivarla. No se guarda; es un texto fijo. | Siempre aceptada |
-| **Descripción de las necesarias** | Texto que ve el visitante bajo esa categoría. | Vacío (sale el texto de ejemplo) |
+| **Descripción de las necesarias** | Texto que ve el visitante bajo esa categoría. Admite enlaces, negrita, cursiva y saltos de línea. | Vacío (sale el texto de ejemplo) |
 | **Analítica** | Siempre se muestra en el banner: el visitante decide si la acepta. No se guarda; es un texto fijo. | Visible, la decide el visitante |
 | **Descripción de la analítica** | Igual, para la analítica. | Vacío |
 | **Marketing** | Si se activa, el visitante puede aceptar o rechazar las señales de anuncios (`ad_storage`, `ad_user_data` y `ad_personalization`). Apagado: esas señales quedan siempre denegadas. | Apagado |

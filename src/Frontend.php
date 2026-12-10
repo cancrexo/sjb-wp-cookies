@@ -187,7 +187,7 @@ class Frontend {
                     . esc_attr($id) . '" aria-describedby="' . esc_attr($idDesc) . '">';
             }
             echo '<p class="sjb-cookies-categoria-desc" id="' . esc_attr($idDesc) . '">'
-                . esc_html($textos['desc_' . $valor]) . '</p>';
+                . wp_kses($textos['desc_' . $valor], Admin::HTML_PERMITIDO) . '</p>';
             echo '</div>' . "\n";
         }
 
