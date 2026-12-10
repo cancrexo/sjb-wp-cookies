@@ -724,11 +724,11 @@ class Tienda {
      * @return array<string, mixed>
      */
     public function datosProducto(\WC_Product $producto, array $extra = []): array {
-        $esVariacion = $producto instanceof \WC_Product_Variation;
         $idCategorias = $producto->get_id();
         $nombre = $producto->get_title();
 
-        if ($esVariacion) {
+        // instanceof en cada if, sin variable intermedia: así el editor sabe que es una variación.
+        if ($producto instanceof \WC_Product_Variation) {
             $idCategorias = $producto->get_parent_id();
             $padre = wc_get_product($idCategorias);
             if ($padre instanceof \WC_Product) {
@@ -741,7 +741,7 @@ class Tienda {
             'item_name' => $nombre,
         ];
 
-        if ($esVariacion) {
+        if ($producto instanceof \WC_Product_Variation) {
             $datos['item_variant'] = implode(',', $producto->get_variation_attributes());
         }
 
