@@ -134,7 +134,7 @@ El acento se usa en los enlaces, el borde de los botones al pasar el ratón, el 
 
 ## Idiomas
 
-Los textos de origen están en español. La traducción al inglés va incluida (`languages/sjb-wp-cookies-en_US`). El idioma de la página elige qué traducción ve el visitante, con el sistema normal de traducciones de WordPress. No hay traducción al gallego.
+Los textos de origen están en español. Van incluidas la traducción al inglés (`languages/sjb-wp-cookies-en_US`) y la traducción al gallego (`languages/sjb-wp-cookies-gl_ES`). El idioma de la página elige qué traducción ve el visitante, con el sistema normal de traducciones de WordPress.
 
 Sin Polylang hay un texto por campo, el de la pestaña correspondiente.
 
