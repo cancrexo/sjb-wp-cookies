@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace SJB\WpCookies;
 
+use SJB\WpCookies\Enums\Categoria;
 use SJB\WpCookies\Enums\Pestana;
 use SJB\WpCookies\Enums\Posicion;
 use SJB\WpCookies\Enums\PosicionBoton;
@@ -43,9 +44,47 @@ class Admin {
     private const string PATRON_ID_ANALYTICS_HTML = '\s*[Gg]-[A-Za-z0-9]{10}\s*';
 
     /**
+     * Equivalente para el atributo pattern del navegador: GTM- y letras o números.
+     * Acepta minúsculas y espacios alrededor: el servidor pasa a mayúsculas y recorta.
+     * Debe mantenerse alineado con Ajustes::PATRON_CONTENEDOR, que sigue siendo el que manda.
+     */
+    private const string PATRON_CONTENEDOR_HTML = '\s*[Gg][Tt][Mm]-[A-Za-z0-9]+\s*';
+
+    /**
      * Acción de admin-post.php para descargar el contenedor.
      */
     private const string ACCION_DESCARGAR_GTM = 'sjb_wp_cookies_descargar_gtm';
+
+    /**
+     * Acción de admin-post.php para insertar el texto de la política.
+     */
+    private const string ACCION_INSERTAR_POLITICA = 'sjb_wp_cookies_insertar_politica';
+
+    /**
+     * Parámetro de la vuelta a Estado tras insertar la política.
+     */
+    private const string ARG_RESULTADO_POLITICA = 'sjb_politica';
+
+    /**
+     * Plantilla de la política según las dos primeras letras del locale.
+     *
+     * @var array<string, string>
+     */
+    private const array PLANTILLAS_POLITICA = [
+        'es' => 'es_ES',
+        'gl' => 'gl_ES',
+        'en' => 'en_US',
+    ];
+
+    /**
+     * Comentarios de bloque de Gutenberg, de apertura y de cierre.
+     */
+    private const string PATRON_COMENTARIOS_WP = '/<!-- \/?wp:.*? -->/s';
+
+    /**
+     * Bloque condicional de la plantilla. No se anidan.
+     */
+    private const string PATRON_BLOQUE_CONDICIONAL = '/<!-- sjb-si:([a-z]+) -->(.*?)<!-- sjb-fin:\1 -->/s';
 
     /**
      * Fichero de origen en gtm/ y nombre de la descarga, por variante.
@@ -102,7 +141,7 @@ class Admin {
     ];
 
     /**
-     * Registra el menú, los ajustes, los avisos y la descarga del contenedor.
+     * Registra el menú, los ajustes, los avisos, la descarga del contenedor y la inserción de la política.
      */
     protected function inicializar(): void {
         add_action('admin_menu', [$this, 'anadirMenu']);
@@ -110,6 +149,7 @@ class Admin {
         add_action('admin_notices', [$this, 'avisosConflicto']);
         add_action('admin_enqueue_scripts', [$this, 'encolar']);
         add_action('admin_post_' . self::ACCION_DESCARGAR_GTM, [$this, 'descargarContenedor']);
+        add_action('admin_post_' . self::ACCION_INSERTAR_POLITICA, [$this, 'insertarPolitica']);
         add_filter(
             'plugin_action_links_' . plugin_basename(Plugin::ruta()),
             [$this, 'enlaceAjustes']
@@ -150,8 +190,8 @@ class Admin {
      * Definición única de los campos de una pestaña.
      *
      * Estado no tiene campos. Necesarias y analítica son fijas: no se guardan.
-     * Banner y Categorías indican en cada campo la sección (id y título).
-     * General no lleva esa clave: sigue en una sola sección sin título.
+     * Cada campo puede llevar la clave «seccion» (id, título y, si hace falta, descripción).
+     * Sin ella, los campos van a una sola sección con título vacío: así empieza General.
      * La clave opcional «depende» es el interruptor que muestra ese campo.
      *
      * @return list<array<string, mixed>>
@@ -201,6 +241,14 @@ class Admin {
             'id' => 'preferencias',
             'titulo' => __('Preferencias', 'sjb-wp-cookies'),
         ];
+        $secDatosPolitica = [
+            'id' => 'datos_politica',
+            'titulo' => __('Datos para la política de cookies', 'sjb-wp-cookies'),
+            'descripcion' => __(
+                'Estos datos solo se usan para el texto de la política. No se traducen: valen para todos los idiomas.',
+                'sjb-wp-cookies'
+            ),
+        ];
 
         return match ($pestana) {
             Pestana::GENERAL => [
@@ -210,6 +258,8 @@ class Admin {
                     'clase' => 'sjb-wp-cookies-id-mayusculas',
                     'etiqueta' => __('ID del contenedor', 'sjb-wp-cookies'),
                     'descripcion' => __('Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager.', 'sjb-wp-cookies'),
+                    'pattern' => self::PATRON_CONTENEDOR_HTML,
+                    'title' => __('El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX.', 'sjb-wp-cookies'),
                 ],
                 [
                     'clave' => 'pagina_politica',
@@ -251,6 +301,53 @@ class Admin {
                     'tipo' => 'interruptor',
                     'etiqueta' => __('Borrar los datos al desinstalar', 'sjb-wp-cookies'),
                     'descripcion' => __('Si lo activas, al desinstalar el plugin se borran todos sus ajustes y textos, de todos los idiomas. Si no, se conservan por si lo vuelves a instalar. Las cookies que ya tienen los visitantes en su navegador no se pueden borrar: caducan solas.', 'sjb-wp-cookies'),
+                ],
+                [
+                    'clave' => 'titular',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Titular de la web', 'sjb-wp-cookies'),
+                    'descripcion' => __('Nombre o razón social del titular.', 'sjb-wp-cookies'),
+                    'seccion' => $secDatosPolitica,
+                ],
+                [
+                    'clave' => 'cif',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('CIF o NIF', 'sjb-wp-cookies'),
+                    'descripcion' => __('CIF o NIF del titular.', 'sjb-wp-cookies'),
+                    'seccion' => $secDatosPolitica,
+                ],
+                [
+                    'clave' => 'domicilio',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Domicilio', 'sjb-wp-cookies'),
+                    'descripcion' => __('Domicilio social del titular.', 'sjb-wp-cookies'),
+                    'seccion' => $secDatosPolitica,
+                ],
+                [
+                    'clave' => 'email',
+                    'tipo' => 'texto',
+                    'etiqueta' => __('Email de contacto', 'sjb-wp-cookies'),
+                    'descripcion' => __('Si el formato no vale, el navegador avisa y no deja guardar.', 'sjb-wp-cookies'),
+                    'tipoInput' => 'email',
+                    'seccion' => $secDatosPolitica,
+                ],
+                [
+                    'clave' => 'id_analytics',
+                    'tipo' => 'texto',
+                    'clase' => 'sjb-wp-cookies-id-mayusculas',
+                    'etiqueta' => __('ID de Analytics', 'sjb-wp-cookies'),
+                    'descripcion' => sprintf(
+                        /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
+                        __('Formato %s. Vacío: la cookie sale como _ga_…. Si el formato no vale, el navegador avisa y no deja guardar.', 'sjb-wp-cookies'),
+                        self::ID_ANALYTICS_EJEMPLO
+                    ),
+                    'pattern' => self::PATRON_ID_ANALYTICS_HTML,
+                    'title' => sprintf(
+                        /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
+                        __('El ID de Analytics no es válido. Usa el formato %s.', 'sjb-wp-cookies'),
+                        self::ID_ANALYTICS_EJEMPLO
+                    ),
+                    'seccion' => $secDatosPolitica,
                 ],
             ],
             Pestana::CATEGORIAS => [
@@ -424,8 +521,9 @@ class Admin {
      * Registra la opción y, en cada pestaña, sus secciones y campos.
      *
      * La sección sale de la clave opcional «seccion» del campo. Si no la trae,
-     * como en General, todos los campos van a una sola sección con título vacío.
+     * como al principio de General, los campos van a una sola sección con título vacío.
      * Se crea una sección nueva solo cuando cambia el id, en el orden de campos().
+     * Si la sección trae «descripcion», se pinta bajo el título.
      */
     public function registrarAjustes(): void {
         register_setting(Plugin::SLUG, Plugin::OPCION, [
@@ -445,9 +543,13 @@ class Admin {
 
             foreach ($this->campos($pestana) as $campo) {
                 $seccion = $campo['seccion'] ?? null;
+                $descripcionSeccion = '';
                 if (is_array($seccion) && is_string($seccion['id'] ?? null) && $seccion['id'] !== '') {
                     $idSeccion = $seccion['id'];
                     $tituloSeccion = is_string($seccion['titulo'] ?? null) ? $seccion['titulo'] : '';
+                    if (is_string($seccion['descripcion'] ?? null)) {
+                        $descripcionSeccion = $seccion['descripcion'];
+                    }
                 } else {
                     $idSeccion = $pestana->value;
                     $tituloSeccion = '';
@@ -457,7 +559,12 @@ class Admin {
                     add_settings_section(
                         $idSeccion,
                         esc_html($tituloSeccion),
-                        static function (): void {
+                        static function () use ($descripcionSeccion): void {
+                            if ($descripcionSeccion === '') {
+                                return;
+                            }
+
+                            echo '<p class="description">' . esc_html($descripcionSeccion) . '</p>';
                         },
                         $pagina
                     );
@@ -776,15 +883,26 @@ class Admin {
             }
         }
 
+        $tipoInput = ($campo['tipoInput'] ?? '') === 'email' ? 'email' : 'text';
+        $patron = is_string($campo['pattern'] ?? null) && $campo['pattern'] !== ''
+            ? ' pattern="' . esc_attr($campo['pattern']) . '"'
+            : '';
+        $tituloCampo = is_string($campo['title'] ?? null) && $campo['title'] !== ''
+            ? ' title="' . esc_attr($campo['title']) . '"'
+            : '';
+
         $html = match ($tipo) {
             'texto' => sprintf(
-                '<input type="text" class="regular-text%6$s" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s>',
+                '<input type="%7$s" class="regular-text%6$s" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s%8$s%9$s>',
                 esc_attr($id),
                 esc_attr($nombre),
                 esc_attr(is_string($valor) ? $valor : ''),
                 $placeholder,
                 $desactivado,
-                is_string($campo['clase'] ?? null) && $campo['clase'] !== '' ? ' ' . esc_attr($campo['clase']) : ''
+                is_string($campo['clase'] ?? null) && $campo['clase'] !== '' ? ' ' . esc_attr($campo['clase']) : '',
+                $tipoInput,
+                $patron,
+                $tituloCampo
             ),
             'area', 'html' => sprintf(
                 '<textarea class="large-text" rows="%1$d" id="%2$s" name="%3$s"%5$s%6$s>%4$s</textarea>',
@@ -982,9 +1100,14 @@ class Admin {
                 'errorPermiso' => __('No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página.', 'sjb-wp-cookies'),
                 'errorDesconocido' => __('Se ha producido un error inesperado.', 'sjb-wp-cookies'),
                 'cerrar' => __('Cerrar', 'sjb-wp-cookies'),
+                'cancelar' => __('Cancelar', 'sjb-wp-cookies'),
+                'insertarTitulo' => __('Sustituir el texto de la página', 'sjb-wp-cookies'),
+                'insertarAceptar' => __('Sustituir', 'sjb-wp-cookies'),
+                'avisoTitulo' => __('Falta el enlace a la política', 'sjb-wp-cookies'),
+                'avisoAceptar' => __('Guardar igualmente', 'sjb-wp-cookies'),
                 'avisoPolitica' => sprintf(
                     /* translators: %s: shortcode de la política de cookies, entre corchetes. */
-                    __('El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?', 'sjb-wp-cookies'),
+                    __('El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige.', 'sjb-wp-cookies'),
                     $shortcode
                 ),
             ],
@@ -1020,6 +1143,49 @@ class Admin {
                     Plugin::OPCION,
                     'contenedor_invalido',
                     __('El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX.', 'sjb-wp-cookies')
+                );
+
+                return '';
+            }
+
+            return $id;
+        }
+
+        if ($clave === 'email') {
+            $escrito = trim(sanitize_text_field(is_string($bruto) ? $bruto : ''));
+            if ($escrito === '') {
+                return '';
+            }
+
+            $email = sanitize_email($escrito);
+            if ($email === '' || !is_email($email)) {
+                add_settings_error(
+                    Plugin::OPCION,
+                    'email_invalido',
+                    __('El email de contacto no es válido.', 'sjb-wp-cookies')
+                );
+
+                return '';
+            }
+
+            return $email;
+        }
+
+        if ($clave === 'id_analytics') {
+            $id = strtoupper(sanitize_text_field(is_string($bruto) ? $bruto : ''));
+            if ($id === '') {
+                return '';
+            }
+
+            if (preg_match(self::PATRON_ID_ANALYTICS, $id) !== 1) {
+                add_settings_error(
+                    Plugin::OPCION,
+                    'id_analytics_invalido',
+                    sprintf(
+                        /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
+                        __('El ID de Analytics no es válido. Usa el formato %s.', 'sjb-wp-cookies'),
+                        self::ID_ANALYTICS_EJEMPLO
+                    )
                 );
 
                 return '';
@@ -1083,23 +1249,27 @@ class Admin {
         $url = $pagina === 0 ? '' : get_permalink($pagina);
 
         echo '<tr><th scope="row">' . esc_html__('Página de la política de cookies', 'sjb-wp-cookies') . '</th><td>';
+        $this->pintarResultadoInsercion();
         if ($pagina === 0 || !is_string($url) || $url === '') {
             echo '<div class="notice notice-warning inline"><p>';
             echo esc_html__('No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General.', 'sjb-wp-cookies');
             echo '</p></div>';
         } else {
+            $faltan = $this->datosFaltantesPolitica();
             $idiomas = function_exists('pll_languages_list') ? pll_languages_list(['fields' => 'slug']) : [];
+            $hayBoton = false;
             if (!is_array($idiomas) || $idiomas === []) {
                 echo '<p><a href="' . esc_url($url) . '">' . esc_html(get_the_title($pagina)) . '</a></p>';
+                $hayBoton = $this->pintarInsercionPolitica($pagina, '');
             } else {
                 foreach ($idiomas as $slug) {
                     if (!is_string($slug) || $slug === '') {
                         continue;
                     }
 
-                    $traducida = function_exists('pll_get_post') ? pll_get_post($pagina, $slug) : 0;
+                    $traducida = $this->paginaEnIdioma($pagina, $slug);
                     echo '<p><code>' . esc_html($slug) . '</code> ';
-                    if (is_int($traducida) && $traducida > 0) {
+                    if ($traducida > 0) {
                         $urlIdioma = get_permalink($traducida);
                         $titulo = get_the_title($traducida);
                         if (is_string($urlIdioma) && $urlIdioma !== '') {
@@ -1107,11 +1277,45 @@ class Admin {
                         } else {
                             echo esc_html($titulo);
                         }
+                        echo '</p>';
+                        if ($this->pintarInsercionPolitica($traducida, $slug)) {
+                            $hayBoton = true;
+                        }
                     } else {
                         echo esc_html__('Sin traducción: se enlaza la página original.', 'sjb-wp-cookies');
+                        echo '</p>';
                     }
-                    echo '</p>';
                 }
+            }
+
+            if ($faltan !== []) {
+                $urlGeneral = add_query_arg(
+                    [
+                        'page' => Plugin::SLUG,
+                        'tab' => Pestana::GENERAL->value,
+                    ],
+                    admin_url('options-general.php')
+                );
+                echo '<div class="notice notice-warning inline"><p>';
+                echo esc_html__('Para insertar el texto de la política falta:', 'sjb-wp-cookies');
+                echo '</p><ul class="ul-disc">';
+                foreach ($faltan as $etiqueta) {
+                    echo '<li>' . esc_html($etiqueta) . '</li>';
+                }
+                echo '</ul><p><a href="' . esc_url($urlGeneral) . '">'
+                    . esc_html__('Rellena los datos en la pestaña General', 'sjb-wp-cookies')
+                    . '</a></p>';
+                if (isset($faltan['privacidad'])) {
+                    echo '<p><a href="' . esc_url(admin_url('options-privacy.php')) . '">'
+                        . esc_html__('Ajustes → Privacidad', 'sjb-wp-cookies')
+                        . '</a></p>';
+                }
+                echo '</div>';
+            } elseif ($hayBoton) {
+                echo '<p class="description">' . esc_html__(
+                    'El texto lleva los datos de la pestaña General y de la web. Después se edita en la propia página. Revisa la tabla de cookies antes de publicarla: puede haber otras de plugins o servicios de la web.',
+                    'sjb-wp-cookies'
+                ) . '</p>';
             }
         }
         echo '</td></tr>';
@@ -1143,6 +1347,10 @@ class Admin {
     private function pintarTagManager(): void {
         $variante = class_exists('WooCommerce') ? 'tienda' : 'wordpress';
         $idCampo = Plugin::SLUG . '-id-analytics';
+        $idGuardado = Ajustes::instancia()->todos()['id_analytics'] ?? '';
+        if (!is_string($idGuardado)) {
+            $idGuardado = '';
+        }
 
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
         wp_nonce_field(self::ACCION_DESCARGAR_GTM);
@@ -1159,7 +1367,7 @@ class Admin {
         echo '<p><label for="' . esc_attr($idCampo) . '">'
             . esc_html__('ID de Analytics (opcional)', 'sjb-wp-cookies') . '</label><br>';
         echo '<input type="text" class="regular-text sjb-wp-cookies-id-mayusculas" id="' . esc_attr($idCampo)
-            . '" name="id_analytics" value="" pattern="' . esc_attr(self::PATRON_ID_ANALYTICS_HTML)
+            . '" name="id_analytics" value="' . esc_attr($idGuardado) . '" pattern="' . esc_attr(self::PATRON_ID_ANALYTICS_HTML)
             . '" title="' . esc_attr(sprintf(
                 /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
                 __('El ID de Analytics no es válido. Usa el formato %s.', 'sjb-wp-cookies'),
@@ -1167,11 +1375,11 @@ class Admin {
             )) . '"></p>';
         echo '<p class="description">' . esc_html(sprintf(
             /* translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX. */
-            __('Formato %1$s. Si lo dejas vacío, el JSON se descarga con %1$s y se escribe después en la variable «ID Analytics» de Tag Manager. El ID no se guarda en el plugin.', 'sjb-wp-cookies'),
+            __('Por defecto, el de la pestaña General. Si lo dejas vacío, el JSON se descarga con %s y se escribe después en la variable «ID Analytics» de Tag Manager.', 'sjb-wp-cookies'),
             self::ID_ANALYTICS_EJEMPLO
         )) . '</p>';
 
-        submit_button(__('Descargar JSON', 'sjb-wp-cookies'), 'secondary', 'submit', false);
+        submit_button(__('Descargar JSON', 'sjb-wp-cookies'), 'secondary', '', false);
 
         echo '<p class="description">' . esc_html__(
             'En Tag Manager, Administrador → Importar contenedor → elige el fichero → «Sobrescribir».',
@@ -1184,7 +1392,8 @@ class Admin {
      * Descarga el JSON del contenedor de Tag Manager.
      *
      * Comprueba el permiso y el nonce, la variante y el formato del ID antes de
-     * enviar cabeceras. El ID no se guarda. Si el nonce falla, check_admin_referer()
+     * enviar cabeceras. El ID de este formulario no se guarda: el de la pestaña
+     * General es otro campo. Si el nonce falla, check_admin_referer()
      * termina la petición con wp_die y 403.
      */
     public function descargarContenedor(): void {
@@ -1273,5 +1482,421 @@ class Admin {
         }
 
         return str_replace(self::ID_ANALYTICS_EJEMPLO, $idAnalytics, $contenido);
+    }
+
+    /**
+     * Formulario para insertar la política, o el aviso si ese idioma no tiene plantilla.
+     *
+     * Devuelve true si ha pintado el botón. El idioma vacío es el de la web, sin Polylang.
+     * Si faltan datos, no pinta el botón: el aviso va una sola vez en la fila.
+     */
+    private function pintarInsercionPolitica(int $pagina, string $idioma): bool {
+        if ($this->localePlantilla($idioma) === '') {
+            echo '<p>' . esc_html__('No hay texto de la política para este idioma.', 'sjb-wp-cookies') . '</p>';
+
+            return false;
+        }
+
+        if ($this->datosFaltantesPolitica() !== []) {
+            return false;
+        }
+
+        $post = get_post($pagina);
+        $titulo = $post instanceof \WP_Post ? get_the_title($post) : '';
+        $contenido = $post instanceof \WP_Post ? trim($post->post_content) : '';
+        $confirmar = '';
+        if ($contenido !== '' && $post instanceof \WP_Post) {
+            $tituloPagina = is_string($titulo) ? $titulo : '';
+            if (wp_revisions_enabled($post)) {
+                $confirmar = sprintf(
+                    /* translators: %s: título de la página. */
+                    __('La página “%s” ya tiene texto. Se sustituirá por el texto de la política. WordPress guarda una revisión con el texto anterior.', 'sjb-wp-cookies'),
+                    $tituloPagina
+                );
+            } else {
+                $confirmar = sprintf(
+                    /* translators: %s: título de la página. */
+                    __('La página “%s” ya tiene texto y se sustituirá por el texto de la política. Las revisiones están desactivadas en esta web: el texto anterior se perderá. Si quieres conservarlo, cópialo antes.', 'sjb-wp-cookies'),
+                    $tituloPagina
+                );
+            }
+        }
+
+        echo '<form method="post" class="sjb-wp-cookies-insertar-politica" action="'
+            . esc_url(admin_url('admin-post.php')) . '"'
+            . ($confirmar !== '' ? ' data-confirmar="' . esc_attr($confirmar) . '"' : '')
+            . '>';
+        wp_nonce_field(self::ACCION_INSERTAR_POLITICA);
+        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACCION_INSERTAR_POLITICA) . '">';
+        echo '<input type="hidden" name="idioma" value="' . esc_attr($idioma) . '">';
+        submit_button(__('Insertar el texto de la política', 'sjb-wp-cookies'), 'secondary', '', false);
+        echo '</form>';
+
+        return true;
+    }
+
+    /**
+     * Aviso de la última inserción, según el parámetro de la redirección.
+     */
+    private function pintarResultadoInsercion(): void {
+        $bruto = $_GET[self::ARG_RESULTADO_POLITICA] ?? '';
+        $codigo = sanitize_key(is_string($bruto) ? wp_unslash($bruto) : '');
+        if ($codigo === '') {
+            return;
+        }
+
+        if ($codigo === 'ok') {
+            $brutoId = $_GET['sjb_pagina'] ?? '';
+            $id = absint(is_scalar($brutoId) ? wp_unslash((string) $brutoId) : 0);
+            $post = $id > 0 ? get_post($id) : null;
+            if (!$post instanceof \WP_Post) {
+                return;
+            }
+
+            $titulo = get_the_title($post);
+            if (!is_string($titulo) || $titulo === '') {
+                $titulo = '#' . $id;
+            }
+
+            $editar = get_edit_post_link($id, 'raw');
+            if (is_string($editar) && $editar !== '') {
+                $paginaHtml = '<a href="' . esc_url($editar) . '">' . esc_html($titulo) . '</a>';
+            } else {
+                $paginaHtml = esc_html($titulo);
+            }
+
+            echo '<div class="notice notice-success inline"><p>';
+            echo wp_kses(
+                sprintf(
+                    /* translators: %s: título de la página, con enlace para editarla. */
+                    __('Se ha insertado el texto de la política en la página %s. Revisa la tabla de cookies antes de publicarla: puede haber otras de plugins o servicios de la web.', 'sjb-wp-cookies'),
+                    $paginaHtml
+                ),
+                self::HTML_PERMITIDO
+            );
+            echo '</p></div>';
+
+            return;
+        }
+
+        if ($codigo === 'faltan') {
+            $faltan = $this->datosFaltantesPolitica();
+            if ($faltan === []) {
+                return;
+            }
+
+            echo '<div class="notice notice-warning inline"><p>';
+            echo esc_html__('No se ha insertado el texto. Falta:', 'sjb-wp-cookies');
+            echo '</p><ul class="ul-disc">';
+            foreach ($faltan as $etiqueta) {
+                echo '<li>' . esc_html($etiqueta) . '</li>';
+            }
+            echo '</ul></div>';
+
+            return;
+        }
+
+        $mensaje = match ($codigo) {
+            'sin_pagina' => __('No se ha insertado nada: no hay página de la política de cookies para ese idioma.', 'sjb-wp-cookies'),
+            'elementor' => __('Esta página está hecha con Elementor. Pega el texto a mano en un widget de texto.', 'sjb-wp-cookies'),
+            'sin_texto' => __('No se ha podido leer el texto de la política para este idioma.', 'sjb-wp-cookies'),
+            'idioma' => __('El idioma no es válido.', 'sjb-wp-cookies'),
+            'error' => __('No se ha podido guardar el texto en la página.', 'sjb-wp-cookies'),
+            default => '',
+        };
+        if ($mensaje === '') {
+            return;
+        }
+
+        $clase = $codigo === 'error' ? 'notice-error' : 'notice-warning';
+        echo '<div class="notice ' . esc_attr($clase) . ' inline"><p>' . esc_html($mensaje) . '</p></div>';
+    }
+
+    /**
+     * Página en ese idioma.
+     *
+     * Sin Polylang o con idioma vacío, devuelve $id. Con Polylang, la traducción.
+     * Si no la hay, devuelve 0: insertar y Estado distinguen «sin traducción»
+     * de la página original. Privacidad y ajustes usan «?: $id» para quedarse
+     * con la original cuando falta la traducción.
+     */
+    private function paginaEnIdioma(int $id, string $idioma): int {
+        if ($idioma === '' || !function_exists('pll_languages_list')) {
+            return $id;
+        }
+
+        if ($id <= 0 || !function_exists('pll_get_post')) {
+            return 0;
+        }
+
+        $traducida = pll_get_post($id, $idioma);
+
+        return is_int($traducida) && $traducida > 0 ? $traducida : 0;
+    }
+
+    /**
+     * Locale de plantilla (es_ES, gl_ES, en_US) o cadena vacía si no hay texto.
+     *
+     * Con Polylang, el locale del idioma pedido. Sin él, get_locale(): el idioma
+     * de la web, no el del usuario del escritorio.
+     */
+    private function localePlantilla(string $idioma): string {
+        if (function_exists('pll_languages_list') && $idioma !== '') {
+            $locale = Textos::instancia()->datoIdioma($idioma, 'locale');
+        } else {
+            $locale = get_locale();
+        }
+
+        if ($locale === '' || strlen($locale) < 2) {
+            return '';
+        }
+
+        $prefijo = strtolower(substr($locale, 0, 2));
+
+        return self::PLANTILLAS_POLITICA[$prefijo] ?? '';
+    }
+
+    /**
+     * Datos que impiden insertar el texto, como clave => etiqueta.
+     *
+     * El ID de Analytics no está: es opcional.
+     *
+     * @return array<string, string>
+     */
+    private function datosFaltantesPolitica(): array {
+        $valores = Ajustes::instancia()->todos();
+        $etiquetas = [
+            'titular' => __('Titular de la web', 'sjb-wp-cookies'),
+            'cif' => __('CIF o NIF', 'sjb-wp-cookies'),
+            'domicilio' => __('Domicilio', 'sjb-wp-cookies'),
+            'email' => __('Email de contacto', 'sjb-wp-cookies'),
+        ];
+        $faltan = [];
+        foreach ($etiquetas as $clave => $etiqueta) {
+            $valor = $valores[$clave] ?? '';
+            if (!is_string($valor) || trim($valor) === '') {
+                $faltan[$clave] = $etiqueta;
+            }
+        }
+
+        $opcion = get_option('wp_page_for_privacy_policy');
+        $idPrivacidad = is_numeric($opcion) ? (int) $opcion : 0;
+        $pagina = $idPrivacidad > 0 ? get_post($idPrivacidad) : null;
+        if (!$pagina instanceof \WP_Post || $pagina->post_status === 'trash') {
+            $faltan['privacidad'] = __('La página de privacidad de WordPress (Ajustes → Privacidad)', 'sjb-wp-cookies');
+        }
+
+        return $faltan;
+    }
+
+    /**
+     * Inserta el texto de la política en la página del idioma pedido.
+     *
+     * No cambia el título ni el estado. El texto anterior queda en una revisión
+     * solo si la web tiene las revisiones activadas; si no, se pierde.
+     */
+    public function insertarPolitica(): void {
+        if (!current_user_can('manage_options')) {
+            wp_die(
+                esc_html__('No tienes permiso para insertar el texto de la política.', 'sjb-wp-cookies'),
+                '',
+                ['response' => 403]
+            );
+        }
+
+        check_admin_referer(self::ACCION_INSERTAR_POLITICA);
+
+        $brutoIdioma = $_POST['idioma'] ?? '';
+        $brutoIdioma = is_string($brutoIdioma) ? wp_unslash($brutoIdioma) : '';
+        $polylang = function_exists('pll_languages_list');
+        if ($polylang) {
+            $idioma = $this->normalizarIdioma($brutoIdioma);
+            if ($idioma === '') {
+                $this->redirigirEstado('idioma');
+            }
+        } else {
+            $idioma = '';
+        }
+
+        $pagina = $this->paginaEnIdioma(Ajustes::instancia()->paginaPolitica(), $idioma);
+
+        $post = $pagina > 0 ? get_post($pagina) : null;
+        if (!$post instanceof \WP_Post || $post->post_status === 'trash') {
+            $this->redirigirEstado('sin_pagina');
+        }
+
+        $modo = get_post_meta($pagina, '_elementor_edit_mode', true);
+        if ($modo === 'builder') {
+            $this->redirigirEstado('elementor');
+        }
+
+        if ($this->datosFaltantesPolitica() !== []) {
+            $this->redirigirEstado('faltan');
+        }
+
+        $texto = $this->textoPolitica($idioma);
+        if ($texto === '') {
+            $this->redirigirEstado('sin_texto');
+        }
+
+        if (!use_block_editor_for_post($post)) {
+            $limpio = preg_replace(self::PATRON_COMENTARIOS_WP, '', $texto);
+            if (!is_string($limpio) || trim($limpio) === '') {
+                $this->redirigirEstado('sin_texto');
+            }
+
+            $texto = $limpio;
+        }
+
+        $actualizado = wp_update_post([
+            'ID' => $pagina,
+            'post_content' => wp_slash($texto),
+        ], true);
+        if ($actualizado instanceof \WP_Error) {
+            $this->redirigirEstado('error');
+        }
+
+        $this->redirigirEstado('ok', ['sjb_pagina' => (string) $pagina]);
+    }
+
+    /**
+     * Texto de la plantilla del idioma, con marcadores y bloques condicionales resueltos.
+     *
+     * Cadena vacía si no hay plantilla o no se puede leer. Al terminar no quedan
+     * marcadores {{…}} ni comentarios sjb-si o sjb-fin.
+     */
+    public function textoPolitica(string $idioma = ''): string {
+        $sufijo = $this->localePlantilla($idioma);
+        if ($sufijo === '') {
+            return '';
+        }
+
+        $ruta = dirname(Plugin::ruta()) . '/plantillas/politica-cookies-' . $sufijo . '.html';
+        if (!is_readable($ruta)) {
+            return '';
+        }
+
+        $contenido = file_get_contents($ruta);
+        if (!is_string($contenido) || $contenido === '') {
+            return '';
+        }
+
+        $ajustes = Ajustes::instancia();
+        $valores = $ajustes->todos();
+        $marketingActivo = in_array(Categoria::MARKETING, $ajustes->categoriasActivas(), true);
+        $polylangActivo = false;
+        if (function_exists('pll_languages_list')) {
+            $lista = pll_languages_list(['fields' => 'slug']);
+            $polylangActivo = is_array($lista) && $lista !== [];
+        }
+
+        $resuelto = preg_replace_callback(
+            self::PATRON_BLOQUE_CONDICIONAL,
+            static function (array $coincidencia) use ($valores, $polylangActivo, $marketingActivo): string {
+                $condicion = $coincidencia[1];
+                $cumple = match ($condicion) {
+                    'polylang' => $polylangActivo,
+                    'woocommerce' => class_exists('WooCommerce'),
+                    'marketing' => $marketingActivo,
+                    'flotante' => !empty($valores['boton_flotante']),
+                    default => false,
+                };
+
+                return $cumple ? $coincidencia[2] : '';
+            },
+            $contenido
+        );
+        if (!is_string($resuelto)) {
+            return '';
+        }
+
+        $leer = static function (string $clave) use ($valores): string {
+            $valor = $valores[$clave] ?? '';
+
+            return is_string($valor) ? trim($valor) : '';
+        };
+
+        $email = $leer('email');
+        $resuelto = str_replace('mailto:{{email}}', 'mailto:' . esc_attr($email), $resuelto);
+
+        $host = wp_parse_url(home_url(), PHP_URL_HOST);
+        $dominio = is_string($host) ? $host : '';
+
+        $idAnalytics = strtoupper($leer('id_analytics'));
+        $cookieGa = preg_match(self::PATRON_ID_ANALYTICS, $idAnalytics) === 1
+            ? '_ga_' . substr($idAnalytics, 2)
+            : '_ga_…';
+
+        if ($idioma !== '' || function_exists('pll_languages_list')) {
+            $textos = Textos::instancia()->todos($idioma);
+        } else {
+            // get_locale() es el idioma de la web. En el escritorio, __() usa el del usuario.
+            $restaurar = switch_to_locale(get_locale());
+            try {
+                $textos = Textos::instancia()->todos();
+            } finally {
+                if ($restaurar) {
+                    restore_previous_locale();
+                }
+            }
+        }
+
+        $textoDe = static function (string $clave) use ($textos): string {
+            $valor = $textos[$clave] ?? '';
+
+            return esc_html(is_string($valor) ? $valor : '');
+        };
+
+        $opcion = get_option('wp_page_for_privacy_policy');
+        $idPrivacidad = is_numeric($opcion) ? (int) $opcion : 0;
+        $idPrivacidad = $this->paginaEnIdioma($idPrivacidad, $idioma) ?: $idPrivacidad;
+        $urlPrivacidad = $idPrivacidad > 0 ? get_permalink($idPrivacidad) : '';
+        $enlacePrivacidad = is_string($urlPrivacidad) ? $urlPrivacidad : '';
+
+        $idPolitica = $ajustes->paginaPolitica();
+        $idPolitica = $this->paginaEnIdioma($idPolitica, $idioma) ?: $idPolitica;
+        $urlPolitica = $idPolitica > 0 ? get_permalink($idPolitica) : '';
+        if (is_string($urlPolitica) && $urlPolitica !== '') {
+            $enlaceAjustes = $urlPolitica . '#sjb-cookies-ajustes';
+        } else {
+            $enlaceAjustes = '#sjb-cookies-ajustes';
+        }
+
+        $mapa = [
+            '{{titular}}' => esc_html($leer('titular')),
+            '{{cif}}' => esc_html($leer('cif')),
+            '{{domicilio}}' => esc_html($leer('domicilio')),
+            '{{email}}' => esc_html($email),
+            '{{dominio}}' => esc_html($dominio),
+            '{{enlace_privacidad}}' => esc_url($enlacePrivacidad),
+            '{{enlace_ajustes}}' => esc_url($enlaceAjustes),
+            '{{meses}}' => esc_html((string) $ajustes->mesesDuracion()),
+            '{{cookie_ga}}' => esc_html($cookieGa),
+            '{{boton_aceptar}}' => $textoDe('boton_aceptar'),
+            '{{boton_rechazar}}' => $textoDe('boton_rechazar'),
+            '{{boton_configurar}}' => $textoDe('boton_configurar'),
+            '{{boton_guardar}}' => $textoDe('boton_guardar'),
+            '{{boton_aceptar_todo}}' => $textoDe('boton_aceptar_todo'),
+            '{{boton_rechazar_todo}}' => $textoDe('boton_rechazar_todo'),
+            '{{siempre_activa}}' => $textoDe('siempre_activa'),
+        ];
+
+        return str_replace(array_keys($mapa), array_values($mapa), $resuelto);
+    }
+
+    /**
+     * Vuelve a la pestaña Estado con el resultado de la inserción.
+     *
+     * @param array<string, string> $extra
+     */
+    private function redirigirEstado(string $resultado, array $extra = []): void {
+        $argumentos = array_merge([
+            'page' => Plugin::SLUG,
+            'tab' => Pestana::ESTADO->value,
+            self::ARG_RESULTADO_POLITICA => $resultado,
+        ], $extra);
+
+        wp_safe_redirect(add_query_arg($argumentos, admin_url('options-general.php')));
+        exit;
     }
 }

@@ -5,6 +5,18 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
+## [1.5.0] - 2026-12-11
+
+### Añadido
+
+- En la pestaña General, sección «Datos para la política de cookies»: titular, CIF o NIF, domicilio, email de contacto e ID de Analytics. Sirven para todos los idiomas y solo se usan al generar el texto de la política.
+- En la pestaña Estado, el botón «Insertar el texto de la política» escribe en la página de cada idioma el texto del plugin (español, gallego e inglés), con esos datos y los de la web. Si faltan el titular, el CIF, el domicilio, el email o la página de privacidad, no hay botón: Estado lista lo que falta, con enlaces a General y a Privacidad. Si la página ya tiene texto, pide confirmación. El texto anterior queda en una revisión solo si la web tiene las revisiones activadas; si no, se pierde, y la confirmación lo avisa. Con el editor de bloques se insertan los bloques; con el editor clásico o WPBakery, el HTML sin comentarios de bloque; con Elementor no se inserta y se avisa. Hay que revisar la tabla de cookies antes de publicarla.
+
+### Cambiado
+
+- El campo «ID de Analytics» de la descarga del contenedor sale relleno con el ID de la pestaña General. Si se deja vacío, el JSON se descarga con G-XXXXXXXXXX.
+- Las confirmaciones del escritorio son una ventana propia en lugar de la del navegador.
+
 ## [1.4.0] - 2026-12-10
 
 ### Añadido

@@ -137,29 +137,37 @@ class Textos {
     }
 
     /**
-     * Textos finales del banner, calculados una vez por petición.
+     * Textos finales del banner.
+     *
+     * Sin idioma, usa el de la petición y guarda el resultado: en la web es el
+     * de la página y en el escritorio el del usuario. Con un idioma de Polylang,
+     * calcula ese idioma y no toca la caché.
+     * Si el locale está cambiado (is_locale_switched), tampoco guarda la caché:
+     * el texto de la política cambia al idioma de la web para no usar el del usuario.
      *
      * Las claves sin campo no están en la opción: texto() devuelve vacío y se queda el de por defecto.
-     * El texto propio es el del idioma de la página. Si está vacío, se usa el de por defecto,
-     * ya traducido: Polylang deja el locale de la página antes de llegar aquí.
+     * El texto propio es el del idioma pedido. Si está vacío, se usa el de por defecto, ya traducido.
      *
      * @return array<string, string>
      */
-    public function todos(): array {
-        if ($this->textos !== null) {
+    public function todos(string $idioma = ''): array {
+        $cachear = $idioma === '' && !is_locale_switched();
+        if ($cachear && $this->textos !== null) {
             return $this->textos;
         }
 
         $ajustes = Ajustes::instancia();
-        $idioma = $this->idioma();
+        $idiomaTexto = $idioma === '' ? $this->idioma() : $idioma;
         $textos = [];
-        foreach ($this->porDefecto() as $clave => $texto) {
-            $guardado = trim($ajustes->texto($clave, $idioma));
+        foreach ($this->porDefecto($idiomaTexto) as $clave => $texto) {
+            $guardado = trim($ajustes->texto($clave, $idiomaTexto));
             $textos[$clave] = $guardado !== '' ? $guardado : $texto;
         }
 
-        $this->textos = $textos;
+        if ($cachear) {
+            $this->textos = $textos;
+        }
 
-        return $this->textos;
+        return $textos;
     }
 }

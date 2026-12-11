@@ -41,6 +41,8 @@ class Ajustes {
      *
      * traducciones guarda los textos de los idiomas que no son el principal:
      * idioma => [ clave => texto ]. El principal sigue en las claves planas.
+     * titular, cif, domicilio, email e id_analytics son datos de la política,
+     * los mismos para todos los idiomas.
      *
      * @return array<string, mixed>
      */
@@ -52,6 +54,11 @@ class Ajustes {
             'meses' => 12,
             'retardo' => Retardo::IDLE->value,
             'borrar_al_desinstalar' => false,
+            'titular' => '',
+            'cif' => '',
+            'domicilio' => '',
+            'email' => '',
+            'id_analytics' => '',
             'marketing' => false,
             'preferencias' => false,
             'desc_necesarias' => '',

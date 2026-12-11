@@ -3,7 +3,7 @@
 # Este fichero se distribuye con la misma licencia que el plugin (GPL v2 o posterior).
 msgid ""
 msgstr ""
-"Project-Id-Version: SJB WP Cookies 1.4.0\n"
+"Project-Id-Version: SJB WP Cookies 1.5.0\n"
 "Report-Msgid-Bugs-To: https://www.sjbdixital.es\n"
 "POT-Creation-Date: 2026-12-04T10:33:44+00:00\n"
 "PO-Revision-Date: 2026-12-10 11:13+0100\n"
@@ -19,8 +19,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: sjb-wp-cookies.php
-#: src/Admin.php:124
-#: src/Admin.php:125
+#: src/Admin.php:164
+#: src/Admin.php:165
 msgid "SJB WP Cookies"
 msgstr "SJB WP Cookies"
 
@@ -40,376 +40,367 @@ msgstr "Banner de cookies propio, Consent Mode v2 e carga condicional de Google 
 msgid "Daniel \"Cancrexo\" Prol"
 msgstr "Daniel \"Cancrexo\" Prol"
 
-#: src/Admin.php:143
+#: src/Admin.php:183
 msgid "Ajustes"
 msgstr "Axustes"
 
-#: src/Admin.php:170
+#: src/Admin.php:210
 msgid "Vacío: se usa el texto de ejemplo que se ve en gris, en el idioma de cada página."
 msgstr "Baleiro: úsase o texto de exemplo que se ve en gris, no idioma de cada páxina."
 
-#: src/Admin.php:171
+#: src/Admin.php:211
 msgid "Admite enlaces, negrita, cursiva y saltos de línea."
 msgstr "Admite ligazóns, negra, cursiva e saltos de liña."
 
-#: src/Admin.php:174
+#: src/Admin.php:214
 msgid "Textos del aviso"
 msgstr "Textos do aviso"
 
-#: src/Admin.php:178
+#: src/Admin.php:218
 msgid "Textos de la ventana de configuración"
 msgstr "Textos da xanela de configuración"
 
-#: src/Admin.php:182
+#: src/Admin.php:222
 msgid "Aspecto del aviso"
 msgstr "Aspecto do aviso"
 
-#: src/Admin.php:186
-#: src/Admin.php:404
+#: src/Admin.php:226
+#: src/Admin.php:501
 msgid "Botón flotante"
 msgstr "Botón flotante"
 
-#: src/Admin.php:190
-#: src/Admin.php:260
+#: src/Admin.php:230
+#: src/Admin.php:357
 #: src/Enums/Categoria.php:29
 msgid "Necesarias"
 msgstr "Necesarias"
 
-#: src/Admin.php:194
-#: src/Admin.php:274
+#: src/Admin.php:234
+#: src/Admin.php:371
 #: src/Enums/Categoria.php:30
 msgid "Analítica"
 msgstr "Analítica"
 
-#: src/Admin.php:198
-#: src/Admin.php:288
+#: src/Admin.php:238
+#: src/Admin.php:385
 #: src/Enums/Categoria.php:31
 msgid "Marketing"
 msgstr "Márketing"
 
-#: src/Admin.php:202
-#: src/Admin.php:303
+#: src/Admin.php:242
+#: src/Admin.php:400
 #: src/Enums/Categoria.php:32
 msgid "Preferencias"
 msgstr "Preferencias"
 
-#: src/Admin.php:211
+#: src/Admin.php:259
 msgid "ID del contenedor"
 msgstr "ID do contedor"
 
-#: src/Admin.php:212
+#: src/Admin.php:260
 msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Formato GTM-XXXXXXX. Sen un ID válido non se carga Tag Manager."
 
-#: src/Admin.php:217
-#: src/Admin.php:1085
+#: src/Admin.php:267
+#: src/Admin.php:1251
 msgid "Página de la política de cookies"
 msgstr "Páxina da política de cookies"
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:220
+#: src/Admin.php:270
 #, php-format
 msgid "El shortcode %s enlaza a esta página. Úsalo en el mensaje del banner."
 msgstr "O shortcode %s liga a esta páxina. Úsao na mensaxe do banner."
 
-#: src/Admin.php:222
+#: src/Admin.php:272
 msgid "Con Polylang, elige la página en el idioma principal: en los demás idiomas se enlaza su traducción y, si no la tiene, esta."
 msgstr "Con Polylang, elixe a páxina no idioma principal: nos demais idiomas lígase a súa tradución e, se non a ten, esta."
 
-#: src/Admin.php:230
+#: src/Admin.php:280
 msgid "Versión de la política"
 msgstr "Versión da política"
 
-#: src/Admin.php:231
+#: src/Admin.php:281
 msgid "Sube este número para volver a pedir el consentimiento a todos los visitantes."
 msgstr "Sobe este número para volver pedir o consentimento a todos os visitantes."
 
-#: src/Admin.php:237
+#: src/Admin.php:287
 msgid "Duración de la elección (meses)"
 msgstr "Duración da elección (meses)"
 
-#: src/Admin.php:238
+#: src/Admin.php:288
 msgid "De 1 a 24 meses."
 msgstr "De 1 a 24 meses."
 
-#: src/Admin.php:245
+#: src/Admin.php:295
 msgid "Carga diferida"
 msgstr "Carga diferida"
 
-#: src/Admin.php:252
+#: src/Admin.php:302
 msgid "Borrar los datos al desinstalar"
 msgstr "Borrar os datos ao desinstalar"
 
-#: src/Admin.php:253
+#: src/Admin.php:303
 msgid "Si lo activas, al desinstalar el plugin se borran todos sus ajustes y textos, de todos los idiomas. Si no, se conservan por si lo vuelves a instalar. Las cookies que ya tienen los visitantes en su navegador no se pueden borrar: caducan solas."
 msgstr "Se o activas, ao desinstalar o plugin bórranse todos os seus axustes e textos, de todos os idiomas. Se non, consérvanse por se o volves instalar. As cookies que xa teñen os visitantes no seu navegador non se poden borrar: caducan soas."
 
-#: src/Admin.php:261
+#: src/Admin.php:358
 msgid "Siempre activa: el visitante no puede desactivarla."
 msgstr "Sempre activa: o visitante non pode desactivala."
 
-#: src/Admin.php:267
+#: src/Admin.php:364
 msgid "Descripción de las necesarias"
 msgstr "Descrición das necesarias"
 
-#: src/Admin.php:275
+#: src/Admin.php:372
 msgid "Siempre se muestra en el banner: el visitante decide si la acepta."
 msgstr "Sempre se mostra no banner: o visitante decide se a acepta."
 
-#: src/Admin.php:281
+#: src/Admin.php:378
 msgid "Descripción de la analítica"
 msgstr "Descrición da analítica"
 
-#: src/Admin.php:289
+#: src/Admin.php:386
 msgid "Desactivada: las señales de anuncios quedan siempre denegadas."
 msgstr "Desactivada: os sinais de anuncios quedan sempre denegados."
 
-#: src/Admin.php:295
+#: src/Admin.php:392
 msgid "Descripción del marketing"
 msgstr "Descrición do márketing"
 
-#: src/Admin.php:304
+#: src/Admin.php:401
 msgid "Desactivada: la señal de personalización queda siempre denegada."
 msgstr "Desactivada: o sinal de personalización queda sempre denegado."
 
-#: src/Admin.php:310
+#: src/Admin.php:407
 msgid "Descripción de las preferencias"
 msgstr "Descrición das preferencias"
 
-#: src/Admin.php:320
-#: src/Admin.php:360
+#: src/Admin.php:417
+#: src/Admin.php:457
 msgid "Título"
 msgstr "Título"
 
-#: src/Admin.php:327
+#: src/Admin.php:424
 msgid "Mensaje"
 msgstr "Mensaxe"
 
 #. translators: 1: shortcode de la política de cookies, entre corchetes. 2: aviso de texto vacío.
-#: src/Admin.php:330
+#: src/Admin.php:427
 #, php-format
 msgid "Obligatorio: escribe %1$s donde quieras que salga el enlace a la política de cookies. Sin él, el banner no enlaza a la política, y la AEPD (Agencia Española de Protección de Datos) lo exige. Admite enlaces, negrita, cursiva y saltos de línea. %2$s"
 msgstr "Obrigatorio: escribe %1$s onde queiras que saia a ligazón á política de cookies. Sen el, o banner non liga á política, e a AEPD (Agencia Española de Protección de Datos) esíxeo. Admite ligazóns, negra, cursiva e saltos de liña. %2$s"
 
-#: src/Admin.php:339
+#: src/Admin.php:436
 msgid "Botón Aceptar"
 msgstr "Botón Aceptar"
 
-#: src/Admin.php:346
+#: src/Admin.php:443
 msgid "Botón Rechazar"
 msgstr "Botón Rexeitar"
 
-#: src/Admin.php:353
+#: src/Admin.php:450
 msgid "Botón Configurar"
 msgstr "Botón Configurar"
 
-#: src/Admin.php:367
+#: src/Admin.php:464
 msgid "Botón Guardar"
 msgstr "Botón Gardar"
 
-#: src/Admin.php:374
+#: src/Admin.php:471
 msgid "Botón Aceptar todo"
 msgstr "Botón Aceptar todo"
 
-#: src/Admin.php:381
+#: src/Admin.php:478
 msgid "Botón Rechazar todo"
 msgstr "Botón Rexeitar todo"
 
-#: src/Admin.php:388
+#: src/Admin.php:485
 msgid "Texto «Siempre activa»"
 msgstr "Texto «Sempre activa»"
 
-#: src/Admin.php:389
+#: src/Admin.php:486
 msgid "Sale junto a las cookies necesarias."
 msgstr "Sae xunto ás cookies necesarias."
 
-#: src/Admin.php:395
+#: src/Admin.php:492
 msgid "Posición del aviso"
 msgstr "Posición do aviso"
 
-#: src/Admin.php:396
+#: src/Admin.php:493
 msgid "Barra arriba o abajo: la página sigue visible. Ventana en el centro: con un fondo semitransparente."
 msgstr "Barra arriba ou abaixo: a páxina segue visible. Xanela no centro: cun fondo semitransparente."
 
-#: src/Admin.php:405
+#: src/Admin.php:502
 msgid "Muestra abajo un botón redondo con un icono de cookie para que el visitante pueda cambiar su elección. Solo sale cuando ya ha elegido. Si ya tienes el enlace «Configurar cookies» en el pie o en el menú, no hace falta."
 msgstr "Mostra abaixo un botón redondo cunha icona de cookie para que o visitante poida cambiar a súa elección. Só sae cando xa elixiu. Se xa tes a ligazón «Configurar cookies» no pé de páxina ou no menú, non fai falta."
 
-#: src/Admin.php:411
+#: src/Admin.php:508
 msgid "Posición del botón flotante"
 msgstr "Posición do botón flotante"
 
-#: src/Admin.php:412
+#: src/Admin.php:509
 msgid "Abajo a la izquierda por defecto: a la derecha suele estar el botón de WhatsApp o del chat."
 msgstr "Abaixo á esquerda por defecto: á dereita adoita estar o botón de WhatsApp ou do chat."
 
-#: src/Admin.php:609
+#: src/Admin.php:716
 msgid "No tienes permiso para ver estos ajustes."
 msgstr "Non tes permiso para ver estes axustes."
 
-#: src/Admin.php:657
+#: src/Admin.php:764
 msgid "Estás viendo todos los idiomas. Elige un idioma en la barra superior para editar los textos."
 msgstr "Estás a ver todos os idiomas. Elixe un idioma na barra superior para editar os textos."
 
 #. translators: %s: nombre del idioma.
-#: src/Admin.php:671
+#: src/Admin.php:778
 #, php-format
 msgid "Textos del idioma: %s."
 msgstr "Textos do idioma: %s."
 
-#: src/Admin.php:768
+#: src/Admin.php:875
 msgid "— Ninguna —"
 msgstr "— Ningunha —"
 
-#: src/Admin.php:822
+#: src/Admin.php:940
 #: src/Textos.php:130
 msgid "Siempre activa"
 msgstr "Sempre activa"
 
-#: src/Admin.php:853
+#: src/Admin.php:971
 msgid "GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin."
 msgstr "GTM4WP ten o contedor activado. Pon a colocación do código en Off: o contedor cárgao este plugin."
 
-#: src/Admin.php:865
+#: src/Admin.php:983
 msgid "GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin."
 msgstr "GTM4WP ten o seu Consent Mode activo. Desactívao: o consentimento xestiónao este plugin."
 
-#: src/Admin.php:873
+#: src/Admin.php:991
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr "Site Kit está activo: comproba que non insire as etiquetas de Analytics nin de Tag Manager."
 
-#: src/Admin.php:881
+#: src/Admin.php:999
 msgid "WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos."
 msgstr "WooCommerce está activo e o tema non é The7. Os eventos de tenda deste plugin están pensados para os modelos de The7: comproba que as listaxes, a ficha, o carriño e a páxina de finalizar compra envían ben os eventos."
 
-#: src/Admin.php:917
+#: src/Admin.php:1035
 msgid "SJB WP Cookies ha detectado avisos de configuración."
 msgstr "SJB WP Cookies detectou avisos de configuración."
 
-#: src/Admin.php:923
+#: src/Admin.php:1041
 msgid "Ver la pestaña Estado"
 msgstr "Ver a lapela Estado"
 
-#: src/Admin.php:979
+#: src/Admin.php:1097
 msgid "Guardando…"
 msgstr "Gardando…"
 
-#: src/Admin.php:980
+#: src/Admin.php:1098
 msgid "No se ha podido conectar con el servidor."
 msgstr "Non se puido conectar co servidor."
 
-#: src/Admin.php:981
+#: src/Admin.php:1099
 msgid "El servidor ha tardado demasiado en responder."
 msgstr "O servidor tardou demasiado en responder."
 
-#: src/Admin.php:982
+#: src/Admin.php:1100
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr "Non tes permiso para facer isto ou a sesión caducou. Recarga a páxina."
 
-#: src/Admin.php:983
+#: src/Admin.php:1101
 msgid "Se ha producido un error inesperado."
 msgstr "Produciuse un erro inesperado."
 
-#: src/Admin.php:984
+#: src/Admin.php:1102
 msgid "Cerrar"
 msgstr "Pechar"
 
-#. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:987
-#, php-format
-msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige. ¿Guardar igualmente?"
-msgstr "A mensaxe non inclúe %s, así que o banner non ligará á política de cookies, e a AEPD (Agencia Española de Protección de Datos) esíxeo. ¿Gardar igualmente?"
-
-#: src/Admin.php:1022
+#: src/Admin.php:262
+#: src/Admin.php:1145
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr "O ID do contedor non é válido. Usa o formato GTM-XXXXXXX."
 
-#: src/Admin.php:1068
+#: src/Admin.php:1234
 msgid "Contenedor"
 msgstr "Contedor"
 
-#: src/Admin.php:1071
+#: src/Admin.php:1237
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr "Non hai un contedor válido. Tag Manager non se carga ata que haxa un ID co formato GTM-XXXXXXX."
 
-#: src/Admin.php:1078
+#: src/Admin.php:1244
 msgid "Contenedor de Tag Manager para importar"
 msgstr "Contedor de Tag Manager para importar"
 
-#: src/Admin.php:1088
+#: src/Admin.php:1255
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr "Non hai páxina da política de cookies. O banner non ligará á política: elíxea na lapela Xeral."
 
-#: src/Admin.php:1111
+#: src/Admin.php:1285
 msgid "Sin traducción: se enlaza la página original."
 msgstr "Sen tradución: lígase a páxina orixinal."
 
-#: src/Admin.php:1119
+#: src/Admin.php:1323
 msgid "Conflictos"
 msgstr "Conflitos"
 
-#: src/Admin.php:1121
+#: src/Admin.php:1325
 msgid "Sin conflictos detectados."
 msgstr "Sen conflitos detectados."
 
-#: src/Admin.php:1131
+#: src/Admin.php:1335
 msgid "Recordatorio"
 msgstr "Recordatorio"
 
-#: src/Admin.php:1132
+#: src/Admin.php:1336
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr "O contedor de Tag Manager non debe ter etiquetas de Consent Mode nin de banner de cookies: o consentimento xestiónao este plugin."
 
-#: src/Admin.php:1151
+#: src/Admin.php:1359
 msgid "¿Qué tipo de web es?"
 msgstr "¿Que tipo de web é?"
 
-#: src/Admin.php:1154
+#: src/Admin.php:1362
 msgid "Tienda"
 msgstr "Tenda"
 
-#: src/Admin.php:1157
+#: src/Admin.php:1365
 msgid "WordPress (sin tienda)"
 msgstr "WordPress (sen tenda)"
 
-#: src/Admin.php:1160
+#: src/Admin.php:1368
 msgid "ID de Analytics (opcional)"
 msgstr "ID de Analytics (opcional)"
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1165
-#: src/Admin.php:1224
+#: src/Admin.php:347
+#: src/Admin.php:1186
+#: src/Admin.php:1373
+#: src/Admin.php:1433
 #, php-format
 msgid "El ID de Analytics no es válido. Usa el formato %s."
 msgstr "O ID de Analytics non é válido. Usa o formato %s."
 
-#. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1170
-#, php-format
-msgid "Formato %1$s. Si lo dejas vacío, el JSON se descarga con %1$s y se escribe después en la variable «ID Analytics» de Tag Manager. El ID no se guarda en el plugin."
-msgstr "Formato %1$s. Se o deixas baleiro, o JSON descárgase con %1$s e escríbese despois na variable «ID Analytics» de Tag Manager. O ID non se garda no plugin."
-
-#: src/Admin.php:1174
+#: src/Admin.php:1382
 msgid "Descargar JSON"
 msgstr "Descargar JSON"
 
-#: src/Admin.php:1176
+#: src/Admin.php:1384
 msgid "En Tag Manager, Administrador → Importar contenedor → elige el fichero → «Sobrescribir»."
 msgstr "En Tag Manager, Administrador → Importar contedor → elixe o ficheiro → «Sobrescribir»."
 
-#: src/Admin.php:1193
+#: src/Admin.php:1402
 msgid "No tienes permiso para descargar el contenedor."
 msgstr "Non tes permiso para descargar o contedor."
 
-#: src/Admin.php:1205
+#: src/Admin.php:1414
 msgid "El tipo de web no es válido."
 msgstr "O tipo de web non é válido."
 
-#: src/Admin.php:1227
+#: src/Admin.php:1436
 msgid "Volver a la pestaña Estado"
 msgstr "Volver á lapela Estado"
 
-#: src/Admin.php:1237
+#: src/Admin.php:1446
 msgid "No se ha podido leer el contenedor de Tag Manager."
 msgstr "Non se puido ler o contedor de Tag Manager."
 
@@ -532,3 +523,167 @@ msgstr "Política de cookies"
 #: src/Textos.php:129
 msgid "Configurar cookies"
 msgstr "Configurar cookies"
+
+#: src/Admin.php:246
+msgid "Datos para la política de cookies"
+msgstr "Datos para a política de cookies"
+
+#: src/Admin.php:247
+msgid "Estos datos solo se usan para el texto de la política. No se traducen: valen para todos los idiomas."
+msgstr "Estes datos só se usan para o texto da política. Non se traducen: valen para todos os idiomas."
+
+#: src/Admin.php:308
+#: src/Admin.php:1669
+msgid "Titular de la web"
+msgstr "Titular da web"
+
+#: src/Admin.php:309
+msgid "Nombre o razón social del titular."
+msgstr "Nome ou razón social do titular."
+
+#: src/Admin.php:315
+#: src/Admin.php:1670
+msgid "CIF o NIF"
+msgstr "CIF ou NIF"
+
+#: src/Admin.php:316
+msgid "CIF o NIF del titular."
+msgstr "CIF ou NIF do titular."
+
+#: src/Admin.php:322
+#: src/Admin.php:1671
+msgid "Domicilio"
+msgstr "Domicilio"
+
+#: src/Admin.php:323
+msgid "Domicilio social del titular."
+msgstr "Domicilio social do titular."
+
+#: src/Admin.php:329
+#: src/Admin.php:1672
+msgid "Email de contacto"
+msgstr "Correo electrónico de contacto"
+
+#: src/Admin.php:338
+msgid "ID de Analytics"
+msgstr "ID de Analytics"
+
+#: src/Admin.php:1165
+msgid "El email de contacto no es válido."
+msgstr "O correo electrónico de contacto non é válido."
+
+#: src/Admin.php:1315
+msgid "El texto lleva los datos de la pestaña General y de la web. Después se edita en la propia página. Revisa la tabla de cookies antes de publicarla: puede haber otras de plugins o servicios de la web."
+msgstr "O texto leva os datos da lapela Xeral e da web. Despois edítase na propia páxina. Revisa a táboa de cookies antes de publicala: pode haber outras de plugins ou servizos da web."
+
+#. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
+#: src/Admin.php:1378
+#, php-format
+msgid "Por defecto, el de la pestaña General. Si lo dejas vacío, el JSON se descarga con %s y se escribe después en la variable «ID Analytics» de Tag Manager."
+msgstr "Por defecto, o da lapela Xeral. Se o deixas baleiro, o JSON descárgase con %s e escríbese despois na variable «ID Analytics» de Tag Manager."
+
+#: src/Admin.php:1495
+msgid "No hay texto de la política para este idioma."
+msgstr "Non hai texto da política para este idioma."
+
+#: src/Admin.php:1532
+msgid "Insertar el texto de la política"
+msgstr "Inserir o texto da política"
+
+#: src/Admin.php:1600
+msgid "No se ha insertado nada: no hay página de la política de cookies para ese idioma."
+msgstr "Non se inseriu nada: non hai páxina da política de cookies para ese idioma."
+
+#: src/Admin.php:1601
+msgid "Esta página está hecha con Elementor. Pega el texto a mano en un widget de texto."
+msgstr "Esta páxina está feita con Elementor. Pega o texto á man nun widget de texto."
+
+#: src/Admin.php:1602
+msgid "No se ha podido leer el texto de la política para este idioma."
+msgstr "Non se puido ler o texto da política para este idioma."
+
+#: src/Admin.php:1603
+msgid "El idioma no es válido."
+msgstr "O idioma non é válido."
+
+#: src/Admin.php:1604
+msgid "No se ha podido guardar el texto en la página."
+msgstr "Non se puido gardar o texto na páxina."
+
+#. translators: %s: título de la página, con enlace para editarla.
+#: src/Admin.php:1572
+#, php-format
+msgid "Se ha insertado el texto de la política en la página %s. Revisa la tabla de cookies antes de publicarla: puede haber otras de plugins o servicios de la web."
+msgstr "Inseriuse o texto da política na páxina %s. Revisa a táboa de cookies antes de publicala: pode haber outras de plugins ou servizos da web."
+
+#: src/Admin.php:1686
+msgid "La página de privacidad de WordPress (Ajustes → Privacidad)"
+msgstr "A páxina de privacidade de WordPress (Axustes → Privacidade)"
+
+#: src/Admin.php:1589
+msgid "No se ha insertado el texto. Falta:"
+msgstr "Non se inseriu o texto. Falta:"
+
+#: src/Admin.php:1701
+msgid "No tienes permiso para insertar el texto de la política."
+msgstr "Non tes permiso para inserir o texto da política."
+
+#: src/Admin.php:1300
+msgid "Para insertar el texto de la política falta:"
+msgstr "Para inserir o texto da política falta:"
+
+#: src/Admin.php:1306
+msgid "Rellena los datos en la pestaña General"
+msgstr "Enche os datos na lapela Xeral"
+
+#: src/Admin.php:1310
+msgid "Ajustes → Privacidad"
+msgstr "Axustes → Privacidade"
+
+#: src/Admin.php:1103
+msgid "Cancelar"
+msgstr "Cancelar"
+
+#: src/Admin.php:1104
+msgid "Sustituir el texto de la página"
+msgstr "Substituír o texto da páxina"
+
+#: src/Admin.php:1105
+msgid "Sustituir"
+msgstr "Substituír"
+
+#: src/Admin.php:1106
+msgid "Falta el enlace a la política"
+msgstr "Falta a ligazón á política"
+
+#: src/Admin.php:1107
+msgid "Guardar igualmente"
+msgstr "Gardar igualmente"
+
+#. translators: %s: shortcode de la política de cookies, entre corchetes.
+#: src/Admin.php:1110
+#, php-format
+msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige."
+msgstr "A mensaxe non inclúe %s, así que o banner non ligará á política de cookies, e a AEPD (Agencia Española de Protección de Datos) esíxeo."
+
+#. translators: %s: título de la página.
+#: src/Admin.php:1513
+#, php-format
+msgid "La página “%s” ya tiene texto. Se sustituirá por el texto de la política. WordPress guarda una revisión con el texto anterior."
+msgstr "A páxina “%s” xa ten texto. Substituirase polo texto da política. WordPress garda unha revisión co texto anterior."
+
+#. translators: %s: título de la página.
+#: src/Admin.php:1519
+#, php-format
+msgid "La página “%s” ya tiene texto y se sustituirá por el texto de la política. Las revisiones están desactivadas en esta web: el texto anterior se perderá. Si quieres conservarlo, cópialo antes."
+msgstr "A páxina “%s” xa ten texto e substituirase polo texto da política. As revisións están desactivadas nesta web: o texto anterior perderase. Se queres conservalo, cópiao antes."
+
+#: src/Admin.php:330
+msgid "Si el formato no vale, el navegador avisa y no deja guardar."
+msgstr "Se o formato non vale, o navegador avisa e non deixa gardar."
+
+#. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
+#: src/Admin.php:341
+#, php-format
+msgid "Formato %s. Vacío: la cookie sale como _ga_…. Si el formato no vale, el navegador avisa y no deja guardar."
+msgstr "Formato %s. Baleiro: a cookie sae como _ga_…. Se o formato non vale, o navegador avisa e non deixa gardar."

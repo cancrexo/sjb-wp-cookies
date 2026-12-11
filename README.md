@@ -1,6 +1,6 @@
 # SJB WP Cookies
 
-Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.4.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
+Plugin privado (no se publica) para poner el banner de cookies y cargar Google Tag Manager solo cuando toca. Versión 1.5.0. Esta guía es para instalarlo y dejarlo funcionando en cada web.
 
 ## Qué hace
 
@@ -35,19 +35,25 @@ Un campo de texto vacío no se rellena solo: en gris se ve el texto de ejemplo, 
 
 | Campo | Para qué sirve | Por defecto |
 |---|---|---|
-| **ID del contenedor** | El ID del contenedor de Tag Manager. Tiene que ser `GTM-` seguido de letras o números (`GTM-XXXXXXX`). Al escribir se ve en mayúsculas y se guarda en mayúsculas. Si está vacío o no cumple el formato, no se carga Tag Manager y no se muestra el banner. Un ID mal escrito se rechaza, se vacía y WordPress avisa: «El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX.» | Vacío |
+| **ID del contenedor** | El ID del contenedor de Tag Manager. Tiene que ser `GTM-` seguido de letras o números (`GTM-XXXXXXX`). Al escribir se ve en mayúsculas y se guarda en mayúsculas. Si está vacío, no se carga Tag Manager y no se muestra el banner. Si el formato no vale, el navegador avisa y no deja guardar. | Vacío |
 | **Página de la política de cookies** | La página a la que enlaza `[sjb_cookies_politica]`. Un shortcode es un texto entre corchetes que WordPress sustituye por otra cosa; este se sustituye por el enlace a la política. El desplegable incluye **— Ninguna —**. Sin página elegida, ese shortcode no pinta nada. Con Polylang se elige una sola vez, en el idioma principal; el detalle está en [Idiomas](#idiomas). | Ninguna |
 | **Versión de la política** | Número entero, como mínimo 1. Es el número de versión de la política, no el del plugin. Si lo subes, la cookie antigua deja de valer y todos los visitantes vuelven a ver el banner. | `1` |
 | **Duración de la elección (meses)** | Cuántos meses se recuerda la elección. De 1 a 24. Cada mes cuenta como 30 días (12 meses son 360 días). | `12` |
 | **Carga diferida** | Cuándo se inserta Tag Manager, una vez decidido que toca cargarlo. **Cuando el navegador queda libre, tras cargar la página** (`idle`): después de que la página haya cargado, en un hueco libre del navegador, como mucho a los 2 segundos. **A la primera interacción** (`interaccion`): al primer desplazamiento, clic, tecla o toque, o a los 5 segundos si no hay ninguno. | Cuando el navegador queda libre, tras cargar la página |
 | **Borrar los datos al desinstalar** | Interruptor apagado: al borrar el plugin se conservan los ajustes, por si se vuelve a instalar. Encendido: se borra la opción con todos los ajustes y los textos de todos los idiomas. Las cookies que ya tienen los visitantes no se pueden borrar desde aquí: caducan solas. Desactivar el plugin no borra nada; el interruptor solo se mira al desinstalar (borrar) el plugin. | Apagado |
+| **Datos para la política de cookies** | Sección al final de la pestaña. Estos datos solo se usan para generar el texto de la política. No se traducen: valen para todos los idiomas. | — |
+| **Titular de la web** | Nombre o razón social del titular. | Vacío |
+| **CIF o NIF** | CIF o NIF del titular. | Vacío |
+| **Domicilio** | Domicilio social del titular. | Vacío |
+| **Email de contacto** | Email que aparece en la política. Si el formato no vale, el navegador avisa y no deja guardar. | Vacío |
+| **ID de Analytics** | Formato `G-` y 10 caracteres, como `G-XXXXXXXXXX`. Al escribir se ve en mayúsculas. Si está vacío, en el texto de la política la cookie sale como `_ga_…`. Si el formato no vale, el navegador avisa y no deja guardar. También rellena el campo de la descarga del contenedor, en la pestaña Estado. | Vacío |
 
 ### Banner
 
 | Campo | Para qué sirve | Por defecto |
 |---|---|---|
 | **Título** | Título de la primera capa del banner. | Vacío. Ejemplo: «Usamos cookies» |
-| **Mensaje** | Texto del banner. Admite enlaces, negrita, cursiva y saltos de línea. Tiene que incluir el shortcode `[sjb_cookies_politica]` en el punto donde debe salir el enlace a la política: no se añade solo, y la AEPD (Agencia Española de Protección de Datos) exige ese enlace. Si escribes un mensaje y no lleva el shortcode, el navegador pide confirmación antes de guardar; Cancelar no guarda. Un mensaje vacío no pide confirmación, porque el ejemplo ya lleva el shortcode. En el banner solo se ejecuta este shortcode: otro shortcode pegado en el mensaje se queda como texto. | Vacío. El ejemplo es: «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites. [sjb_cookies_politica texto="Consulta nuestra política de cookies."]» |
+| **Mensaje** | Texto del banner. Admite enlaces, negrita, cursiva y saltos de línea. Tiene que incluir el shortcode `[sjb_cookies_politica]` en el punto donde debe salir el enlace a la política: no se añade solo, y la AEPD (Agencia Española de Protección de Datos) exige ese enlace. Si escribes un mensaje y no lleva el shortcode, sale una ventana de confirmación antes de guardar; Cancelar no guarda. Un mensaje vacío no pide confirmación, porque el ejemplo ya lleva el shortcode. En el banner solo se ejecuta este shortcode: otro shortcode pegado en el mensaje se queda como texto. | Vacío. El ejemplo es: «Usamos cookies propias y de terceros para analizar cómo se usa la web. Puedes aceptarlas, rechazarlas o elegir cuáles permites. [sjb_cookies_politica texto="Consulta nuestra política de cookies."]» |
 | **Botón Aceptar** | Texto del botón que acepta las categorías activas. | Vacío. Ejemplo: «Aceptar» |
 | **Botón Rechazar** | Texto del botón que las rechaza. | Vacío. Ejemplo: «Rechazar» |
 | **Botón Configurar** | Texto del botón que abre la ventana de categorías. | Vacío. Ejemplo: «Configurar» |
@@ -91,11 +97,11 @@ Tag Manager se carga si está aceptada la analítica **o** el marketing. Con los
 No guarda los ajustes. Sirve para ver si la web está lista y para descargar el contenedor de Tag Manager.
 
 - **Contenedor.** El ID en uso, o un aviso si no hay ninguno con el formato `GTM-XXXXXXX`.
-- **Contenedor de Tag Manager para importar.** Descarga el JSON para importarlo en Tag Manager. El ID de Analytics no se guarda.
+- **Contenedor de Tag Manager para importar.** Descarga el JSON para importarlo en Tag Manager.
   - **Tipo de web.** **Tienda** o **WordPress (sin tienda)**. Viene en Tienda si WooCommerce está activo.
-  - **ID de Analytics (opcional).** Formato `G-` y 10 letras o números, como `G-XXXXXXXXXX`. Vacío: el JSON se descarga con `G-XXXXXXXXXX` y ese valor se cambia después en la variable «ID Analytics» de Tag Manager. Si el formato no vale, el navegador avisa y no se descarga. Al escribir se ve en mayúsculas.
+  - **ID de Analytics (opcional).** Sale relleno con el de la pestaña General. Formato `G-` y 10 letras o números, como `G-XXXXXXXXXX`. Si lo dejas vacío, el JSON se descarga con `G-XXXXXXXXXX` y ese valor se escribe después en la variable «ID Analytics» de Tag Manager. Si el formato no vale, el navegador avisa y no se descarga. Al escribir se ve en mayúsculas. Lo que escribas aquí solo entra en el JSON de esta descarga: el ID que se guarda es el de la pestaña General.
   - Botón **Descargar JSON**.
-- **Página de la política de cookies.** Un enlace a la página elegida, o un aviso si falta. Con Polylang, una línea por idioma (ver [Idiomas](#idiomas)).
+- **Página de la política de cookies.** Un enlace a la página elegida, o un aviso si falta. Con Polylang, una línea por idioma (ver [Idiomas](#idiomas)). Debajo de cada página cuyo idioma tiene texto, el botón **Insertar el texto de la política**. El detalle está en [Insertar el texto de la política de cookies](#insertar-el-texto-de-la-política-de-cookies).
 - **Conflictos.** «Sin conflictos detectados.», o uno o varios de estos avisos, con el texto del plugin:
   - «GTM4WP tiene el contenedor activado. Pon la colocación del código en Off: el contenedor lo carga este plugin.»
   - «GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin.» El Consent Mode es la orden a Google que se explica en [Qué hace](#qué-hace).
@@ -176,9 +182,27 @@ Hay que escribirlo dentro del mensaje del banner. Fuera del banner se puede usar
 
 PHP no lee esta cookie. Así la página se puede cachear: la decisión se toma en el navegador.
 
+## Insertar el texto de la política de cookies
+
+En la pestaña Estado, debajo de la página de la política de cada idioma, el botón **Insertar el texto de la política** escribe en esa página un texto de partida. Lleva los datos de la sección «Datos para la política de cookies» (titular, CIF o NIF, domicilio y email) y los de la web: el dominio, el enlace a la página de privacidad (Ajustes → Privacidad), el enlace para abrir la ventana de configuración, los meses de la elección, el nombre de la cookie de Analytics (si hay ID) y los textos de los botones. El ID de Analytics es opcional: si falta, la cookie sale como `_ga_…`.
+
+Hace falta que estén rellenos el titular, el CIF o NIF, el domicilio y el email, y que WordPress tenga una página de privacidad. Si falta algo, en vez del botón la pestaña Estado lista lo que falta, con enlaces a General y a Privacidad.
+
+Hay texto para español, gallego e inglés. El idioma sale de la página: con Polylang, el de cada traducción; sin Polylang, el de la web. Si un idioma no tiene texto, en vez del botón se lee «No hay texto de la política para este idioma». Si con Polylang un idioma no tiene la página traducida, no hay botón: se sigue enlazando la página original.
+
+Si la página ya tiene texto, sale una ventana de confirmación. Al aceptar, el texto nuevo sustituye al anterior. El texto anterior queda en una revisión solo si la web tiene las revisiones activadas: se puede recuperar desde el historial de la página. Si no, se pierde, y la confirmación lo avisa. El título y el estado de la página no cambian. Después el texto se edita en la propia página.
+
+Según el editor de esa página:
+
+- **Editor de bloques (Gutenberg).** Se insertan los bloques del texto.
+- **Editor clásico o WPBakery.** Se inserta el mismo texto en HTML, sin los comentarios de bloque.
+- **Elementor.** No se inserta nada. Hay que pegar el texto a mano en un widget de texto. El aviso dice: «Esta página está hecha con Elementor. Pega el texto a mano en un widget de texto».
+
+Antes de publicar, revisa la tabla de cookies: el texto incluye las del plugin, las de WordPress y las de Google Analytics, y las de Polylang, WooCommerce o marketing solo si esa web las usa. Puede haber otras de plugins o servicios que el texto no conoce. El método para sacarlas está en [Tabla de cookies de la política, con ayuda de una IA](#tabla-de-cookies-de-la-política-con-ayuda-de-una-ia).
+
 ## Texto de la política de cookies
 
-Este plugin no redacta la política de cookies: cada web tiene la suya, en la página que se elige en la pestaña General. Antes de dar una web por migrada, comprueba que su texto cumple esta lista.
+El botón de la pestaña Estado puede dejar un texto de partida, como se explica en [Insertar el texto de la política de cookies](#insertar-el-texto-de-la-política-de-cookies). Cada web lo revisa en su página. Antes de dar una web por migrada, comprueba que su texto cumple esta lista.
 
 - [ ] **Google Analytics, nombrado.** Dice que las cookies de analítica las pone Google Analytics (Google), no solo «cookies de analítica». El banner también lo dice.
 - [ ] **Cookies de Analytics y su duración.** Aparecen `_ga` y `_ga_…` (2 años), y `_gid` solo si aparece en la lista de cookies del navegador. Son datos de Google: comprueba en su documentación que siguen siendo esos antes de publicar. Las de anuncios (`_gcl_…`) solo se mencionan si en esa web está activado «Marketing».

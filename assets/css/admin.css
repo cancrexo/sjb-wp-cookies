@@ -247,3 +247,134 @@ input[type="checkbox"].sjb-switch:checked:disabled {
 .sjb-wp-cookies-id-mayusculas {
     text-transform: uppercase;
 }
+
+/* sjb-confirm, 2026-12-11 */
+.sjb-confirm {
+    --sjb-confirm-fondo: #fff; /* fondo de la caja */
+    --sjb-confirm-texto: #1d2327; /* color del texto */
+    --sjb-confirm-acento: #2271b1; /* botón de aceptar y anillo de foco */
+    --sjb-confirm-peligro: #d63638; /* botón de aceptar cuando la acción es destructiva */
+    --sjb-confirm-radio: 0.25rem; /* radio de la caja y de los botones */
+    --sjb-confirm-ancho: 28rem; /* ancho del diálogo */
+
+    box-sizing: border-box;
+    width: var(--sjb-confirm-ancho);
+    max-width: calc(100% - 2rem);
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--sjb-confirm-texto);
+    font: inherit;
+}
+
+.sjb-confirm::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.sjb-confirm__caja {
+    box-sizing: border-box;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--sjb-confirm-radio);
+    background: var(--sjb-confirm-fondo);
+    color: inherit;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.28);
+}
+
+.sjb-confirm__titulo {
+    margin: 0 0 0.5rem;
+    color: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.sjb-confirm__texto {
+    margin: 0 0 1.25rem;
+    color: inherit;
+    font-size: inherit;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.sjb-confirm__botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/*
+ * button.sjb-confirm__boton dentro de .sjb-confirm es (0, 2, 1): gana a
+ * .wp-core-ui .button (0, 2, 0). Con :hover, :active o :focus queda (0, 3, 1)
+ * y gana a .wp-core-ui .button:focus (0, 3, 0). Sin !important.
+ * Neutralizan estilos de botón del host (por ejemplo, buttons.css de WordPress).
+ */
+.sjb-confirm button.sjb-confirm__boton,
+.sjb-confirm button.sjb-confirm__boton:hover,
+.sjb-confirm button.sjb-confirm__boton:active,
+.sjb-confirm button.sjb-confirm__boton:focus {
+    box-sizing: border-box;
+    display: inline-block;
+    margin: 0;
+    padding: 0.4rem 0.9rem;
+    min-height: 0;
+    border: 1px solid #8c8f94;
+    border-radius: var(--sjb-confirm-radio);
+    background: var(--sjb-confirm-fondo);
+    color: var(--sjb-confirm-texto);
+    box-shadow: none;
+    font: inherit;
+    line-height: 1.4;
+    white-space: normal;
+    vertical-align: middle;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: 2px solid transparent;
+    outline-offset: 0;
+}
+
+.sjb-confirm button.sjb-confirm__boton--aceptar,
+.sjb-confirm button.sjb-confirm__boton--aceptar:hover,
+.sjb-confirm button.sjb-confirm__boton--aceptar:active,
+.sjb-confirm button.sjb-confirm__boton--aceptar:focus {
+    border-color: var(--sjb-confirm-acento);
+    background: var(--sjb-confirm-acento);
+    color: #fff;
+}
+
+.sjb-confirm button.sjb-confirm__boton--peligro,
+.sjb-confirm button.sjb-confirm__boton--peligro:hover,
+.sjb-confirm button.sjb-confirm__boton--peligro:active,
+.sjb-confirm button.sjb-confirm__boton--peligro:focus {
+    border-color: var(--sjb-confirm-peligro);
+    background: var(--sjb-confirm-peligro);
+    color: #fff;
+}
+
+.sjb-confirm button.sjb-confirm__boton:focus-visible {
+    outline: 2px solid var(--sjb-confirm-acento);
+    outline-offset: 2px;
+}
+
+.sjb-confirm button.sjb-confirm__boton--peligro:focus-visible {
+    outline-color: var(--sjb-confirm-peligro);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sjb-confirm__caja {
+        animation: sjb-confirm-entrada 0.15s ease;
+    }
+}
+
+@keyframes sjb-confirm-entrada {
+    from {
+        opacity: 0;
+    }
+}
