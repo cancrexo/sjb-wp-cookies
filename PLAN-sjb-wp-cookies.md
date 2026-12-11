@@ -516,6 +516,8 @@ Decidido el 2026-12-11. El plugin lleva el texto de la política como plantilla 
     - [x] Hecha por Cursor y revisada (2026-12-11), con dos correcciones: la confirmación avisa si las revisiones están desactivadas (lo están en wp.lan, woo.lan y producción) y se simplificó de 12 a 7 funciones nuevas (`paginaEnIdioma()` para la traducción de páginas).
     - [ ] Pruebas en wp.lan.
     - [ ] Pruebas en woo.lan (Polylang y WooCommerce).
+- [x] **V15-C:** tabla de cookies en el móvil como fichas: clase `sjb-cookies-tabla` en las plantillas, `data-label` añadidos al mostrar la página (filtro de `the_content`, una función nueva en `Frontend`) y CSS en `banner.css` con `attr(data-label)`. Prompt entregado el 2026-12-11 13:34 (para después del commit de la V15-B). Simplificada en la revisión (el filtro pasó de 135 a 15 líneas) y probada en wp.lan. (2026-12-11, commit «📱 Tabla de cookies en fichas en el móvil, activable y con ancho», junto con la V15-D)
+- [~] **V15-D:** opción en General para activar las fichas y elegir el ancho (interruptor y número, 767 px por defecto). Las reglas pasan de `banner.css` a `assets/css/tabla-fichas.css` y se añaden en línea con `wp_add_inline_style()` con el ancho guardado (en un `@media` no se pueden usar variables). Prompt entregado el 2026-12-11 14:01. Hecha por Cursor y revisada; pendiente de probar en wp.lan. Va en el mismo commit que la V15-C, que aún no estaba commiteada.
 
 ## [x] Cambios pendientes
 

@@ -42,7 +42,8 @@ class Ajustes {
      * traducciones guarda los textos de los idiomas que no son el principal:
      * idioma => [ clave => texto ]. El principal sigue en las claves planas.
      * titular, cif, domicilio, email e id_analytics son datos de la política,
-     * los mismos para todos los idiomas.
+     * los mismos para todos los idiomas. tabla_fichas y ancho_fichas son
+     * las fichas de la tabla de cookies en el móvil.
      *
      * @return array<string, mixed>
      */
@@ -59,6 +60,8 @@ class Ajustes {
             'domicilio' => '',
             'email' => '',
             'id_analytics' => '',
+            'tabla_fichas' => true,
+            'ancho_fichas' => 767,
             'marketing' => false,
             'preferencias' => false,
             'desc_necesarias' => '',

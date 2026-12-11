@@ -11,6 +11,7 @@ y este proyecto sigue el [versionado semántico](https://semver.org/lang/es/).
 
 - En la pestaña General, sección «Datos para la política de cookies»: titular, CIF o NIF, domicilio, email de contacto e ID de Analytics. Sirven para todos los idiomas y solo se usan al generar el texto de la política.
 - En la pestaña Estado, el botón «Insertar el texto de la política» escribe en la página de cada idioma el texto del plugin (español, gallego e inglés), con esos datos y los de la web. Si faltan el titular, el CIF, el domicilio, el email o la página de privacidad, no hay botón: Estado lista lo que falta, con enlaces a General y a Privacidad. Si la página ya tiene texto, pide confirmación. El texto anterior queda en una revisión solo si la web tiene las revisiones activadas; si no, se pierde, y la confirmación lo avisa. Con el editor de bloques se insertan los bloques; con el editor clásico o WPBakery, el HTML sin comentarios de bloque; con Elementor no se inserta y se avisa. Hay que revisar la tabla de cookies antes de publicarla.
+- La tabla de cookies del texto de la política se adapta al móvil. Se puede desactivar y elegir el ancho en la pestaña General.
 
 ### Cambiado
 

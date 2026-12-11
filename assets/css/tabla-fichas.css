@@ -1,0 +1,79 @@
+/**
+ * Tabla de la política como fichas en pantallas estrechas.
+ *
+ * El plugin lee este fichero y cambia el 767px del @media por el ancho de los ajustes.
+ *
+ * @package sjb-wp-cookies
+ * @author  Daniel "Cancrexo" Prol <cancrexo@gmail.com>
+ */
+
+/* Tabla de la política: en el móvil cada cookie es una ficha. En escritorio no se aplica. */
+@media (max-width: 767px) {
+    .wp-block-table.sjb-cookies-tabla,
+    .sjb-cookies-tabla {
+        position: relative;
+        overflow-x: visible;
+    }
+
+    .wp-block-table.sjb-cookies-tabla table,
+    .wp-block-table.sjb-cookies-tabla table.has-fixed-layout,
+    .sjb-cookies-tabla table,
+    .sjb-cookies-tabla table.has-fixed-layout,
+    .sjb-cookies-tabla tbody,
+    .sjb-cookies-tabla tr,
+    .sjb-cookies-tabla th,
+    .sjb-cookies-tabla td {
+        display: block;
+        width: auto;
+    }
+
+    .wp-block-table.sjb-cookies-tabla table.has-fixed-layout,
+    .sjb-cookies-tabla table.has-fixed-layout {
+        width: 100%;
+        table-layout: auto;
+    }
+
+    /* Igual que el título oculto de la barra: sigue en el HTML para el lector de pantalla. */
+    .sjb-cookies-tabla thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .sjb-cookies-tabla tbody tr:has(td) {
+        margin: 0 0 1rem;
+        overflow: hidden;
+        border: 1px solid var(--sjb-cookies-borde);
+        border-radius: var(--sjb-cookies-radio);
+    }
+
+    .sjb-cookies-tabla tbody th {
+        width: 100%;
+        margin: 1.25rem 0 0.5rem;
+        border: 0;
+    }
+
+    .sjb-cookies-tabla tbody tr:first-child th {
+        margin-top: 0;
+    }
+
+    .sjb-cookies-tabla td {
+        padding: 0.5em 0.75em;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .sjb-cookies-tabla td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.15em;
+        font-weight: 700;
+    }
+}

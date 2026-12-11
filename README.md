@@ -41,12 +41,15 @@ Un campo de texto vacío no se rellena solo: en gris se ve el texto de ejemplo, 
 | **Duración de la elección (meses)** | Cuántos meses se recuerda la elección. De 1 a 24. Cada mes cuenta como 30 días (12 meses son 360 días). | `12` |
 | **Carga diferida** | Cuándo se inserta Tag Manager, una vez decidido que toca cargarlo. **Cuando el navegador queda libre, tras cargar la página** (`idle`): después de que la página haya cargado, en un hueco libre del navegador, como mucho a los 2 segundos. **A la primera interacción** (`interaccion`): al primer desplazamiento, clic, tecla o toque, o a los 5 segundos si no hay ninguno. | Cuando el navegador queda libre, tras cargar la página |
 | **Borrar los datos al desinstalar** | Interruptor apagado: al borrar el plugin se conservan los ajustes, por si se vuelve a instalar. Encendido: se borra la opción con todos los ajustes y los textos de todos los idiomas. Las cookies que ya tienen los visitantes no se pueden borrar desde aquí: caducan solas. Desactivar el plugin no borra nada; el interruptor solo se mira al desinstalar (borrar) el plugin. | Apagado |
-| **Datos para la política de cookies** | Sección al final de la pestaña. Estos datos solo se usan para generar el texto de la política. No se traducen: valen para todos los idiomas. | — |
+| **Datos para la política de cookies** | Sección de la pestaña. Estos datos solo se usan para generar el texto de la política. No se traducen: valen para todos los idiomas. | — |
 | **Titular de la web** | Nombre o razón social del titular. | Vacío |
 | **CIF o NIF** | CIF o NIF del titular. | Vacío |
 | **Domicilio** | Domicilio social del titular. | Vacío |
 | **Email de contacto** | Email que aparece en la política. Si el formato no vale, el navegador avisa y no deja guardar. | Vacío |
 | **ID de Analytics** | Formato `G-` y 10 caracteres, como `G-XXXXXXXXXX`. Al escribir se ve en mayúsculas. Si está vacío, en el texto de la política la cookie sale como `_ga_…`. Si el formato no vale, el navegador avisa y no deja guardar. También rellena el campo de la descarga del contenedor, en la pestaña Estado. | Vacío |
+| **Tabla de cookies en el móvil** | Sección al final de la pestaña, después de los datos de la política. Aquí se activan las fichas y se elige el ancho. | — |
+| **Ver la tabla de cookies como fichas en el móvil** | En pantallas estrechas cada cookie se ve como una ficha, con el nombre de cada columna delante del dato. Solo afecta a tablas con la clase `sjb-cookies-tabla`. | Encendido |
+| **Ancho máximo para las fichas (px)** | Por debajo de este ancho de pantalla, o igual, la tabla se ve como fichas. De 320 a 1440. El campo solo se muestra con el interruptor anterior encendido. | `767` |
 
 ### Banner
 
@@ -199,6 +202,8 @@ Según el editor de esa página:
 - **Elementor.** No se inserta nada. Hay que pegar el texto a mano en un widget de texto. El aviso dice: «Esta página está hecha con Elementor. Pega el texto a mano en un widget de texto».
 
 Antes de publicar, revisa la tabla de cookies: el texto incluye las del plugin, las de WordPress y las de Google Analytics, y las de Polylang, WooCommerce o marketing solo si esa web las usa. Puede haber otras de plugins o servicios que el texto no conoce. El método para sacarlas está en [Tabla de cookies de la política, con ayuda de una IA](#tabla-de-cookies-de-la-política-con-ayuda-de-una-ia).
+
+En el móvil, la tabla de cookies se ve como fichas: el nombre de cada columna sale delante del dato. Se activan y se ajustan en la pestaña General, sección «Tabla de cookies en el móvil». Lo hace la clase `sjb-cookies-tabla`, que el texto ya trae. En una página insertada antes de esta versión, o en una tabla propia, esa clase se añade en el editor, en **Avanzado → Clases CSS adicionales**.
 
 ## Texto de la política de cookies
 

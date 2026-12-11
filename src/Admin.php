@@ -249,6 +249,10 @@ class Admin {
                 'sjb-wp-cookies'
             ),
         ];
+        $secTablaMovil = [
+            'id' => 'tabla_movil',
+            'titulo' => __('Tabla de cookies en el móvil', 'sjb-wp-cookies'),
+        ];
 
         return match ($pestana) {
             Pestana::GENERAL => [
@@ -348,6 +352,29 @@ class Admin {
                         self::ID_ANALYTICS_EJEMPLO
                     ),
                     'seccion' => $secDatosPolitica,
+                ],
+                [
+                    'clave' => 'tabla_fichas',
+                    'tipo' => 'interruptor',
+                    'etiqueta' => __('Ver la tabla de cookies como fichas en el móvil', 'sjb-wp-cookies'),
+                    'descripcion' => __(
+                        'En pantallas estrechas cada cookie se ve como una ficha, con el nombre de cada columna delante del dato. Solo afecta a tablas con la clase sjb-cookies-tabla.',
+                        'sjb-wp-cookies'
+                    ),
+                    'seccion' => $secTablaMovil,
+                ],
+                [
+                    'clave' => 'ancho_fichas',
+                    'tipo' => 'numero',
+                    'etiqueta' => __('Ancho máximo para las fichas (px)', 'sjb-wp-cookies'),
+                    'descripcion' => __(
+                        'Por debajo de este ancho de pantalla, o igual, la tabla se ve como fichas.',
+                        'sjb-wp-cookies'
+                    ),
+                    'min' => 320,
+                    'max' => 1440,
+                    'depende' => 'tabla_fichas',
+                    'seccion' => $secTablaMovil,
                 ],
             ],
             Pestana::CATEGORIAS => [

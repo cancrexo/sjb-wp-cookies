@@ -42,6 +42,8 @@ class Frontend {
         add_action('wp_footer', [$this, 'banner']);
         add_shortcode('sjb_cookies_ajustes', [$this, 'shortcodeAjustes']);
         add_shortcode(self::SHORTCODE_POLITICA, [$this, 'shortcodePolitica']);
+        // Después de do_blocks (9) y wpautop (10): el HTML ya está montado.
+        add_filter('the_content', [$this, 'etiquetarTablaPolitica'], 20);
     }
 
     /**
@@ -115,6 +117,31 @@ class Frontend {
             [],
             Plugin::VERSION
         );
+
+        // En un @media no valen las variables CSS: el ancho se escribe en el CSS.
+        if (!empty($ajustes->todos()['tabla_fichas'])) {
+            $ruta = dirname(Plugin::ruta()) . '/assets/css/tabla-fichas.css';
+            if (is_readable($ruta)) {
+                $css = file_get_contents($ruta);
+                if (is_string($css) && $css !== '') {
+                    $ancho = $ajustes->todos()['ancho_fichas'] ?? 767;
+                    $ancho = is_numeric($ancho) ? (int) $ancho : 767;
+                    if ($ancho < 320 || $ancho > 1440) {
+                        $ancho = 767;
+                    }
+
+                    $css = preg_replace(
+                        '/@media \(max-width: 767px\)/',
+                        '@media (max-width: ' . $ancho . 'px)',
+                        $css,
+                        1
+                    );
+                    if (is_string($css)) {
+                        wp_add_inline_style($manejador, $css);
+                    }
+                }
+            }
+        }
 
         wp_enqueue_script(
             $manejador,
@@ -308,5 +335,102 @@ class Frontend {
     private function boton(string $accion, string $texto): void {
         echo '<button type="button" class="sjb-cookies-boton" data-sjb-accion="'
             . esc_attr($accion) . '">' . esc_html($texto) . '</button>' . "\n";
+    }
+
+    /**
+     * Añade data-label a las celdas de la tabla de cookies, para verla como fichas en el móvil.
+     *
+     * Si las fichas están desactivadas, el HTML se devuelve igual.
+     * Gutenberg no guarda data-label en el bloque de tabla: si va en la plantilla, el bloque
+     * queda inválido. Se añade aquí, al mostrar la página. El resto del HTML no se toca.
+     *
+     * El patrón basta porque el bloque es un figure (o un table) con la clase y, dentro,
+     * una sola tabla plana: no hay figure ni table anidados, así que el primer cierre es el bueno.
+     * El comentario wp:table empieza por <!-- y no coincide.
+     */
+    public function etiquetarTablaPolitica(string $contenido): string {
+        if (empty(Ajustes::instancia()->todos()['tabla_fichas'])) {
+            return $contenido;
+        }
+
+        if (!str_contains($contenido, 'sjb-cookies-tabla')) {
+            return $contenido;
+        }
+
+        $resultado = preg_replace_callback(
+            '/<(figure|table)\b[^>]*\bclass=(["\'])[^"\']*\bsjb-cookies-tabla\b[^"\']*\2[^>]*>.*?<\/\1>/is',
+            function (array $coincidencia): string {
+                return $this->etiquetarCeldasTabla($coincidencia[0]);
+            },
+            $contenido
+        );
+
+        return is_string($resultado) ? $resultado : $contenido;
+    }
+
+    /**
+     * Pone en cada td del tbody el texto del th de su columna. La tabla vuelve igual si
+     * no hay thead o th: las filas de grupo no tienen td, y un td que ya trae data-label se queda.
+     */
+    private function etiquetarCeldasTabla(string $tabla): string {
+        if (preg_match('/<thead\b[^>]*>(.*?)<\/thead>/is', $tabla, $cabecera) !== 1) {
+            return $tabla;
+        }
+
+        if (preg_match_all('/<th\b[^>]*>(.*?)<\/th>/is', $cabecera[1], $celdas) === false || $celdas[1] === []) {
+            return $tabla;
+        }
+
+        $etiquetas = [];
+        foreach ($celdas[1] as $html) {
+            $texto = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $etiquetas[] = trim($texto);
+        }
+
+        $resultado = preg_replace_callback(
+            '/<tbody\b[^>]*>.*?<\/tbody>/is',
+            static function (array $cuerpo) use ($etiquetas): string {
+                $filas = preg_replace_callback(
+                    '/<tr\b[^>]*>.*?<\/tr>/is',
+                    static function (array $fila) use ($etiquetas): string {
+                        if (preg_match('/<td\b/i', $fila[0]) !== 1) {
+                            return $fila[0];
+                        }
+
+                        $indice = 0;
+                        $cambiada = preg_replace_callback(
+                            '/<td\b[^>]*>/i',
+                            static function (array $td) use ($etiquetas, &$indice): string {
+                                $actual = $indice;
+                                $indice++;
+                                if (preg_match('/\bdata-label\s*=/i', $td[0]) === 1) {
+                                    return $td[0];
+                                }
+                                if (!isset($etiquetas[$actual]) || $etiquetas[$actual] === '') {
+                                    return $td[0];
+                                }
+
+                                $cierre = strrpos($td[0], '>');
+                                if ($cierre === false) {
+                                    return $td[0];
+                                }
+
+                                return substr($td[0], 0, $cierre)
+                                    . ' data-label="' . esc_attr($etiquetas[$actual]) . '">';
+                            },
+                            $fila[0]
+                        );
+
+                        return is_string($cambiada) ? $cambiada : $fila[0];
+                    },
+                    $cuerpo[0]
+                );
+
+                return is_string($filas) ? $filas : $cuerpo[0];
+            },
+            $tabla
+        );
+
+        return is_string($resultado) ? $resultado : $tabla;
     }
 }
