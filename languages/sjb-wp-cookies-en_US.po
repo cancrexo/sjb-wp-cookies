@@ -57,7 +57,7 @@ msgid "Formato GTM-XXXXXXX. Sin un ID válido no se carga Tag Manager."
 msgstr "Format: GTM-XXXXXXX. Without a valid ID, Tag Manager is not loaded."
 
 #: src/Admin.php:271
-#: src/Admin.php:1278
+#: src/Admin.php:1295
 msgid "Página de la política de cookies"
 msgstr "Cookie policy page"
 
@@ -221,68 +221,68 @@ msgstr "GTM4WP has Consent Mode enabled. Turn it off: this plugin manages consen
 msgid "Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager."
 msgstr "Site Kit is active: check that it does not insert the Analytics or Tag Manager tags."
 
-#: src/Admin.php:1068
+#: src/Admin.php:1085
 msgid "Ver la pestaña Estado"
 msgstr "View the Status tab"
 
-#: src/Admin.php:1124
+#: src/Admin.php:1141
 msgid "Guardando…"
 msgstr "Saving…"
 
-#: src/Admin.php:1125
+#: src/Admin.php:1142
 msgid "No se ha podido conectar con el servidor."
 msgstr "Could not connect to the server."
 
-#: src/Admin.php:1126
+#: src/Admin.php:1143
 msgid "El servidor ha tardado demasiado en responder."
 msgstr "The server took too long to respond."
 
-#: src/Admin.php:1127
+#: src/Admin.php:1144
 msgid "No tienes permiso para hacer esto o la sesión ha caducado. Recarga la página."
 msgstr "You do not have permission to do this, or the session has expired. Reload the page."
 
-#: src/Admin.php:1128
+#: src/Admin.php:1145
 msgid "Se ha producido un error inesperado."
 msgstr "An unexpected error occurred."
 
-#: src/Admin.php:1129
+#: src/Admin.php:1146
 msgid "Cerrar"
 msgstr "Close"
 
 #: src/Admin.php:266
-#: src/Admin.php:1172
+#: src/Admin.php:1189
 msgid "El ID del contenedor no es válido. Usa el formato GTM-XXXXXXX."
 msgstr "The container ID is not valid. Use the GTM-XXXXXXX format."
 
-#: src/Admin.php:1261
+#: src/Admin.php:1278
 msgid "Contenedor"
 msgstr "Container"
 
-#: src/Admin.php:1264
+#: src/Admin.php:1281
 msgid "No hay un contenedor válido. Tag Manager no se carga hasta que haya un ID con el formato GTM-XXXXXXX."
 msgstr "There is no valid container. Tag Manager is not loaded until there is an ID in the format GTM-XXXXXXX."
 
-#: src/Admin.php:1282
+#: src/Admin.php:1299
 msgid "No hay página de la política de cookies. El banner no enlazará a la política: elígela en la pestaña General."
 msgstr "There is no cookie policy page. The banner will not link to the policy: choose it on the General tab."
 
-#: src/Admin.php:1312
+#: src/Admin.php:1329
 msgid "Sin traducción: se enlaza la página original."
 msgstr "No translation: the original page is linked."
 
-#: src/Admin.php:1350
+#: src/Admin.php:1367
 msgid "Conflictos"
 msgstr "Conflicts"
 
-#: src/Admin.php:1352
+#: src/Admin.php:1369
 msgid "Sin conflictos detectados."
 msgstr "No conflicts detected."
 
-#: src/Admin.php:1362
+#: src/Admin.php:1379
 msgid "Recordatorio"
 msgstr "Reminder"
 
-#: src/Admin.php:1363
+#: src/Admin.php:1380
 msgid "El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin."
 msgstr "The Tag Manager container must not contain Consent Mode or cookie banner tags: this plugin manages consent."
 
@@ -395,60 +395,60 @@ msgstr "Google Analytics measures visits to understand how the site is used."
 msgid "WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos."
 msgstr "WooCommerce is active and the theme is not The7. The store events of this plugin are designed for The7 templates: check that product lists, the product page, the cart and the checkout send the events correctly."
 
-#: src/Admin.php:1062
+#: src/Admin.php:1079
 msgid "SJB WP Cookies ha detectado avisos de configuración."
 msgstr "SJB WP Cookies has detected configuration warnings."
 
-#: src/Admin.php:1271
+#: src/Admin.php:1288
 msgid "Contenedor de Tag Manager para importar"
 msgstr "Tag Manager container to import"
 
-#: src/Admin.php:1386
+#: src/Admin.php:1403
 msgid "¿Qué tipo de web es?"
 msgstr "What kind of site is this?"
 
-#: src/Admin.php:1389
+#: src/Admin.php:1406
 msgid "Tienda"
 msgstr "Store"
 
-#: src/Admin.php:1392
+#: src/Admin.php:1409
 msgid "WordPress (sin tienda)"
 msgstr "WordPress (without a store)"
 
-#: src/Admin.php:1395
+#: src/Admin.php:1412
 msgid "ID de Analytics (opcional)"
 msgstr "Analytics ID (optional)"
 
-#: src/Admin.php:1409
+#: src/Admin.php:1426
 msgid "Descargar JSON"
 msgstr "Download JSON"
 
-#: src/Admin.php:1411
+#: src/Admin.php:1428
 msgid "En Tag Manager, Administrador → Importar contenedor → elige el fichero → «Sobrescribir»."
 msgstr "In Tag Manager, Admin → Import Container → choose the file → \"Overwrite\"."
 
-#: src/Admin.php:1429
+#: src/Admin.php:1446
 msgid "No tienes permiso para descargar el contenedor."
 msgstr "You do not have permission to download the container."
 
-#: src/Admin.php:1441
+#: src/Admin.php:1458
 msgid "El tipo de web no es válido."
 msgstr "The site type is not valid."
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
 #: src/Admin.php:351
-#: src/Admin.php:1213
-#: src/Admin.php:1400
-#: src/Admin.php:1460
+#: src/Admin.php:1230
+#: src/Admin.php:1417
+#: src/Admin.php:1477
 #, php-format
 msgid "El ID de Analytics no es válido. Usa el formato %s."
 msgstr "The Analytics ID is not valid. Use the %s format."
 
-#: src/Admin.php:1463
+#: src/Admin.php:1480
 msgid "Volver a la pestaña Estado"
 msgstr "Back to the Status tab"
 
-#: src/Admin.php:1473
+#: src/Admin.php:1490
 msgid "No se ha podido leer el contenedor de Tag Manager."
 msgstr "Could not read the Tag Manager container."
 
@@ -533,7 +533,7 @@ msgid "Estos datos solo se usan para el texto de la política. No se traducen: v
 msgstr "This data is only used for the cookie policy text. It is not translated: it applies to every language."
 
 #: src/Admin.php:312
-#: src/Admin.php:1696
+#: src/Admin.php:1713
 msgid "Titular de la web"
 msgstr "Website owner"
 
@@ -542,7 +542,7 @@ msgid "Nombre o razón social del titular."
 msgstr "Name or company name of the owner."
 
 #: src/Admin.php:319
-#: src/Admin.php:1697
+#: src/Admin.php:1714
 msgid "CIF o NIF"
 msgstr "Tax ID (CIF or NIF)"
 
@@ -551,7 +551,7 @@ msgid "CIF o NIF del titular."
 msgstr "Owner's tax ID (CIF or NIF)."
 
 #: src/Admin.php:326
-#: src/Admin.php:1698
+#: src/Admin.php:1715
 msgid "Domicilio"
 msgstr "Address"
 
@@ -560,7 +560,7 @@ msgid "Domicilio social del titular."
 msgstr "Registered address of the owner."
 
 #: src/Admin.php:333
-#: src/Admin.php:1699
+#: src/Admin.php:1716
 msgid "Email de contacto"
 msgstr "Contact email"
 
@@ -568,112 +568,112 @@ msgstr "Contact email"
 msgid "ID de Analytics"
 msgstr "Analytics ID"
 
-#: src/Admin.php:1192
+#: src/Admin.php:1209
 msgid "El email de contacto no es válido."
 msgstr "The contact email is not valid."
 
-#: src/Admin.php:1342
+#: src/Admin.php:1359
 msgid "El texto lleva los datos de la pestaña General y de la web. Después se edita en la propia página. Revisa la tabla de cookies antes de publicarla: puede haber otras de plugins o servicios de la web."
 msgstr "The text includes the data from the General tab and from the site. You then edit it on the page itself. Review the cookie table before publishing it: there may be others from plugins or services on the site."
 
 #. translators: %s: ID de ejemplo, con el formato G-XXXXXXXXXX.
-#: src/Admin.php:1405
+#: src/Admin.php:1422
 #, php-format
 msgid "Por defecto, el de la pestaña General. Si lo dejas vacío, el JSON se descarga con %s y se escribe después en la variable «ID Analytics» de Tag Manager."
 msgstr "By default, the one from the General tab. If you leave it empty, the JSON is downloaded with %s and is filled in later in the “ID Analytics” variable in Tag Manager."
 
-#: src/Admin.php:1522
+#: src/Admin.php:1539
 msgid "No hay texto de la política para este idioma."
 msgstr "There is no cookie policy text for this language."
 
-#: src/Admin.php:1559
+#: src/Admin.php:1576
 msgid "Insertar el texto de la política"
 msgstr "Insert the cookie policy text"
 
-#: src/Admin.php:1627
+#: src/Admin.php:1644
 msgid "No se ha insertado nada: no hay página de la política de cookies para ese idioma."
 msgstr "Nothing was inserted: there is no cookie policy page for that language."
 
-#: src/Admin.php:1628
+#: src/Admin.php:1645
 msgid "Esta página está hecha con Elementor. Pega el texto a mano en un widget de texto."
 msgstr "This page is built with Elementor. Paste the text manually into a text widget."
 
-#: src/Admin.php:1629
+#: src/Admin.php:1646
 msgid "No se ha podido leer el texto de la política para este idioma."
 msgstr "Could not read the cookie policy text for this language."
 
-#: src/Admin.php:1630
+#: src/Admin.php:1647
 msgid "El idioma no es válido."
 msgstr "The language is not valid."
 
-#: src/Admin.php:1631
+#: src/Admin.php:1648
 msgid "No se ha podido guardar el texto en la página."
 msgstr "Could not save the text on the page."
 
 #. translators: %s: título de la página, con enlace para editarla.
-#: src/Admin.php:1599
+#: src/Admin.php:1616
 #, php-format
 msgid "Se ha insertado el texto de la política en la página %s. Revisa la tabla de cookies antes de publicarla: puede haber otras de plugins o servicios de la web."
 msgstr "The cookie policy text has been inserted into the page %s. Review the cookie table before publishing it: there may be others from plugins or services on the site."
 
-#: src/Admin.php:1713
+#: src/Admin.php:1730
 msgid "La página de privacidad de WordPress (Ajustes → Privacidad)"
 msgstr "The WordPress privacy page (Settings → Privacy)"
 
-#: src/Admin.php:1616
+#: src/Admin.php:1633
 msgid "No se ha insertado el texto. Falta:"
 msgstr "The text was not inserted. Missing:"
 
-#: src/Admin.php:1728
+#: src/Admin.php:1745
 msgid "No tienes permiso para insertar el texto de la política."
 msgstr "You do not have permission to insert the cookie policy text."
 
-#: src/Admin.php:1327
+#: src/Admin.php:1344
 msgid "Para insertar el texto de la política falta:"
 msgstr "To insert the cookie policy text, the following is missing:"
 
-#: src/Admin.php:1333
+#: src/Admin.php:1350
 msgid "Rellena los datos en la pestaña General"
 msgstr "Fill in the data on the General tab"
 
-#: src/Admin.php:1337
+#: src/Admin.php:1354
 msgid "Ajustes → Privacidad"
 msgstr "Settings → Privacy"
 
-#: src/Admin.php:1130
+#: src/Admin.php:1147
 msgid "Cancelar"
 msgstr "Cancel"
 
-#: src/Admin.php:1131
+#: src/Admin.php:1148
 msgid "Sustituir el texto de la página"
 msgstr "Replace the page text"
 
-#: src/Admin.php:1132
+#: src/Admin.php:1149
 msgid "Sustituir"
 msgstr "Replace"
 
-#: src/Admin.php:1133
+#: src/Admin.php:1150
 msgid "Falta el enlace a la política"
 msgstr "The policy link is missing"
 
-#: src/Admin.php:1134
+#: src/Admin.php:1151
 msgid "Guardar igualmente"
 msgstr "Save anyway"
 
 #. translators: %s: shortcode de la política de cookies, entre corchetes.
-#: src/Admin.php:1137
+#: src/Admin.php:1154
 #, php-format
 msgid "El mensaje no incluye %s, así que el banner no enlazará a la política de cookies, y la AEPD (Agencia Española de Protección de Datos) lo exige."
 msgstr "The message does not include %s, so the banner will not link to the cookie policy, and the AEPD (Spanish Data Protection Agency) requires it."
 
 #. translators: %s: título de la página.
-#: src/Admin.php:1540
+#: src/Admin.php:1557
 #, php-format
 msgid "La página “%s” ya tiene texto. Se sustituirá por el texto de la política. WordPress guarda una revisión con el texto anterior."
 msgstr "The page “%s” already has text. It will be replaced with the cookie policy text. WordPress keeps a revision with the previous text."
 
 #. translators: %s: título de la página.
-#: src/Admin.php:1546
+#: src/Admin.php:1563
 #, php-format
 msgid "La página “%s” ya tiene texto y se sustituirá por el texto de la política. Las revisiones están desactivadas en esta web: el texto anterior se perderá. Si quieres conservarlo, cópialo antes."
 msgstr "The page “%s” already has text and will be replaced with the cookie policy text. Revisions are disabled on this site: the previous text will be lost. If you want to keep it, copy it first."
@@ -707,3 +707,9 @@ msgstr "Maximum width for the cards (px)"
 #: src/Admin.php:370
 msgid "Por debajo de este ancho de pantalla, o igual, la tabla se ve como fichas."
 msgstr "At this screen width or below, the table is shown as cards."
+
+#. translators: %s: URL de WooCommerce → Ajustes → Avanzado → Características.
+#: src/Admin.php:1041
+#, php-format
+msgid "La atribución de pedidos de WooCommerce está activada e instala las cookies sbjs_… sin pedir consentimiento. Desactívala en <a href=\"%s\">WooCommerce → Ajustes → Avanzado → Características</a>."
+msgstr "WooCommerce order attribution is enabled and sets the sbjs_… cookies without asking for consent. Turn it off in <a href=\"%s\">WooCommerce → Settings → Advanced → Features</a>."

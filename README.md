@@ -110,6 +110,7 @@ No guarda los ajustes. Sirve para ver si la web está lista y para descargar el 
   - «GTM4WP tiene su Consent Mode activo. Desactívalo: el consentimiento lo gestiona este plugin.» El Consent Mode es la orden a Google que se explica en [Qué hace](#qué-hace).
   - «Site Kit está activo: comprueba que no inserta las etiquetas de Analytics ni de Tag Manager.»
   - «WooCommerce está activo y el tema no es The7. Los eventos de tienda de este plugin están pensados para las plantillas de The7: comprueba que los listados, la ficha, el carrito y la caja envían bien los eventos.»
+  - «La atribución de pedidos de WooCommerce está activada e instala las cookies sbjs_… sin pedir consentimiento. Desactívala en WooCommerce → Ajustes → Avanzado → Características.» Esa ruta es un enlace a la pantalla de WooCommerce.
 - **Recordatorio.** El contenedor de Tag Manager no debe tener etiquetas de Consent Mode ni de banner de cookies: el consentimiento lo gestiona este plugin.
 
 Si hay un aviso, también sale en el resto del escritorio, con el texto «SJB WP Cookies ha detectado avisos de configuración.», para quien pueda gestionar las opciones. En esta misma pantalla no se repite: aquí está la lista.
@@ -340,12 +341,13 @@ En una tienda el contenedor es el de `gtm/tienda.json`. Lleva lo de una web sin 
 Los eventos se anotan en el dataLayer: la lista de la página que Tag Manager lee. Solo se envían a Analytics si la analítica está permitida. Si el visitante no la ha aceptado, se quedan en la página y no salen hacia Google.
 
 1. Desinstala GTM4WP antes de activar este plugin, como en la [instalación](#instalación). Los eventos de tienda los envía este plugin. Si GTM4WP se queda instalado y también los envía, se duplican: no debe enviar los suyos. La pestaña Estado avisa si su contenedor no está en Off o si su Consent Mode sigue activo.
-2. Descarga el JSON de tienda desde **Ajustes → SJB WP Cookies → Estado** (opción **Tienda**), o usa el fichero `gtm/tienda.json` de la carpeta del plugin. En Tag Manager: **Administrador → Importar contenedor** → elige el fichero → espacio de trabajo existente → **Sobrescribir**.
+2. Desactiva la «Atribución de pedidos» en WooCommerce → Ajustes → Avanzado → Características. Instala las cookies sbjs_… sin pedir consentimiento, y GA4 ya da el origen de las compras con el evento purchase. La pestaña Estado avisa si sigue activada.
+3. Descarga el JSON de tienda desde **Ajustes → SJB WP Cookies → Estado** (opción **Tienda**), o usa el fichero `gtm/tienda.json` de la carpeta del plugin. En Tag Manager: **Administrador → Importar contenedor** → elige el fichero → espacio de trabajo existente → **Sobrescribir**.
 
    > **Sobrescribir** deja ese espacio de trabajo exactamente como el fichero y borra todo lo que no esté en él: etiquetas de Google Ads, de Meta y cualquier otra. Antes, exporta el contenedor actual como copia de seguridad. Si tiene otras etiquetas que haya que conservar, recréalas después de importar, o usa **Combinar** en lugar de Sobrescribir. No importes `gtm/base.json` con Sobrescribir en una tienda: ese fichero no trae los eventos de venta.
 
-3. Si no pusiste el `G-…` al descargar, en **Variables** abre la constante **ID Analytics** y cambia `G-XXXXXXXXXX` por el ID de medición real.
-4. **Enviar → Publicar.** La Vista previa sin publicar engaña, igual que en [una web sin tienda](#google-tag-manager-en-una-web-sin-tienda).
+4. Si no pusiste el `G-…` al descargar, en **Variables** abre la constante **ID Analytics** y cambia `G-XXXXXXXXXX` por el ID de medición real.
+5. **Enviar → Publicar.** La Vista previa sin publicar engaña, igual que en [una web sin tienda](#google-tag-manager-en-una-web-sin-tienda).
 
 | Evento | Cuándo sale |
 |---|---|

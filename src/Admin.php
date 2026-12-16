@@ -1029,6 +1029,23 @@ class Admin {
             );
         }
 
+        // Solo se lee la opción. No se desactiva desde el plugin a propósito:
+        // cada web la apaga a mano en WooCommerce.
+        if (
+            class_exists('WooCommerce')
+            && class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)
+            && \Automattic\WooCommerce\Utilities\FeaturesUtil::feature_is_enabled('order_attribution')
+        ) {
+            $lista[] = sprintf(
+                /* translators: %s: URL de WooCommerce → Ajustes → Avanzado → Características. */
+                __(
+                    'La atribución de pedidos de WooCommerce está activada e instala las cookies sbjs_… sin pedir consentimiento. Desactívala en <a href="%s">WooCommerce → Ajustes → Avanzado → Características</a>.',
+                    'sjb-wp-cookies'
+                ),
+                esc_url(admin_url('admin.php?page=wc-settings&tab=advanced&section=features'))
+            );
+        }
+
         return $lista;
     }
 
@@ -1062,7 +1079,7 @@ class Admin {
         echo esc_html__('SJB WP Cookies ha detectado avisos de configuración.', 'sjb-wp-cookies');
         echo '</p><ul class="ul-disc">';
         foreach ($conflictos as $conflicto) {
-            echo '<li>' . esc_html($conflicto) . '</li>';
+            echo '<li>' . wp_kses($conflicto, self::HTML_PERMITIDO) . '</li>';
         }
         echo '</ul><p><a href="' . esc_url($url) . '">';
         echo esc_html__('Ver la pestaña Estado', 'sjb-wp-cookies');
@@ -1353,7 +1370,7 @@ class Admin {
         } else {
             echo '<ul class="ul-disc">';
             foreach ($conflictos as $conflicto) {
-                echo '<li>' . esc_html($conflicto) . '</li>';
+                echo '<li>' . wp_kses($conflicto, self::HTML_PERMITIDO) . '</li>';
             }
             echo '</ul>';
         }
