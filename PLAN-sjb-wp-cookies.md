@@ -1,6 +1,6 @@
 # Plan: SJB WP Cookies (`sjb-wp-cookies`)
 
-Creado: 2026-12-01 · Estado: **plugin completado con la versión 1.4.0** (2026-12-10); en curso, la 1.5.0 (insertar el texto de la política); queda la migración de cada web (tarea del usuario) y las mejoras futuras (ver «Estado del proyecto»)
+Creado: 2026-12-01 · Estado: **plugin completado con la versión 1.4.0** (2026-12-10); la 1.5.0 (insertar el texto de la política y tabla en fichas en el móvil) está hecha y en pausa desde el 2026-12-11; para cerrarla quedan la revisión de la redacción de las plantillas, la decisión sobre las cookies `sbjs_…` y las pruebas en woo.lan; queda la migración de cada web (tarea del usuario) y las mejoras futuras (ver «Estado del proyecto»)
 
 ## Estado del proyecto (actualizado 2026-12-10)
 
@@ -517,7 +517,7 @@ Decidido el 2026-12-11. El plugin lleva el texto de la política como plantilla 
     - [ ] Pruebas en wp.lan.
     - [ ] Pruebas en woo.lan (Polylang y WooCommerce).
 - [x] **V15-C:** tabla de cookies en el móvil como fichas: clase `sjb-cookies-tabla` en las plantillas, `data-label` añadidos al mostrar la página (filtro de `the_content`, una función nueva en `Frontend`) y CSS en `banner.css` con `attr(data-label)`. Prompt entregado el 2026-12-11 13:34 (para después del commit de la V15-B). Simplificada en la revisión (el filtro pasó de 135 a 15 líneas) y probada en wp.lan. (2026-12-11, commit «📱 Tabla de cookies en fichas en el móvil, activable y con ancho», junto con la V15-D)
-- [~] **V15-D:** opción en General para activar las fichas y elegir el ancho (interruptor y número, 767 px por defecto). Las reglas pasan de `banner.css` a `assets/css/tabla-fichas.css` y se añaden en línea con `wp_add_inline_style()` con el ancho guardado (en un `@media` no se pueden usar variables). Prompt entregado el 2026-12-11 14:01. Hecha por Cursor y revisada; pendiente de probar en wp.lan. Va en el mismo commit que la V15-C, que aún no estaba commiteada.
+- [x] **V15-D:** opción en General para activar las fichas y elegir el ancho (interruptor y número, 767 px por defecto). Las reglas pasan de `banner.css` a `assets/css/tabla-fichas.css` y se añaden en línea con `wp_add_inline_style()` con el ancho guardado (en un `@media` no se pueden usar variables). Prompt entregado el 2026-12-11 14:01. Hecha por Cursor, revisada y probada en wp.lan. Va en el mismo commit que la V15-C. (2026-12-11, commit «📱 Tabla de cookies en fichas en el móvil, activable y con ancho»)
 
 ## [x] Cambios pendientes
 
